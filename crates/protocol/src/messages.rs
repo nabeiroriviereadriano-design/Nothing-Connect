@@ -62,6 +62,8 @@ pub enum Capability {
     DisplayTouch,
     /// Le PC suspend l'écran étendu quand le téléphone le quitte (`display_pause`).
     DisplayPause,
+    /// Rapport de diagnostic sur demande (`diag_request` / `diag_report`).
+    Diagnostic,
     #[serde(other)]
     Unknown,
 }
@@ -506,6 +508,17 @@ pub enum Message {
     DisplayPause {
         paused: bool,
     },
+    /// PC → téléphone : demande un rapport de diagnostic (version, réglages, journaux).
+    DiagRequest {
+        id: u32,
+    },
+    /// Téléphone → PC : un morceau du rapport (texte), `last` sur le dernier.
+    DiagReport {
+        id: u32,
+        seq: u32,
+        last: bool,
+        text: String,
+    },
     /// Message d'une version plus récente : ignoré au lieu de couper la connexion.
     #[serde(other)]
     Unknown,
@@ -536,6 +549,26 @@ mod tests {
         assert_eq!(
             t,
             Message::DisplayInput(DisplayAction::Text { text: "é".into() })
+        );
+    }
+
+    #[test]
+    fn diag_json_shape() {
+        let m: Message =
+            serde_json::from_str(r#"{"t":"diag_report","id":3,"seq":0,"last":true,"text":"ok"}"#)
+                .unwrap();
+        assert_eq!(
+            m,
+            Message::DiagReport {
+                id: 3,
+                seq: 0,
+                last: true,
+                text: "ok".into()
+            }
+        );
+        assert_eq!(
+            serde_json::to_string(&Message::DiagRequest { id: 3 }).unwrap(),
+            r#"{"t":"diag_request","id":3}"#
         );
     }
 

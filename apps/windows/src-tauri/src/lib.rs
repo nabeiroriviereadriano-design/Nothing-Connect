@@ -7,9 +7,11 @@ mod audio;
 mod ble;
 mod clipboard;
 mod commands;
+mod diagnostic;
 mod display;
 mod firewall;
 mod h264enc;
+mod links;
 mod media;
 #[cfg(windows)]
 mod mfenc;
@@ -65,6 +67,7 @@ fn device_info() -> DeviceInfo {
             Capability::ExtendedDisplay,
             Capability::DisplayTouch,
             Capability::DisplayPause,
+            Capability::Diagnostic,
         ],
     }
 }
@@ -146,6 +149,7 @@ pub fn run() {
             let data_dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&data_dir)?;
             init_logs(&data_dir);
+            links::init(&data_dir);
             let download_dir = dirs::download_dir()
                 .unwrap_or_else(|| data_dir.clone())
                 .join("NOTHING CONNECT");

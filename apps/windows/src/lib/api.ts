@@ -115,7 +115,11 @@ export interface Settings {
   clipboard_sync: boolean;
   usb_adb: boolean;
   ble_advertise: boolean;
+  link_action: "open" | "copy";
 }
+
+/** Lien ou texte partagé depuis le téléphone. */
+export interface Received { at: number; peer_id: string; url: string | null; content: string }
 
 export interface AppInfo {
   version: string; protocol: number; fingerprint: string; port: number | null;
@@ -211,6 +215,10 @@ export const api = {
   uiPrefsGet: () => invoke<Record<string, unknown>>("ui_prefs_get"),
   firewallStatus: () => invoke<FirewallStatus>("firewall_status"),
   firewallAllow: () => invoke<void>("firewall_allow"),
+  sharesList: () => invoke<Received[]>("shares_list"),
+  sharesClear: () => invoke<void>("shares_clear"),
+  sharesOpen: (url: string) => invoke<void>("shares_open", { url }),
+  diagnosticExport: () => invoke<string>("diagnostic_export"),
   usbToolsInstall: () => invoke<string>("usb_tools_install"),
   uiPrefsSet: (prefs: object) => invoke<void>("ui_prefs_set", { prefs }),
 };

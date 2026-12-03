@@ -740,3 +740,19 @@ fn capabilities_update_during_session() {
         vec![Capability::ScreenMirror, Capability::MirrorControl]
     );
 }
+
+#[test]
+fn round_trip_time_is_measured() {
+    let pc = peer(Role::Pc);
+    let phone = peer(Role::Phone);
+    let (phone_id, _) = pair(&pc, &phone);
+    assert!(pc.node.last_rtt(&phone_id).is_none());
+    assert!(pc.node.ping(&phone_id, 1 << 62));
+    let start = std::time::Instant::now();
+    while pc.node.last_rtt(&phone_id).is_none() && start.elapsed() < T {
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    let rtt = pc.node.last_rtt(&phone_id).expect("aller-retour mesuré");
+    assert!(rtt < Duration::from_secs(2), "{rtt:?}");
+    assert!(!pc.node.ping("inconnu", 1));
+}

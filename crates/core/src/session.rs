@@ -48,9 +48,35 @@ pub(crate) struct Session {
     close_notify: Notify,
     /// Octets de flux en file (voir `STREAM_BYTES`).
     stream_bytes: std::sync::atomic::AtomicUsize,
+    /// Dernier `Ping` envoyé (numéro, instant) et dernier aller-retour mesuré (µs, 0 = aucun).
+    ping_sent: std::sync::Mutex<Option<(u64, std::time::Instant)>>,
+    rtt_us: std::sync::atomic::AtomicU64,
 }
 
 impl Session {
+    /// Envoie un `Ping` et note l'instant : l'aller-retour est mesuré à la réception du `Pong`.
+    pub fn ping(&self, nonce: u64) -> bool {
+        *self.ping_sent.lock().unwrap() = Some((nonce, std::time::Instant::now()));
+        self.send(&Message::Ping { nonce })
+    }
+
+    fn on_pong(&self, nonce: u64) {
+        let sent = *self.ping_sent.lock().unwrap();
+        if let Some((n, at)) = sent {
+            if n == nonce {
+                let us = at.elapsed().as_micros().clamp(1, u64::MAX as u128) as u64;
+                self.rtt_us.store(us, Ordering::Relaxed);
+            }
+        }
+    }
+
+    /// Dernier aller-retour mesuré.
+    pub fn rtt(&self) -> Option<Duration> {
+        match self.rtt_us.load(Ordering::Relaxed) {
+            0 => None,
+            us => Some(Duration::from_micros(us)),
+        }
+    }
     /// Envoi prioritaire d'un message de contrôle. Renvoie `false` si la session est fermée.
     pub fn send(&self, m: &Message) -> bool {
         if self.closed.load(Ordering::SeqCst) {
@@ -216,6 +242,8 @@ pub(crate) async fn run(inner: Arc<Inner>, est: Established, initiator: bool) {
         closed: AtomicBool::new(false),
         close_notify: Notify::new(),
         stream_bytes: std::sync::atomic::AtomicUsize::new(0),
+        ping_sent: std::sync::Mutex::new(None),
+        rtt_us: std::sync::atomic::AtomicU64::new(0),
     });
     if let Some(old) = inner
         .sessions
@@ -444,7 +472,7 @@ async fn ping_loop(s: Arc<Session>) {
     loop {
         tokio::time::sleep(PING_EVERY).await;
         n += 1;
-        if !s.send(&Message::Ping { nonce: n }) {
+        if !s.ping(n) {
             return;
         }
     }
@@ -541,10 +569,8 @@ fn dispatch(inner: &Arc<Inner>, s: &Arc<Session>, m: Message) -> Option<String> 
         Message::Ping { nonce } => {
             s.send(&Message::Pong { nonce });
         }
-        Message::Pong { .. }
-        | Message::Hello { .. }
-        | Message::PairingAccepted
-        | Message::PairingRejected => {}
+        Message::Pong { nonce } => s.on_pong(nonce),
+        Message::Hello { .. } | Message::PairingAccepted | Message::PairingRejected => {}
         Message::Bye => return Some("fermée par le pair".into()),
         Message::Unpaired => {
             transfers::abort_peer(inner, &peer);
@@ -650,6 +676,8 @@ fn dispatch(inner: &Arc<Inner>, s: &Arc<Session>, m: Message) -> Option<String> 
         | Message::Input(_)
         | Message::DisplayInput(_)
         | Message::DisplayPause { .. }
+        | Message::DiagRequest { .. }
+        | Message::DiagReport { .. }
         | Message::DisplayPointer { .. }) => inner.emit(Event::Request {
             peer_id: peer,
             message: m,

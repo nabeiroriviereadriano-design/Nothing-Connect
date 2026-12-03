@@ -77,6 +77,37 @@ async fn usb_tools_install() -> R<String> {
         .map_err(|e| e.to_string())?
 }
 
+/// Liens et textes reçus du téléphone (les plus récents d'abord).
+#[tauri::command]
+fn shares_list() -> Vec<crate::links::Received> {
+    crate::links::list()
+}
+
+#[tauri::command]
+fn shares_clear() {
+    crate::links::clear()
+}
+
+/// Ouvre un lien reçu dans le navigateur (seulement http et https).
+#[tauri::command]
+fn shares_open(app: tauri::AppHandle, url: String) -> R<()> {
+    use tauri_plugin_opener::OpenerExt;
+    let url = crate::links::extract_url(&url).ok_or("lien invalide")?;
+    app.opener().open_url(url, None::<&str>).map_err(e)
+}
+
+/// Crée le diagnostic (.zip dans Téléchargements\NOTHING CONNECT) et le montre dans l'Explorateur.
+#[tauri::command]
+async fn diagnostic_export(app: tauri::AppHandle) -> R<String> {
+    let a = app.clone();
+    let path = tauri::async_runtime::spawn_blocking(move || crate::diagnostic::export(&a))
+        .await
+        .map_err(e)??;
+    use tauri_plugin_opener::OpenerExt;
+    let _ = app.opener().reveal_item_in_dir(&path);
+    Ok(path.to_string_lossy().into_owned())
+}
+
 #[tauri::command]
 async fn firewall_status() -> crate::firewall::FirewallStatus {
     tauri::async_runtime::spawn_blocking(crate::firewall::status)
@@ -726,5 +757,9 @@ pub fn handler() -> impl Fn(tauri::ipc::Invoke) -> bool + Send + Sync + 'static 
         display_start,
         display_stop,
         display_tune,
+        shares_list,
+        shares_clear,
+        shares_open,
+        diagnostic_export,
     ]
 }

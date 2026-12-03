@@ -25,6 +25,19 @@ pub struct Settings {
     pub usb_adb: bool,
     /// Annonce Bluetooth Low Energy pour aider le téléphone à trouver le PC.
     pub ble_advertise: bool,
+    /// Que faire d'un lien partagé depuis le téléphone.
+    pub link_action: LinkAction,
+}
+
+/// Lien reçu du téléphone (menu Partager).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum LinkAction {
+    /// Ouvert dans le navigateur par défaut.
+    #[default]
+    Open,
+    /// Copié dans le presse-papiers.
+    Copy,
 }
 
 impl Default for Settings {
@@ -42,6 +55,7 @@ impl Default for Settings {
             clipboard_sync: false,
             usb_adb: true,
             ble_advertise: true,
+            link_action: LinkAction::Open,
         }
     }
 }
@@ -57,5 +71,6 @@ mod tests {
             serde_json::from_str(r#"{"notifications_enabled":false,"suspended":true}"#).unwrap();
         assert!(!s.notifications_enabled && s.suspended);
         assert!(!s.clipboard_sync && s.usb_adb && s.ble_advertise);
+        assert_eq!(s.link_action, LinkAction::Open);
     }
 }

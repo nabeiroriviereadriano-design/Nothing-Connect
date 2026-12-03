@@ -3,6 +3,7 @@
   import { app } from "../lib/state.svelte";
   import { api, type Settings } from "../lib/api";
   import Toggle from "../components/Toggle.svelte";
+  import Segmented from "../components/Segmented.svelte";
   import { open, confirm } from "@tauri-apps/plugin-dialog";
   import { enable, disable, isEnabled } from "@tauri-apps/plugin-autostart";
   import { check, type Update } from "@tauri-apps/plugin-updater";
@@ -61,6 +62,13 @@
       updError = `Échec : ${e}. La version actuelle reste installée.`;
     }
   }
+  let diagBusy = $state(false);
+  async function exportDiagnostic() {
+    diagBusy = true;
+    await app.run(api.diagnosticExport(), "Diagnostic créé dans Téléchargements\\NOTHING CONNECT");
+    diagBusy = false;
+  }
+
   async function wipe() {
     const ok = await confirm("Tout effacer ? Appareils associés, historique, réglages et identité de ce PC seront supprimés. Les fichiers déjà reçus sont conservés.", { title: "Effacer les données", kind: "warning", okLabel: "Tout effacer", cancelLabel: "Annuler" });
     if (ok) await app.run(api.wipeAll());
@@ -104,6 +112,13 @@
   </section>
 
   <section class="panel">
+    <h2>Liens partagés depuis le téléphone</h2>
+    <Segmented label="Quand un lien arrive" value={s.link_action} onchange={(v) => patch({ link_action: v })}
+      options={[{ value: "open", label: "L'ouvrir dans le navigateur" }, { value: "copy", label: "Le copier" }]} />
+    <p class="muted small">Sur le téléphone : Partager › NOTHING CONNECT (YouTube, navigateur, Maps…). Les derniers reçus sont sur l'accueil. Les textes sont toujours copiés.</p>
+  </section>
+
+  <section class="panel">
     <h2>Notifications</h2>
     <Toggle checked={s.notifications_enabled} label="Recevoir les notifications du téléphone" onchange={(v) => patch({ notifications_enabled: v })} />
     <Toggle checked={s.notification_popups} label="Afficher une fenêtre Windows" disabled={!s.notifications_enabled} onchange={(v) => patch({ notification_popups: v })} />
@@ -143,7 +158,9 @@
   <section class="panel">
     <h2>Diagnostic et confidentialité</h2>
     <p class="small muted">Empreinte de ce PC : {app.info?.fingerprint}. Protocole v{app.info?.protocol}. Aucune donnée n'est envoyée sur Internet ; les journaux ne contiennent ni clés ni contenus.</p>
+    <p class="small muted">Le diagnostic (.zip) réunit l'état du PC, la latence mesurée avec chaque téléphone connecté, l'écran étendu, l'USB, le pare-feu, les journaux du PC et le rapport du téléphone. Il contient les noms des appareils et les adresses du réseau local, mais aucune clé : à joindre quand vous signalez un problème.</p>
     <div class="row wrap">
+      <button class="primary" disabled={diagBusy} onclick={exportDiagnostic}>{diagBusy ? "Préparation (≈ 15 s)…" : "Exporter un diagnostic"}</button>
       <button onclick={() => app.info && revealItemInDir(app.info.logs_dir)}>Ouvrir les journaux</button>
       <button class="danger" onclick={wipe}>Effacer toutes les données</button>
     </div>

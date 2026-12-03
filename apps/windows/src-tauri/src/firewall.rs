@@ -51,7 +51,7 @@ fn parse_status(out: &str) -> FirewallStatus {
 }
 
 #[cfg(windows)]
-fn powershell(script: &str) -> std::io::Result<std::process::Output> {
+pub fn powershell(script: &str) -> std::io::Result<std::process::Output> {
     use std::os::windows::process::CommandExt;
     std::process::Command::new("powershell.exe")
         .args([

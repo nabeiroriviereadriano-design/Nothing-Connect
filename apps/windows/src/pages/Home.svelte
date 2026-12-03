@@ -20,6 +20,11 @@
     if ((await app.run(api.firewallAllow(), "NOTHING CONNECT est autorisé dans le pare-feu")) !== undefined) fw = await api.firewallStatus();
   }
 
+  let shares = $derived(app.shares.filter((r) => !app.selected || r.peer_id === app.selected).slice(0, 5));
+  function copy(text: string) {
+    navigator.clipboard.writeText(text).then(() => app.toast("Copié"), () => app.toast("Copie impossible", "error"));
+  }
+
   function ring() {
     if (app.selected) app.run(api.command(app.selected, { c: "ring" }), "Le téléphone sonne");
   }
@@ -113,6 +118,22 @@
         {/if}
       </section>
     </div>
+
+    {#if shares.length}
+      <section class="card">
+        <div class="row head"><h2 class="grow">Partagés depuis le téléphone</h2><button class="ghost small" onclick={() => app.run(api.sharesClear().then(() => (app.shares = [])))}>Effacer</button></div>
+        <ul>
+          {#each shares as r (r.at)}
+            <li>
+              <span class="app small nowrap">{ago(r.at)}</span>
+              <span class="ellipsis grow" title={r.content}>{r.content}</span>
+              {#if r.url}<button class="small" onclick={() => app.run(api.sharesOpen(r.url!))}>Ouvrir</button>{/if}
+              <button class="ghost small" onclick={() => copy(r.url ?? r.content)}>Copier</button>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
   </div>
 {/if}
 
@@ -126,6 +147,7 @@
   dt { font-size: 13px; color: var(--muted); }
   dd { margin: 0; }
   .actions { flex-wrap: wrap; margin-top: 6px; }
+  .nowrap { white-space: nowrap; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .card { background: var(--surface); border-radius: var(--r-big); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .head h2 { font-size: 17px; }

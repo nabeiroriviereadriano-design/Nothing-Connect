@@ -16,6 +16,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.core.content.IntentCompat
+import androidx.core.content.pm.ShortcutManagerCompat
 import io.github.nabeiroriviereadriano.nothingconnect.core.Core
 import io.github.nabeiroriviereadriano.nothingconnect.core.PcDevice
 import io.github.nabeiroriviereadriano.nothingconnect.service.ConnectionService
@@ -29,9 +30,36 @@ class ShareActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (Core.prefs.serviceEnabled) ConnectionService.start(this)
+        // Partage direct (PC choisi dans le menu « Partager ») : identifiant du raccourci.
+        wanted = ShareShortcuts.peerOf(intent.getStringExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID))
+        deadline = System.currentTimeMillis() + WAIT_MS
+        pick()
+    }
+
+    private var wanted: String? = null
+    private var deadline = 0L
+    private var waitingShown = false
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /** Attend jusqu'à 5 s la (re)connexion au PC : le service vient peut-être de démarrer. */
+    private fun pick() {
+        if (isFinishing) return
         val pcs = Core.devices.value.filter { it.id in Core.connected.value.keys }
+        val target = wanted?.let { id -> pcs.firstOrNull { it.id == id } }
+        val ready = if (wanted != null) target != null else pcs.isNotEmpty()
+        if (!ready && System.currentTimeMillis() < deadline) {
+            if (!waitingShown) {
+                waitingShown = true
+                Toast.makeText(this, "Connexion au PC…", Toast.LENGTH_SHORT).show()
+            }
+            main.postDelayed({ pick() }, 250)
+            return
+        }
         when {
-            pcs.isEmpty() -> finishWith("Aucun PC connecté. Ouvrez NOTHING CONNECT sur le PC, sur le même Wi-Fi.")
+            target != null -> { share(target); finish() }
+            pcs.isEmpty() || wanted != null -> finishWith(
+                "${wanted?.let { id -> Core.devices.value.firstOrNull { it.id == id }?.name } ?: "Aucun PC"} n'est pas connecté. Ouvrez NOTHING CONNECT sur le PC, sur le même Wi-Fi ou par câble.",
+            )
             pcs.size == 1 -> { share(pcs[0]); finish() }
             else -> setContent {
                 NcTheme {
@@ -51,6 +79,11 @@ class ShareActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onDestroy() {
+        main.removeCallbacksAndMessages(null)
+        super.onDestroy()
     }
 
     private fun finishWith(msg: String) {
@@ -73,7 +106,8 @@ class ShareActivity : ComponentActivity() {
             Toast.makeText(this, "Rien à envoyer.", Toast.LENGTH_SHORT).show()
             return
         }
-        val isLink = !text.contains(Regex("\\s")) && (text.startsWith("http://") || text.startsWith("https://"))
+        // « Titre de la vidéo https://youtu.be/… » (YouTube, navigateurs…) compte comme un lien.
+        val isLink = Regex("(?i)\\bhttps?://\\S+").containsMatchIn(text)
         Core.send(pc.id, JSONObject().put("t", "share").put("kind", if (isLink) "link" else "text").put("content", text))
         Toast.makeText(this, "Envoyé à ${pc.name}", Toast.LENGTH_SHORT).show()
     }
@@ -128,3 +162,5 @@ object OpenFiles {
         }
     }
 }
+
+private const val WAIT_MS = 5_000L

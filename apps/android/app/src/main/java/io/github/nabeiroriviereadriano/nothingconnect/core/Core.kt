@@ -91,6 +91,7 @@ object Core : EventListener, StreamListener {
             "file_transfer", "share_text", "device_status", "notifications", "notification_actions",
             "media_control", "ring", "vibrate", "media_volume", "do_not_disturb",
             "clipboard", "screen_mirror", "phone_audio", "audio_playback", "extended_display",
+            "diagnostic",
         )
         if (io.github.nabeiroriviereadriano.nothingconnect.stream.ControlService.instance != null) caps += "mirror_control"
         return JSONArray(caps)
@@ -170,6 +171,7 @@ object Core : EventListener, StreamListener {
                     capabilities = it.optJSONArray("capabilities")?.let { a -> (0 until a.length()).map { i -> a.getString(i) }.toSet() } ?: emptySet(),
                 )
             }
+        io.github.nabeiroriviereadriano.nothingconnect.share.ShareShortcuts.publish(app, devices.value)
     }
 
     fun broadcast(msg: JSONObject): Int = try { node.broadcastJson(msg.toString()).toInt() } catch (e: Exception) { 0 }

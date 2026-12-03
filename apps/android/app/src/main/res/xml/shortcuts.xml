@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partage direct : chaque PC associé apparaît en tête du menu « Partager » d'Android. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <share-target android:targetClass="io.github.nabeiroriviereadriano.nothingconnect.share.ShareActivity">
+        <data android:mimeType="*/*" />
+        <category android:name="io.github.nabeiroriviereadriano.nothingconnect.SHARE_TO_PC" />
+    </share-target>
+</shortcuts>

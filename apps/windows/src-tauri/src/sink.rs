@@ -144,6 +144,10 @@ impl EventSink for TauriSink {
                 self.media.display.stop_if_peer(&self.app, peer_id);
                 self.media.capture.lock().unwrap().take();
             }
+            Event::Request {
+                message: nc_core::protocol::Message::DiagReport { id, last, text, .. },
+                ..
+            } => crate::diagnostic::on_report(*id, *last, text),
             Event::Request { peer_id, message } => {
                 // Hors du fil réseau : l'ouverture d'un périphérique audio peut prendre du temps.
                 let (media, app, peer, msg) = (
@@ -154,11 +158,43 @@ impl EventSink for TauriSink {
                 );
                 std::thread::spawn(move || media.on_message(&app, &peer, &msg));
             }
-            Event::Share { content, .. } => {
-                self.toast(
-                    "Partage reçu du téléphone",
-                    Some(&content.chars().take(120).collect::<String>()),
-                );
+            Event::Share {
+                peer_id, content, ..
+            } => {
+                let url = crate::links::extract_url(content);
+                crate::links::record(crate::links::Received {
+                    at: std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .map(|d| d.as_millis() as i64)
+                        .unwrap_or(0),
+                    peer_id: peer_id.clone(),
+                    url: url.clone(),
+                    content: content.clone(),
+                });
+                let opened = match &url {
+                    Some(u) if s.link_action == nc_core::LinkAction::Open => {
+                        use tauri_plugin_opener::OpenerExt;
+                        match self.app.opener().open_url(u, None::<&str>) {
+                            Ok(()) => true,
+                            Err(e) => {
+                                tracing::warn!("ouverture du lien impossible : {e}");
+                                false
+                            }
+                        }
+                    }
+                    _ => false,
+                };
+                if !opened {
+                    crate::clipboard::apply_remote(url.as_deref().unwrap_or(content));
+                    self.toast(
+                        if url.is_some() {
+                            "Lien reçu du téléphone (copié)"
+                        } else {
+                            "Texte reçu du téléphone (copié)"
+                        },
+                        Some(&content.chars().take(120).collect::<String>()),
+                    );
+                }
             }
             _ => {}
         }

@@ -1,5 +1,12 @@
 # Notes de version
 
+## 0.6.0
+
+- **Liens partagés ouverts sur le PC** : sur le téléphone, Partager › NOTHING CONNECT depuis YouTube, le navigateur, Maps… et le lien s'ouvre dans le navigateur du PC. Réglage « Quand un lien arrive » : l'ouvrir ou le copier. Les partages « titre + lien » sont reconnus. Seuls les liens http et https sont ouverts.
+- **Partagés depuis le téléphone** sur l'accueil du PC : les derniers liens et textes reçus, avec Ouvrir et Copier.
+- **Partage direct** : chaque PC associé apparaît en tête du menu Partager d'Android. Si le PC n'est pas encore connecté, le téléphone attend jusqu'à 5 s au lieu d'échouer.
+- **Diagnostic exportable** (Paramètres › Diagnostic) : un .zip dans Téléchargements\NOTHING CONNECT avec l'état du PC (Windows, processeur, carte graphique, réseau), la latence mesurée avec chaque téléphone, l'écran étendu, l'USB, le pare-feu, les journaux du PC et le rapport du téléphone (autorisations, liaison, décodeurs vidéo, journal de l'appli). Aucune clé.
+
 ## 0.5.1
 
 - **Le pilote d'écran étendu n'est plus à réinstaller après une mise à jour.** Lancé par-dessus une version installée, l'installateur proposait « Désinstaller avant d'installer » (choix par défaut) et l'ancien désinstalleur retirait alors le pilote, la règle du pare-feu, les outils USB et le démarrage automatique. L'installateur garde maintenant tout cela, comme la mise à jour depuis l'application. La désinstallation depuis les Paramètres Windows retire toujours tout.

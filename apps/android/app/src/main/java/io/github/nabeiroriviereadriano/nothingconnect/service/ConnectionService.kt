@@ -123,7 +123,8 @@ class ConnectionService : LifecycleService() {
             "request" -> {
                 val peer = e.getString("peer_id")
                 val msg = e.getJSONObject("message")
-                if (!Streams.handle(peer, msg)) commands?.handle(peer, msg)
+                if (msg.optString("t") == "diag_request") Diagnostic.answer(this, peer, msg.getInt("id"))
+                else if (!Streams.handle(peer, msg)) commands?.handle(peer, msg)
             }
             "clipboard" -> if (Core.prefs.receiveClipboard) {
                 // Écrire dans le presse-papiers est permis en arrière-plan.

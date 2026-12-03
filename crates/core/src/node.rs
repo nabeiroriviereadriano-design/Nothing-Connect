@@ -452,6 +452,16 @@ impl Node {
         }
     }
 
+    /// Envoie un `Ping` mesuré (voir `last_rtt`). `false` si le pair n'est pas connecté.
+    pub fn ping(&self, peer_id: &str, nonce: u64) -> bool {
+        self.inner.session(peer_id).is_some_and(|s| s.ping(nonce))
+    }
+
+    /// Dernier aller-retour réseau mesuré avec un pair connecté.
+    pub fn last_rtt(&self, peer_id: &str) -> Option<std::time::Duration> {
+        self.inner.session(peer_id).and_then(|s| s.rtt())
+    }
+
     /// Variante JSON (liaisons Kotlin / TypeScript) : le message est validé avant envoi.
     pub fn send_json(&self, peer_id: &str, json: &str) -> Result<()> {
         self.send(peer_id, parse_message(json)?)

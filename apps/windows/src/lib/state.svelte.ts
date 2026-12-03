@@ -3,7 +3,7 @@ import {
   api,
   type AppEntry, type AppInfo, type CoreEvent, type DeviceRecord, type DeviceStatus, type MediaSession,
   type NotificationRecord, type PeerLink, type PhoneNotification, type Settings, type TransferRecord, type TransferState,
-  type StreamKind, type StreamParams, type UsbStatus,
+  type StreamKind, type StreamParams, type UsbStatus, type Received,
 } from "./api";
 
 /** Téléchargement des outils USB (adb) en cours. */
@@ -48,6 +48,8 @@ class AppStore {
   history = $state<NotificationRecord[]>([]);
   transfers = $state<Record<string, LiveTransfer>>({});
   past = $state<TransferRecord[]>([]);
+  /** Liens et textes reçus du téléphone (menu Partager). */
+  shares = $state<Received[]>([]);
   incoming = $state<Incoming[]>([]);
   pairingRequest = $state<PairingRequest | null>(null);
   pairingOpen = $state(false);
@@ -120,6 +122,7 @@ class AppStore {
     this.usb = await api.usbStatus();
     this.info = await api.appInfo();
     this.settings = await api.getSettings();
+    this.shares = await api.sharesList().catch(() => []);
     const snap = await api.snapshot();
     this.status = snap.status;
     this.media = snap.media;
@@ -192,8 +195,8 @@ class AppStore {
         this.media[e.peer_id] = e.sessions;
         break;
       case "share":
-        this.toast(e.kind === "link" ? "Lien reçu du téléphone (copié)" : "Texte reçu du téléphone (copié)");
-        navigator.clipboard?.writeText(e.content).catch(() => {});
+        // Ouverture ou copie faites par l'application (même fenêtre fermée).
+        api.sharesList().then((s) => (this.shares = s)).catch(() => {});
         break;
       case "clipboard":
         break;
