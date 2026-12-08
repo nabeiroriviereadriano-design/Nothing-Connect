@@ -1,7 +1,7 @@
 //! Commandes appelées par l'interface (invoke). Chaque commande renvoie une erreur lisible.
 
 use crate::AppState;
-use nc_core::protocol::{MediaAction, Message, RemoteCommand, ShareKind};
+use nc_core::protocol::{MediaAction, Message, RemoteCommand};
 use nc_core::{DeviceRecord, NotificationRecord, PeerLink, Settings, TransferRecord};
 use serde::Serialize;
 use std::path::PathBuf;
@@ -75,6 +75,12 @@ async fn usb_tools_install() -> R<String> {
     tauri::async_runtime::spawn_blocking(crate::adb::install_tools)
         .await
         .map_err(|e| e.to_string())?
+}
+
+/// Raccourcis clavier globaux proposés (le premier est celui par défaut).
+#[tauri::command]
+fn hotkey_presets() -> Vec<&'static str> {
+    crate::hotkey::PRESETS.to_vec()
 }
 
 /// Liens et textes reçus du téléphone (les plus récents d'abord).
@@ -240,28 +246,7 @@ fn send_paths(s: State<AppState>, peer_id: String, paths: Vec<String>) -> R<Stri
 
 #[tauri::command]
 fn send_text(s: State<AppState>, peer_id: String, content: String) -> R<()> {
-    let trimmed = content.trim();
-    if trimmed.is_empty() {
-        return Err("Texte vide".into());
-    }
-    let is_link = !trimmed.contains(char::is_whitespace)
-        && (trimmed.starts_with("http://") || trimmed.starts_with("https://"));
-    let kind = if is_link {
-        ShareKind::Link
-    } else {
-        ShareKind::Text
-    };
-    s.node
-        .lock()
-        .unwrap()
-        .send(
-            &peer_id,
-            Message::Share {
-                kind,
-                content: trimmed.into(),
-            },
-        )
-        .map_err(e)
+    crate::hotkey::share_text(&s.node.lock().unwrap(), &peer_id, &content).map(|_| ())
 }
 
 #[tauri::command]
@@ -409,14 +394,27 @@ fn get_settings(s: State<AppState>) -> Settings {
 }
 
 #[tauri::command]
-fn set_settings(s: State<AppState>, settings: Settings) -> R<()> {
+fn set_settings(app: tauri::AppHandle, s: State<AppState>, settings: Settings) -> R<()> {
     s.node
         .lock()
         .unwrap()
         .set_settings(settings.clone())
         .map_err(e)?;
-    *s.settings.write().unwrap() = settings;
+    let old = std::mem::replace(&mut *s.settings.write().unwrap(), settings.clone());
     crate::adb::wake();
+    if old.hotkey != settings.hotkey {
+        if let Err(err) = crate::hotkey::apply(&app, &settings.hotkey) {
+            // Raccourci pris par une autre application : on garde l'ancien.
+            let back = Settings {
+                hotkey: old.hotkey.clone(),
+                ..settings
+            };
+            let _ = s.node.lock().unwrap().set_settings(back.clone());
+            *s.settings.write().unwrap() = back;
+            let _ = crate::hotkey::apply(&app, &old.hotkey);
+            return Err(err);
+        }
+    }
     Ok(())
 }
 
@@ -656,10 +654,12 @@ fn display_start(
     portrait: bool,
     touch: Option<bool>,
     gpu: Option<bool>,
+    eco: Option<bool>,
 ) -> R<()> {
     s.media.display.set_quality(scale, quality, fps);
     s.media.display.set_touch(touch.unwrap_or(true));
     s.media.display.set_gpu(gpu.unwrap_or(true));
+    s.media.display.set_eco(eco.unwrap_or(true));
     let params = nc_core::protocol::StreamParams {
         codec: Some("jpeg".into()),
         portrait: Some(portrait),
@@ -688,8 +688,12 @@ fn display_tune(
     fps: u32,
     touch: Option<bool>,
     gpu: Option<bool>,
+    eco: Option<bool>,
 ) {
     s.media.display.set_quality(scale, quality, fps);
+    if let Some(e) = eco {
+        s.media.display.set_eco(e);
+    }
     if let Some(t) = touch {
         s.media.display.set_touch(t);
     }
@@ -761,5 +765,6 @@ pub fn handler() -> impl Fn(tauri::ipc::Invoke) -> bool + Send + Sync + 'static 
         shares_clear,
         shares_open,
         diagnostic_export,
+        hotkey_presets,
     ]
 }

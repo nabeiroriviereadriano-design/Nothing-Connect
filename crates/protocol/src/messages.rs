@@ -64,6 +64,8 @@ pub enum Capability {
     DisplayPause,
     /// Rapport de diagnostic sur demande (`diag_request` / `diag_report`).
     Diagnostic,
+    /// Le PC reçoit les touches d'une télécommande de présentation (`present_key`).
+    Presentation,
     #[serde(other)]
     Unknown,
 }
@@ -152,6 +154,28 @@ pub enum InputEvent {
     Text {
         text: String,
     },
+}
+
+/// Touche d'une télécommande de présentation (comme un pointeur de présentation USB :
+/// Page suivante / précédente, F5, Maj+F5, Échap, B), envoyée à la fenêtre active du PC.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PresentKey {
+    /// Diapositive suivante (Page suivante).
+    Next,
+    /// Diapositive précédente (Page précédente).
+    Prev,
+    /// Lancer le diaporama depuis le début (F5).
+    Start,
+    /// Lancer le diaporama depuis la diapositive actuelle (Maj+F5).
+    StartHere,
+    /// Terminer le diaporama (Échap).
+    End,
+    /// Écran noir / retour (B).
+    Black,
+    /// Touche d'une version plus récente : ignorée.
+    #[serde(other)]
+    Unknown,
 }
 
 /// Touche ou geste envoyé par le téléphone pendant l'écran étendu.
@@ -508,6 +532,15 @@ pub enum Message {
     DisplayPause {
         paused: bool,
     },
+    /// Téléphone → PC : touche de la télécommande de présentation.
+    PresentKey {
+        key: PresentKey,
+    },
+    /// Téléphone → PC : batterie faible → l'écran étendu passe en mode économie (`true`), ou
+    /// revient à la normale (`false`). Le PC plafonne images/s et qualité.
+    DisplayPowerSave {
+        save: bool,
+    },
     /// PC → téléphone : demande un rapport de diagnostic (version, réglages, journaux).
     DiagRequest {
         id: u32,
@@ -549,6 +582,26 @@ mod tests {
         assert_eq!(
             t,
             Message::DisplayInput(DisplayAction::Text { text: "é".into() })
+        );
+    }
+
+    #[test]
+    fn present_key_json_shape() {
+        let m: Message = serde_json::from_str(r#"{"t":"present_key","key":"start_here"}"#).unwrap();
+        assert_eq!(
+            m,
+            Message::PresentKey {
+                key: PresentKey::StartHere
+            }
+        );
+        let m: Message = serde_json::from_str(r#"{"t":"display_power_save","save":true}"#).unwrap();
+        assert_eq!(m, Message::DisplayPowerSave { save: true });
+        let m: Message = serde_json::from_str(r#"{"t":"present_key","key":"laser"}"#).unwrap();
+        assert_eq!(
+            m,
+            Message::PresentKey {
+                key: PresentKey::Unknown
+            }
         );
     }
 

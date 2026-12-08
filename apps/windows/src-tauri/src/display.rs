@@ -107,6 +107,8 @@ pub struct DisplayStatus {
     pub encoder: Option<String>,
     /// Le téléphone a quitté l'écran étendu (autre appli, écran éteint) : envoi suspendu.
     pub paused: bool,
+    /// Mode économie en cours (batterie du téléphone faible).
+    pub power_save: bool,
 }
 
 /// Compteurs de la session en cours (mis à jour chaque seconde par le fil de capture).
@@ -169,6 +171,8 @@ mod stub {
         pub fn set_paused(&self, _peer: &str, _paused: bool) {}
         pub fn request_frame(&self) {}
         pub fn set_quality(&self, _scale: f32, _jpeg_quality: u8, _fps: u32) {}
+        pub fn set_power_save(&self, _on: bool) {}
+        pub fn set_eco(&self, _allowed: bool) {}
     }
 }
 
@@ -800,6 +804,12 @@ mod win {
         scale_pct: AtomicU32,
         quality: Arc<AtomicU8>,
         fps: Arc<AtomicU32>,
+        /// Mode économie (batterie faible du téléphone) : images/s et qualité plafonnées sans
+        /// toucher aux réglages de l'utilisateur.
+        save: Arc<AtomicBool>,
+        /// Demande du téléphone (batterie basse) et réglage « Économie » de l'utilisateur.
+        save_asked: AtomicBool,
+        eco: AtomicBool,
         rect: Mutex<Option<(i32, i32, i32, i32)>>,
     }
 
@@ -816,6 +826,9 @@ mod win {
                 scale_pct: AtomicU32::new(75),
                 quality: Arc::new(AtomicU8::new(70)),
                 fps: Arc::new(AtomicU32::new(30)),
+                save: Arc::new(AtomicBool::new(false)),
+                save_asked: AtomicBool::new(false),
+                eco: AtomicBool::new(true),
                 rect: Mutex::new(None),
             }
         }
@@ -957,6 +970,26 @@ mod win {
             );
         }
 
+        /// Mode économie : plafonne images/s (≤ 30) et qualité pendant que la batterie du
+        /// téléphone est basse. Réversible, sans modifier les réglages enregistrés.
+        pub fn set_power_save(&self, on: bool) {
+            self.save_asked.store(on, Ordering::SeqCst);
+            self.apply_save();
+        }
+
+        /// Réglage « Économie si la batterie du téléphone est faible ».
+        pub fn set_eco(&self, allowed: bool) {
+            self.eco.store(allowed, Ordering::SeqCst);
+            self.apply_save();
+        }
+
+        fn apply_save(&self) {
+            let on = self.save_asked.load(Ordering::SeqCst) && self.eco.load(Ordering::SeqCst);
+            if self.save.swap(on, Ordering::SeqCst) != on {
+                self.force_frame.store(true, Ordering::SeqCst);
+            }
+        }
+
         pub fn status(&self, app: &AppHandle) -> DisplayStatus {
             let exe = setup_exe(app);
             // « status » sort avec le code 2 si le pilote est absent : on lit la sortie quel que soit le code.
@@ -1017,6 +1050,7 @@ mod win {
                     .map(|_| self.stats.encoder.lock().unwrap().clone())
                     .filter(|e| !e.is_empty()),
                 paused: a.is_some() && self.paused.load(Ordering::Relaxed),
+                power_save: a.is_some() && self.save.load(Ordering::Relaxed),
             }
         }
 
@@ -1129,7 +1163,7 @@ mod win {
                 },
             );
 
-            let (app2, peer2, force, quality, fps, stats, gpu, paused) = (
+            let (app2, peer2, force, quality, fps, stats, gpu, paused, save) = (
                 app.clone(),
                 peer.to_string(),
                 self.force_frame.clone(),
@@ -1138,6 +1172,7 @@ mod win {
                 self.stats.clone(),
                 self.gpu.clone(),
                 self.paused.clone(),
+                self.save.clone(),
             );
             paused.store(false, Ordering::SeqCst);
             *stats.encoder.lock().unwrap() = String::new();
@@ -1211,12 +1246,13 @@ mod win {
                             stop.clone(),
                             stats.clone(),
                         );
-                        let (app2, peer2, quality, fps, gpu) = (
+                        let (app2, peer2, quality, fps, gpu, save) = (
                             app2.clone(),
                             peer2.clone(),
                             quality.clone(),
                             fps.clone(),
                             gpu.clone(),
+                            save.clone(),
                         );
                         std::thread::Builder::new()
                             .name("nc-display-enc".into())
@@ -1231,6 +1267,7 @@ mod win {
                                     quality,
                                     fps,
                                     gpu,
+                                    save,
                                     hz,
                                     h264,
                                     recycle: recycle_tx,
@@ -1245,10 +1282,13 @@ mod win {
                             std::thread::sleep(Duration::from_millis(50));
                             continue;
                         }
-                        let f = match fps.load(Ordering::Relaxed) {
+                        let mut f = match fps.load(Ordering::Relaxed) {
                             0 => hz,
                             f => f,
                         };
+                        if save.load(Ordering::Relaxed) {
+                            f = f.min(30);
+                        }
                         let interval = Duration::from_micros(1_000_000 / f.max(1) as u64);
                         let asked = force.swap(false, Ordering::SeqCst);
                         if asked {
@@ -1323,6 +1363,7 @@ mod win {
                         quality: Arc<AtomicU8>,
                         fps: Arc<AtomicU32>,
                         gpu: Arc<AtomicBool>,
+                        save: Arc<AtomicBool>,
                         hz: u32,
                         h264: bool,
                         recycle: std::sync::mpsc::Sender<Vec<u8>>,
@@ -1375,7 +1416,12 @@ mod win {
                                 }
                                 continue;
                             };
-                            let q = c.quality.load(Ordering::Relaxed);
+                            let save = c.save.load(Ordering::Relaxed);
+                            let q = if save {
+                                c.quality.load(Ordering::Relaxed).min(45)
+                            } else {
+                                c.quality.load(Ordering::Relaxed)
+                            };
                             if !c.h264 {
                                 if encode_jpeg(&frame.bgra, frame.w, frame.h, q, &mut jpeg).is_ok()
                                 {
@@ -1388,10 +1434,13 @@ mod win {
                                 let _ = c.recycle.send(frame.bgra);
                                 continue;
                             }
-                            let f = match c.fps.load(Ordering::Relaxed) {
+                            let mut f = match c.fps.load(Ordering::Relaxed) {
                                 0 => c.hz,
                                 f => f,
                             };
+                            if save {
+                                f = f.min(30);
+                            }
                             let gpu = c.gpu.load(Ordering::Relaxed) && !hw_failed;
                             // (Re)création si la définition, la qualité, la fréquence ou le choix
                             // d'encodeur change.
@@ -1498,6 +1547,9 @@ mod win {
 
         /// Débranche le moniteur virtuel (Windows replace les fenêtres sur l'écran principal).
         pub fn stop(&self, app: &AppHandle) {
+            // Le téléphone renvoie l'état de sa batterie à chaque ouverture de l'écran étendu.
+            self.save_asked.store(false, Ordering::SeqCst);
+            self.save.store(false, Ordering::SeqCst);
             if let Some(a) = self.stop_thread() {
                 crate::wininput::release_all();
                 remove_monitor(a.backend);

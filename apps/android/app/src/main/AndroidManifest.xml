@@ -99,6 +99,13 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density"
             android:theme="@style/Theme.NothingConnect" />
 
+        <!-- Télécommande de présentation (touches volume = diapositives, écran allumé). -->
+        <activity
+            android:name=".ui.PresenterActivity"
+            android:exported="false"
+            android:label="Présentation"
+            android:theme="@style/Theme.NothingConnect" />
+
         <!-- Envoi du presse-papiers (lecture permise uniquement au premier plan). -->
         <activity
             android:name=".stream.ClipboardSendActivity"

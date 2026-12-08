@@ -27,6 +27,8 @@ pub struct Settings {
     pub ble_advertise: bool,
     /// Que faire d'un lien partagé depuis le téléphone.
     pub link_action: LinkAction,
+    /// Raccourci clavier global du PC qui envoie le presse-papiers au téléphone (vide = aucun).
+    pub hotkey: String,
 }
 
 /// Lien reçu du téléphone (menu Partager).
@@ -56,6 +58,7 @@ impl Default for Settings {
             usb_adb: true,
             ble_advertise: true,
             link_action: LinkAction::Open,
+            hotkey: "Ctrl+Alt+P".into(),
         }
     }
 }

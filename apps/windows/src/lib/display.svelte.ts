@@ -55,7 +55,7 @@ class DisplayController {
     if (!app.selected) return;
     const p = prefs.display;
     this.starting = true;
-    const ok = await app.run(api.displayStart(app.selected, p.scale, p.quality, p.fps, p.portrait, p.touch, p.gpu));
+    const ok = await app.run(api.displayStart(app.selected, p.scale, p.quality, p.fps, p.portrait, p.touch, p.gpu, p.eco));
     if (ok === undefined) this.starting = false;
     else app.toast("Ouverture de l'écran sur le téléphone…");
     setTimeout(() => { this.starting = false; this.refresh(); }, 8000);
@@ -75,7 +75,7 @@ class DisplayController {
     savePrefs();
     if (this.active && (key === "quality" || key === "fps" || key === "touch" || key === "gpu")) {
       const p = prefs.display;
-      await api.displayTune(p.scale, p.quality, p.fps, p.touch, p.gpu).catch(() => {});
+      await api.displayTune(p.scale, p.quality, p.fps, p.touch, p.gpu, p.eco).catch(() => {});
     }
   }
 

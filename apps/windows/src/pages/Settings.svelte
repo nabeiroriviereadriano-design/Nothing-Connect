@@ -62,6 +62,10 @@
       updError = `Échec : ${e}. La version actuelle reste installée.`;
     }
   }
+  let presets = $state<string[]>([]);
+  api.hotkeyPresets().then((p) => (presets = p)).catch(() => {});
+  const keyLabel = (k: string) => k.replace("Space", "Espace");
+
   let diagBusy = $state(false);
   async function exportDiagnostic() {
     diagBusy = true;
@@ -116,6 +120,20 @@
     <Segmented label="Quand un lien arrive" value={s.link_action} onchange={(v) => patch({ link_action: v })}
       options={[{ value: "open", label: "L'ouvrir dans le navigateur" }, { value: "copy", label: "Le copier" }]} />
     <p class="muted small">Sur le téléphone : Partager › NOTHING CONNECT (YouTube, navigateur, Maps…). Les derniers reçus sont sur l'accueil. Les textes sont toujours copiés.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Raccourci clavier</h2>
+    <div class="row">
+      <div class="grow">
+        <div>Envoyer au téléphone ce qui est copié</div>
+        <div class="small muted">Texte, lien, fichiers copiés dans l'Explorateur ou image (capture Win+Maj+S), même fenêtre fermée.</div>
+      </div>
+      <select value={s.hotkey} onchange={(e) => patch({ hotkey: e.currentTarget.value })}>
+        {#each presets as k (k)}<option value={k}>{keyLabel(k)}</option>{/each}
+        <option value="">Désactivé</option>
+      </select>
+    </div>
   </section>
 
   <section class="panel">

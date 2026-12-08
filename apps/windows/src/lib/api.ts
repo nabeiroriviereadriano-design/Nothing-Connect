@@ -116,6 +116,7 @@ export interface Settings {
   usb_adb: boolean;
   ble_advertise: boolean;
   link_action: "open" | "copy";
+  hotkey: string;
 }
 
 /** Lien ou texte partagé depuis le téléphone. */
@@ -207,11 +208,11 @@ export const api = {
   androidInstall: (serial: string | null) => invoke<string>("android_install", { serial }),
   displayStatus: () => invoke<DisplayStatus>("display_status"),
   displaySetup: (action: "install" | "uninstall" | "enable-testsigning" | "install-vdd") => invoke<string>("display_setup", { action }),
-  displayStart: (peerId: string, scale: number, quality: number, fps: number, portrait: boolean, touch: boolean, gpu: boolean) =>
-    invoke<void>("display_start", { peerId, scale, quality, fps, portrait, touch, gpu }),
+  displayStart: (peerId: string, scale: number, quality: number, fps: number, portrait: boolean, touch: boolean, gpu: boolean, eco: boolean) =>
+    invoke<void>("display_start", { peerId, scale, quality, fps, portrait, touch, gpu, eco }),
   displayStop: () => invoke<void>("display_stop"),
-  displayTune: (scale: number, quality: number, fps: number, touch: boolean, gpu: boolean) =>
-    invoke<void>("display_tune", { scale, quality, fps, touch, gpu }),
+  displayTune: (scale: number, quality: number, fps: number, touch: boolean, gpu: boolean, eco: boolean) =>
+    invoke<void>("display_tune", { scale, quality, fps, touch, gpu, eco }),
   uiPrefsGet: () => invoke<Record<string, unknown>>("ui_prefs_get"),
   firewallStatus: () => invoke<FirewallStatus>("firewall_status"),
   firewallAllow: () => invoke<void>("firewall_allow"),
@@ -219,6 +220,7 @@ export const api = {
   sharesClear: () => invoke<void>("shares_clear"),
   sharesOpen: (url: string) => invoke<void>("shares_open", { url }),
   diagnosticExport: () => invoke<string>("diagnostic_export"),
+  hotkeyPresets: () => invoke<string[]>("hotkey_presets"),
   usbToolsInstall: () => invoke<string>("usb_tools_install"),
   uiPrefsSet: (prefs: object) => invoke<void>("ui_prefs_set", { prefs }),
 };
@@ -231,5 +233,5 @@ export interface DisplayStatus {
   supported: boolean; installed: boolean; testsigning: boolean; active_peer: string | null;
   width: number; height: number; setup_available: boolean;
   vdd_installed: boolean; backend: "nothing-connect" | "vdd" | null;
-  codec: "h264" | "jpeg" | null; fps: number; kbps: number; refresh_hz: number; encoder: string | null; paused: boolean;
+  codec: "h264" | "jpeg" | null; fps: number; kbps: number; refresh_hz: number; encoder: string | null; paused: boolean; power_save: boolean;
 }

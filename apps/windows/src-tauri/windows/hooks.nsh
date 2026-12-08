@@ -38,6 +38,14 @@ FunctionEnd
 !macro NSIS_HOOK_POSTINSTALL
   ; Entrée « Envoyer vers > NOTHING CONNECT » dans l'Explorateur.
   CreateShortCut "$APPDATA\Microsoft\Windows\SendTo\NOTHING CONNECT.lnk" "$INSTDIR\${MAINBINARYNAME}.exe" "" "$INSTDIR\${MAINBINARYNAME}.exe" 0
+  ; Clic droit « Envoyer au téléphone » sur un fichier ou un dossier (HKCU, sans droits admin).
+  ; Sous Windows 11 : dans « Afficher plus d'options ». %V tient aussi pour un dossier.
+  WriteRegStr HKCU "Software\Classes\*\shell\NothingConnectSend" "" "Envoyer au téléphone"
+  WriteRegStr HKCU "Software\Classes\*\shell\NothingConnectSend" "Icon" "$INSTDIR\${MAINBINARYNAME}.exe,0"
+  WriteRegStr HKCU "Software\Classes\*\shell\NothingConnectSend\command" "" '"$INSTDIR\${MAINBINARYNAME}.exe" "%1"'
+  WriteRegStr HKCU "Software\Classes\Directory\shell\NothingConnectSend" "" "Envoyer au téléphone"
+  WriteRegStr HKCU "Software\Classes\Directory\shell\NothingConnectSend" "Icon" "$INSTDIR\${MAINBINARYNAME}.exe,0"
+  WriteRegStr HKCU "Software\Classes\Directory\shell\NothingConnectSend\command" "" '"$INSTDIR\${MAINBINARYNAME}.exe" "%V"'
   ; Outil du pilote mis de côté pendant la mise à niveau : la nouvelle version l'a remplacé.
   ${If} $NcKeepDir != ""
     Delete "$NcKeepDir\driver\NcDisplaySetup.exe.keep"
@@ -74,6 +82,9 @@ FunctionEnd
     ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --cleanup-usb-tools'
   ${EndIf}
   Delete "$APPDATA\Microsoft\Windows\SendTo\NOTHING CONNECT.lnk"
+  ; Entrées de menu contextuel « Envoyer au téléphone » (réécrites à chaque installation).
+  DeleteRegKey HKCU "Software\Classes\*\shell\NothingConnectSend"
+  DeleteRegKey HKCU "Software\Classes\Directory\shell\NothingConnectSend"
   ${If} $UpdateMode <> 1
     ; Démarrage automatique éventuellement activé dans l'application.
     DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "NOTHING CONNECT"

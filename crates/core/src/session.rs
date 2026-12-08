@@ -677,6 +677,8 @@ fn dispatch(inner: &Arc<Inner>, s: &Arc<Session>, m: Message) -> Option<String> 
         | Message::DisplayInput(_)
         | Message::DisplayPause { .. }
         | Message::DiagRequest { .. }
+        | Message::PresentKey { .. }
+        | Message::DisplayPowerSave { .. }
         | Message::DiagReport { .. }
         | Message::DisplayPointer { .. }) => inner.emit(Event::Request {
             peer_id: peer,

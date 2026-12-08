@@ -11,6 +11,7 @@ mod diagnostic;
 mod display;
 mod firewall;
 mod h264enc;
+mod hotkey;
 mod links;
 mod media;
 #[cfg(windows)]
@@ -68,6 +69,7 @@ fn device_info() -> DeviceInfo {
             Capability::DisplayTouch,
             Capability::DisplayPause,
             Capability::Diagnostic,
+            Capability::Presentation,
         ],
     }
 }
@@ -145,6 +147,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .setup(move |app| {
             let data_dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&data_dir)?;
@@ -205,6 +208,16 @@ pub fn run() {
                 ble: Mutex::new(ble_adv),
             });
             clipboard::start(app.handle().clone());
+            let accel = app
+                .state::<AppState>()
+                .settings
+                .read()
+                .unwrap()
+                .hotkey
+                .clone();
+            if let Err(e) = hotkey::apply(app.handle(), &accel) {
+                tracing::warn!("{e}");
+            }
             let tools = app.state::<AppState>().data_dir.join("platform-tools");
             adb::start(app.handle().clone(), tools);
             tray::create(app.handle())?;

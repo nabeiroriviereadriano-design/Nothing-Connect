@@ -166,6 +166,13 @@ private fun HomeScreen(onPair: () -> Unit) {
         }
     }
     StreamsPanel(online)
+    Panel {
+        Text("Télécommande de présentation", style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
+        Text("PowerPoint, Google Slides ou un PDF en plein écran sur le PC : diapositives avec les touches volume, chronomètre.", color = Nc.Muted)
+        Secondary("Ouvrir la télécommande", enabled = online.isNotEmpty()) {
+            ctx.startActivity(android.content.Intent(ctx, PresenterActivity::class.java))
+        }
+    }
     Permissions()
 }
 

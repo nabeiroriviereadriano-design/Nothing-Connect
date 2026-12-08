@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Partage direct : chaque PC associé apparaît en tête du menu « Partager » d'Android. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Appui long sur l'icône : télécommande de présentation. -->
+    <shortcut
+        android:shortcutId="presenter"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_presenter">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.github.nabeiroriviereadriano.nothingconnect"
+            android:targetClass="io.github.nabeiroriviereadriano.nothingconnect.ui.PresenterActivity" />
+    </shortcut>
     <share-target android:targetClass="io.github.nabeiroriviereadriano.nothingconnect.share.ShareActivity">
         <data android:mimeType="*/*" />
         <category android:name="io.github.nabeiroriviereadriano.nothingconnect.SHARE_TO_PC" />

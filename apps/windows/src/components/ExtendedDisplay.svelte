@@ -91,6 +91,8 @@
       </div>
       {#if st.paused}
         <p class="muted small">En pause : le téléphone affiche une autre appli. Touchez la notification « Écran étendu » sur le téléphone pour reprendre.</p>
+      {:else if st.power_save}
+        <p class="muted small">Mode économie : batterie du téléphone faible, 30 images/s et qualité réduite jusqu'à la recharge.</p>
       {/if}
     {:else if !app.has("extended_display") && app.device}
       <p class="muted small">Mettez à jour l'application Android pour utiliser l'écran étendu.</p>
@@ -120,6 +122,10 @@
       <Segmented label="Toucher" value={p.touch} onchange={(v) => display.change("touch", v)} options={[
         { value: true, label: "Tactile", hint: "Comme un écran tactile : défiler, zoomer, appui long, gestes à 3 et 4 doigts" },
         { value: false, label: "Souris", hint: "Un doigt déplace et clique comme une souris" },
+      ]} />
+      <Segmented label="Batterie faible" value={p.eco} onchange={(v) => display.change("eco", v)} options={[
+        { value: true, label: "Économiser", hint: "Sous 20 % hors charge : 30 images/s et qualité réduite, retour à la normale à 25 % ou en charge" },
+        { value: false, label: "Garder la qualité" },
       ]} />
     </div>
     {#if p.touch}

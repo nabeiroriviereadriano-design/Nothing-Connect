@@ -21,6 +21,7 @@ tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-updater = "2"
 tauri-plugin-process = "2"
+tauri-plugin-global-shortcut = "2"
 nc-core = { workspace = true, features = ["mdns"] }
 nc-security = { workspace = true, features = ["os-keyring"] }
 serde.workspace = true
@@ -41,7 +42,8 @@ jpeg-encoder = { version = "0.7", features = ["simd"] }
 openh264 = "0.9"
 sha2.workspace = true
 hex.workspace = true
-arboard = { version = "3", default-features = false }
+arboard = { version = "3", default-features = false, features = ["image-data"] }
+png = "0.18"
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62", features = [

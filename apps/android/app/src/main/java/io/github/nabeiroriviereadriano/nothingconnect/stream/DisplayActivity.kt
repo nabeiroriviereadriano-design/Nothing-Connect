@@ -61,6 +61,13 @@ class DisplayActivity : ComponentActivity(), SurfaceHolder.Callback {
     private lateinit var view: SurfaceView
     @Volatile private var surfaceOk = false
     private var announced = false
+
+    /** Mode économie demandé au PC (batterie < 20 % hors charge, jusqu'à 25 % ou la charge). */
+    private var powerSave = false
+    private var batteryWatch = false
+    private val batteryReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) = onBattery(i)
+    }
     private var stoppedByPc = false
     private val main = Handler(Looper.getMainLooper())
     private var maxHz = 60
@@ -185,6 +192,14 @@ class DisplayActivity : ComponentActivity(), SurfaceHolder.Callback {
         announced = true
         Streams.displayPeer.value = peer
         postNotification()
+        // État « collant » : reçu tout de suite, puis à chaque changement de la batterie.
+        if (!batteryWatch) {
+            batteryWatch = true
+            androidx.core.content.ContextCompat.registerReceiver(
+                this, batteryReceiver, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+        }
         val params = JSONObject().put("codec", "h264").put("width", w).put("height", h)
             .put("dpi", resources.displayMetrics.densityDpi).put("refresh_hz", maxHz)
         Core.send(peer, Streams.startMessage("display", params))
@@ -636,7 +651,21 @@ class DisplayActivity : ComponentActivity(), SurfaceHolder.Callback {
 
     private fun pcPause() = Core.devices.value.firstOrNull { it.id == peer }?.capabilities?.contains("display_pause") == true
 
+    private fun onBattery(i: Intent) {
+        val level = i.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1)
+        val scale = i.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100)
+        if (level < 0 || scale <= 0) return
+        val pct = level * 100 / scale
+        val charging = i.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0
+        val low = if (powerSave) !(charging || pct >= 25) else !charging && pct < 20
+        if (low != powerSave) {
+            powerSave = low
+            Core.send(peer, JSONObject().put("t", "display_power_save").put("save", low))
+        }
+    }
+
     override fun onDestroy() {
+        if (batteryWatch) runCatching { unregisterReceiver(batteryReceiver) }
         main.removeCallbacksAndMessages(null)
         if (instance === this) {
             instance = null

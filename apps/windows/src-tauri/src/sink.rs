@@ -140,6 +140,10 @@ impl EventSink for TauriSink {
                 peer_id,
                 message: nc_core::protocol::Message::DisplayPause { paused },
             } => self.media.display.set_paused(peer_id, *paused),
+            Event::Request {
+                message: nc_core::protocol::Message::DisplayPowerSave { save },
+                ..
+            } => self.media.display.set_power_save(*save),
             Event::PeerDisconnected { peer_id, .. } | Event::DeviceRemoved { peer_id } => {
                 self.media.display.stop_if_peer(&self.app, peer_id);
                 self.media.capture.lock().unwrap().take();
@@ -148,6 +152,16 @@ impl EventSink for TauriSink {
                 message: nc_core::protocol::Message::DiagReport { id, last, text, .. },
                 ..
             } => crate::diagnostic::on_report(*id, *last, text),
+            // Télécommande de présentation : touches envoyées à la fenêtre active.
+            Event::Request {
+                message: nc_core::protocol::Message::PresentKey { key },
+                ..
+            } => {
+                #[cfg(windows)]
+                crate::wininput::present(*key);
+                #[cfg(not(windows))]
+                let _ = key;
+            }
             Event::Request { peer_id, message } => {
                 // Hors du fil réseau : l'ouverture d'un périphérique audio peut prendre du temps.
                 let (media, app, peer, msg) = (

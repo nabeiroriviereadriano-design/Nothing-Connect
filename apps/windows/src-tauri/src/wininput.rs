@@ -3,15 +3,15 @@
 //! clavier tactile de Windows.
 #![cfg(windows)]
 
-use nc_core::protocol::{DisplayKey, PointerAction};
+use nc_core::protocol::{DisplayKey, PointerAction, PresentKey};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::{POINT, RECT};
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYBD_EVENT_FLAGS,
     KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP, KEYEVENTF_UNICODE, VIRTUAL_KEY, VK_BACK,
-    VK_BROWSER_BACK, VK_CONTROL, VK_DELETE, VK_DOWN, VK_ESCAPE, VK_LEFT, VK_LWIN, VK_MENU,
-    VK_RETURN, VK_RIGHT, VK_SHIFT, VK_TAB, VK_UP,
+    VK_BROWSER_BACK, VK_CONTROL, VK_DELETE, VK_DOWN, VK_ESCAPE, VK_F5, VK_LEFT, VK_LWIN, VK_MENU,
+    VK_NEXT, VK_PRIOR, VK_RETURN, VK_RIGHT, VK_SHIFT, VK_TAB, VK_UP,
 };
 use windows::Win32::UI::Input::Pointer::{
     InitializeTouchInjection, InjectTouchInput, POINTER_FLAGS, POINTER_FLAG_CANCELED,
@@ -188,7 +188,15 @@ pub fn release_all() {
 fn key_input(vk: VIRTUAL_KEY, up: bool) -> INPUT {
     let extended = matches!(
         vk,
-        VK_LEFT | VK_RIGHT | VK_UP | VK_DOWN | VK_DELETE | VK_BROWSER_BACK | VK_LWIN
+        VK_LEFT
+            | VK_RIGHT
+            | VK_UP
+            | VK_DOWN
+            | VK_DELETE
+            | VK_BROWSER_BACK
+            | VK_LWIN
+            | VK_NEXT
+            | VK_PRIOR
     );
     let mut flags = KEYBD_EVENT_FLAGS(0);
     if extended {
@@ -243,6 +251,20 @@ pub fn key(k: DisplayKey) {
         DisplayKey::Up => combo(&[VK_UP]),
         DisplayKey::Down => combo(&[VK_DOWN]),
         DisplayKey::Unknown => {}
+    }
+}
+
+/// Télécommande de présentation : mêmes touches qu'un pointeur de présentation USB, envoyées
+/// à la fenêtre active (PowerPoint, Google Slides, Keynote web, PDF en plein écran…).
+pub fn present(k: PresentKey) {
+    match k {
+        PresentKey::Next => combo(&[VK_NEXT]),
+        PresentKey::Prev => combo(&[VK_PRIOR]),
+        PresentKey::Start => combo(&[VK_F5]),
+        PresentKey::StartHere => combo(&[VK_SHIFT, VK_F5]),
+        PresentKey::End => combo(&[VK_ESCAPE]),
+        PresentKey::Black => combo(&[VIRTUAL_KEY(b'B' as u16)]),
+        PresentKey::Unknown => {}
     }
 }
 
