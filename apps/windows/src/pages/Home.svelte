@@ -5,11 +5,12 @@
   import { pickAndSend } from "../lib/send";
   import BatteryRing from "../components/BatteryRing.svelte";
   import ExtendedDisplay from "../components/ExtendedDisplay.svelte";
+  import { t } from "../lib/i18n.svelte";
 
   let st = $derived(app.selected ? app.status[app.selected] : undefined);
   let d = $derived(app.device);
   let playing = $derived(app.selected ? (app.media[app.selected] ?? []).find((m) => m.state === "playing") ?? (app.media[app.selected] ?? [])[0] : undefined);
-  let recent = $derived(app.past.filter((t) => t.device_id === app.selected).slice(0, 3));
+  let recent = $derived(app.past.filter((tr) => tr.device_id === app.selected).slice(0, 3));
 
   // Téléphone hors ligne : le pare-feu Windows est une cause fréquente (réseau « Public »).
   let fw = $state<FirewallStatus | null>(null);
@@ -17,16 +18,16 @@
     if (d && !app.online && !fw) api.firewallStatus().then((s) => (fw = s)).catch(() => {});
   });
   async function allowFirewall() {
-    if ((await app.run(api.firewallAllow(), "NOTHING CONNECT est autorisé dans le pare-feu")) !== undefined) fw = await api.firewallStatus();
+    if ((await app.run(api.firewallAllow(), t("NOTHING CONNECT est autorisé dans le pare-feu"))) !== undefined) fw = await api.firewallStatus();
   }
 
   let shares = $derived(app.shares.filter((r) => !app.selected || r.peer_id === app.selected).slice(0, 5));
   function copy(text: string) {
-    navigator.clipboard.writeText(text).then(() => app.toast("Copié"), () => app.toast("Copie impossible", "error"));
+    navigator.clipboard.writeText(text).then(() => app.toast(t("Copié")), () => app.toast(t("Copie impossible"), "error"));
   }
 
   function ring() {
-    if (app.selected) app.run(api.command(app.selected, { c: "ring" }), "Le téléphone sonne");
+    if (app.selected) app.run(api.command(app.selected, { c: "ring" }), t("Le téléphone sonne"));
   }
   function toggle() {
     if (app.selected && playing) app.run(api.media(app.selected, playing.id, "toggle_play_pause"));
@@ -35,9 +36,9 @@
 
 {#if !d}
   <section class="empty">
-    <h1>Reliez votre téléphone</h1>
-    <p class="muted">Installez NOTHING CONNECT sur votre téléphone Android, puis associez-le avec un code ou un QR code. Le PC et le téléphone doivent être sur le même réseau Wi-Fi, ou reliés par un câble USB.</p>
-    <div><button class="primary" onclick={() => (app.pairingOpen = true)}>Associer un téléphone</button></div>
+    <h1>{t("Reliez votre téléphone")}</h1>
+    <p class="muted">{t("Installez NOTHING CONNECT sur votre téléphone Android, puis associez-le avec un code ou un QR code. Le PC et le téléphone doivent être sur le même réseau Wi-Fi, ou reliés par un câble USB.")}</p>
+    <div class="row"><button class="primary" onclick={() => (app.pairingOpen = true)}>{t("Associer un téléphone")}</button><button onclick={() => (app.welcomeOpen = true)}>{t("Assistant d'installation")}</button></div>
   </section>
 {:else}
   <div class="home">
@@ -47,24 +48,24 @@
         <h1>{d.custom_name || d.name}</h1>
         <p class="muted">{[d.manufacturer, d.model, d.os_version && `Android ${d.os_version}`].filter(Boolean).join(" · ") || "Android"}</p>
         <dl class="facts">
-          <div><dt>Liaison</dt><dd>{app.online ? (app.link?.link === "usb" ? "Câble USB" : `Wi-Fi, ${app.link?.addr.split(":")[0]}`) : "Hors ligne"}</dd></div>
-          <div><dt>Stockage libre</dt><dd>{st?.storage_free_bytes != null ? `${bytes(st.storage_free_bytes)} sur ${bytes(st.storage_total_bytes)}` : "—"}</dd></div>
-          <div><dt>Vu</dt><dd>{app.online ? "maintenant" : ago(d.last_seen)}</dd></div>
+          <div><dt>{t("Liaison")}</dt><dd>{app.online ? (app.link?.link === "usb" ? t("Câble USB") : `Wi-Fi, ${app.link?.addr.split(":")[0]}`) : t("Hors ligne")}</dd></div>
+          <div><dt>{t("Stockage libre")}</dt><dd>{st?.storage_free_bytes != null ? t("{libre} sur {total}", { libre: bytes(st.storage_free_bytes), total: bytes(st.storage_total_bytes) }) : "—"}</dd></div>
+          <div><dt>{t("Vu")}</dt><dd>{app.online ? t("maintenant") : ago(d.last_seen)}</dd></div>
         </dl>
         <div class="row actions">
-          <button class="primary" disabled={!app.online} onclick={() => pickAndSend(false)}>Envoyer des fichiers</button>
-          <button disabled={!app.online || !app.has("screen_mirror")} onclick={() => (app.page = "mirror")}>Voir l'écran du téléphone</button>
-          {#if app.has("ring")}<button disabled={!app.online} onclick={ring}>Faire sonner</button>{/if}
+          <button class="primary" disabled={!app.online} onclick={() => pickAndSend(false)}>{t("Envoyer des fichiers")}</button>
+          <button disabled={!app.online || !app.has("screen_mirror")} onclick={() => (app.page = "mirror")}>{t("Voir l'écran du téléphone")}</button>
+          {#if app.has("ring")}<button disabled={!app.online} onclick={ring}>{t("Faire sonner")}</button>{/if}
         </div>
         {#if app.usb?.devices.some(([, s]) => s === "unauthorized")}
-          <p class="small">Téléphone branché : acceptez « Autoriser le débogage USB » sur son écran pour passer en liaison par câble.</p>
+          <p class="small">{t("Téléphone branché : acceptez « Autoriser le débogage USB » sur son écran pour passer en liaison par câble.")}</p>
         {:else if app.online && app.link?.link !== "usb" && app.settings?.usb_adb && app.usb && !app.usb.adb}
-          <p class="muted small">Liaison par câble plus fluide (débogage USB) : <button class="link" disabled={usbTools.installing} onclick={installUsbTools}>{usbTools.installing ? "installation des outils…" : "installer les outils USB"}</button></p>
+          <p class="muted small">{t("Liaison par câble plus fluide (débogage USB) :")} <button class="link" disabled={usbTools.installing} onclick={installUsbTools}>{usbTools.installing ? t("installation des outils…") : t("installer les outils USB")}</button></p>
         {/if}
         {#if !app.online}
-          <p class="muted small">Ouvrez l'application sur le téléphone : il se reconnecte seul dès qu'il est sur le même réseau ou branché en USB.</p>
+          <p class="muted small">{t("Ouvrez l'application sur le téléphone : il se reconnecte seul dès qu'il est sur le même réseau ou branché en USB.")}</p>
           {#if fw?.needs_fix}
-            <p class="small">Le pare-feu Windows bloque peut-être le téléphone sur ce réseau. <button class="link" onclick={allowFirewall}>Autoriser dans le pare-feu</button></p>
+            <p class="small">{t("Le pare-feu Windows bloque peut-être le téléphone sur ce réseau.")} <button class="link" onclick={allowFirewall}>{t("Autoriser dans le pare-feu")}</button></p>
           {/if}
         {/if}
       </div>
@@ -74,7 +75,7 @@
 
     <div class="cols">
       <section class="card">
-        <div class="row head"><h2 class="grow">Notifications</h2><button class="ghost small" onclick={() => (app.page = "notifications")}>Tout voir</button></div>
+        <div class="row head"><h2 class="grow">{t("Notifications")}</h2><button class="ghost small" onclick={() => (app.page = "notifications")}>{t("Tout voir")}</button></div>
         {#if app.live.length}
           <ul>
             {#each app.live.slice(0, 4) as n (n.key)}
@@ -85,35 +86,35 @@
             {/each}
           </ul>
         {:else}
-          <p class="muted small">Aucune notification sur le téléphone.</p>
+          <p class="muted small">{t("Aucune notification sur le téléphone.")}</p>
         {/if}
       </section>
 
       <section class="card">
         {#if playing}
-          <div class="row head"><h2 class="grow">En lecture</h2><button class="ghost small" onclick={() => (app.page = "media")}>Multimédia</button></div>
+          <div class="row head"><h2 class="grow">{t("En lecture")}</h2><button class="ghost small" onclick={() => (app.page = "media")}>{t("Multimédia")}</button></div>
           <div class="row">
             <div class="grow stack tight">
               <span class="muted small">{playing.app_name}</span>
-              <span class="ellipsis">{playing.title ?? "Sans titre"}</span>
+              <span class="ellipsis">{playing.title ?? t("Sans titre")}</span>
               <span class="muted small ellipsis">{playing.artist ?? ""}</span>
             </div>
-            <button class="primary" disabled={!app.online} onclick={toggle}>{playing.state === "playing" ? "Pause" : "Lecture"}</button>
+            <button class="primary" disabled={!app.online} onclick={toggle}>{playing.state === "playing" ? t("Pause") : t("Lecture")}</button>
           </div>
         {:else}
-          <div class="row head"><h2 class="grow">Fichiers récents</h2><button class="ghost small" onclick={() => (app.page = "share")}>Partage</button></div>
+          <div class="row head"><h2 class="grow">{t("Fichiers récents")}</h2><button class="ghost small" onclick={() => (app.page = "share")}>{t("Partage")}</button></div>
           {#if recent.length}
             <ul>
-              {#each recent as t (t.id)}
+              {#each recent as tr (tr.id)}
                 <li>
-                  <span class="app small">{t.outgoing ? "Envoyé" : "Reçu"}</span>
-                  <span class="ellipsis">{t.files.length === 1 ? t.files[0].rel_path : `${t.files.length} fichiers`}</span>
-                  <span class="muted small">{bytes(t.total_bytes)}</span>
+                  <span class="app small">{tr.outgoing ? t("Envoyé") : t("Reçu")}</span>
+                  <span class="ellipsis">{tr.files.length === 1 ? tr.files[0].rel_path : t("{n} fichiers", { n: tr.files.length })}</span>
+                  <span class="muted small">{bytes(tr.total_bytes)}</span>
                 </li>
               {/each}
             </ul>
           {:else}
-            <p class="muted small">Glissez des fichiers sur cette fenêtre pour les envoyer au téléphone.</p>
+            <p class="muted small">{t("Glissez des fichiers sur cette fenêtre pour les envoyer au téléphone.")}</p>
           {/if}
         {/if}
       </section>
@@ -121,14 +122,14 @@
 
     {#if shares.length}
       <section class="card">
-        <div class="row head"><h2 class="grow">Partagés depuis le téléphone</h2><button class="ghost small" onclick={() => app.run(api.sharesClear().then(() => (app.shares = [])))}>Effacer</button></div>
+        <div class="row head"><h2 class="grow">{t("Partagés depuis le téléphone")}</h2><button class="ghost small" onclick={() => app.run(api.sharesClear().then(() => (app.shares = [])))}>{t("Effacer")}</button></div>
         <ul>
           {#each shares as r (r.at)}
             <li>
               <span class="app small nowrap">{ago(r.at)}</span>
               <span class="ellipsis grow" title={r.content}>{r.content}</span>
-              {#if r.url}<button class="small" onclick={() => app.run(api.sharesOpen(r.url!))}>Ouvrir</button>{/if}
-              <button class="ghost small" onclick={() => copy(r.url ?? r.content)}>Copier</button>
+              {#if r.url}<button class="small" onclick={() => app.run(api.sharesOpen(r.url!))}>{t("Ouvrir")}</button>{/if}
+              <button class="ghost small" onclick={() => copy(r.url ?? r.content)}>{t("Copier")}</button>
             </li>
           {/each}
         </ul>

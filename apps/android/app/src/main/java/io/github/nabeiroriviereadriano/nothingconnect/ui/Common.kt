@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.ui
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,15 +45,23 @@ fun Secondary(text: String, enabled: Boolean = true, danger: Boolean = false, mo
 }
 
 fun bytes(n: Long): String {
-    val u = listOf("o", "Ko", "Mo", "Go", "To")
+    val u = if (io.github.nabeiroriviereadriano.nothingconnect.core.I18n.lang == "fr") listOf("o", "Ko", "Mo", "Go", "To") else listOf("B", "KB", "MB", "GB", "TB")
     var v = n.toDouble()
     var i = 0
     while (v >= 1000 && i < u.size - 1) { v /= 1000; i++ }
     return (if (v < 10 && i > 0) "%.1f".format(v) else "%.0f".format(v)) + " " + u[i]
 }
 
-val STATE_LABEL = mapOf(
-    "offered" to "En attente du PC", "waiting" to "À accepter", "running" to "En cours", "paused" to "En pause",
-    "interrupted" to "Interrompu, reprise à la reconnexion", "completed" to "Terminé", "failed" to "Échec",
-    "cancelled" to "Annulé", "rejected" to "Refusé",
-)
+/** État d'un transfert dans la langue choisie. */
+fun stateLabel(state: String): String = when (state) {
+    "offered" -> tr("En attente du PC")
+    "waiting" -> tr("À accepter")
+    "running" -> tr("En cours")
+    "paused" -> tr("En pause")
+    "interrupted" -> tr("Interrompu, reprise à la reconnexion")
+    "completed" -> tr("Terminé")
+    "failed" -> tr("Échec")
+    "cancelled" -> tr("Annulé")
+    "rejected" -> tr("Refusé")
+    else -> state
+}

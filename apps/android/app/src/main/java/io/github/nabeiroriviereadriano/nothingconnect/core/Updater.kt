@@ -81,10 +81,10 @@ object Updater {
             get(url).inputStream.bufferedReader().readLines()
                 .map { it.trim().split(Regex("\\s+")) }
                 .firstOrNull { it.size >= 2 && it.last().trimStart('*').endsWith(".apk") }?.first()
-        } ?: error("Empreinte de la mise à jour introuvable : installation annulée.")
+        } ?: error(tr("Empreinte de la mise à jour introuvable : installation annulée."))
         if (!expected.equals(digest, ignoreCase = true)) {
             apk.delete()
-            error("Empreinte différente : le fichier téléchargé est corrompu. Installation annulée.")
+            error(tr("Empreinte différente : le fichier téléchargé est corrompu. Installation annulée."))
         }
         val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", apk)
         ctx.startActivity(

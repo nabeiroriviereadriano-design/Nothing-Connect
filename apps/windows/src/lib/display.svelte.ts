@@ -1,6 +1,7 @@
 import { api, type DisplayStatus } from "./api";
 import { app } from "./state.svelte";
 import { prefs, savePrefs } from "./prefs.svelte";
+import { t, tx } from "./i18n.svelte";
 
 /** État et commandes de l'écran étendu, partagés par l'accueil. */
 class DisplayController {
@@ -57,7 +58,7 @@ class DisplayController {
     this.starting = true;
     const ok = await app.run(api.displayStart(app.selected, p.scale, p.quality, p.fps, p.portrait, p.touch, p.gpu, p.eco));
     if (ok === undefined) this.starting = false;
-    else app.toast("Ouverture de l'écran sur le téléphone…");
+    else app.toast(t("Ouverture de l'écran sur le téléphone…"));
     setTimeout(() => { this.starting = false; this.refresh(); }, 8000);
     await this.refresh();
   }
@@ -86,11 +87,11 @@ class DisplayController {
       r = await api.displaySetup(action);
     } catch (e) {
       if (action === "install") this.ownFailed = true;
-      app.toast(String(e), "error");
+      app.toast(tx(String(e)), "error");
     }
     this.busy = false;
     if (r === "redemarrage") this.needReboot = true;
-    else if (r !== undefined) app.toast(action === "uninstall" ? "Pilote retiré" : "Pilote installé");
+    else if (r !== undefined) app.toast(action === "uninstall" ? t("Pilote retiré") : t("Pilote installé"));
     await this.refresh();
   }
 }

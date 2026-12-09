@@ -11,5 +11,6 @@ mount(App, { target: document.getElementById("app")! });
 
 // Toute erreur inattendue est signalée au lieu de figer silencieusement l'interface.
 import { app } from "./lib/state.svelte";
-window.addEventListener("error", (e) => app.toast(`Erreur d'interface : ${e.message}`, "error"));
-window.addEventListener("unhandledrejection", (e) => app.toast(`Erreur : ${String(e.reason)}`, "error"));
+import { t, tx } from "./lib/i18n.svelte";
+window.addEventListener("error", (e) => app.toast(t("Erreur d'interface : {erreur}", { erreur: e.message }), "error"));
+window.addEventListener("unhandledrejection", (e) => app.toast(t("Erreur : {erreur}", { erreur: tx(String(e.reason)) }), "error"));

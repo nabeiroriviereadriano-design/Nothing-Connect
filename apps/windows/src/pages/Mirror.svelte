@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n.svelte";
   import { onDestroy, onMount } from "svelte";
   import { Channel } from "@tauri-apps/api/core";
   import { app } from "../lib/state.svelte";
@@ -99,7 +100,7 @@
     const ok = await app.run(api.mirrorStart(peer, m.maxSize, m.bitrate, m.withAudio));
     if (ok !== undefined) {
       running = true;
-      app.toast("Acceptez la diffusion de l'écran sur le téléphone.");
+      app.toast(t("Acceptez la diffusion de l'écran sur le téléphone."));
     }
   }
 
@@ -179,56 +180,56 @@
 
 <div class="stack page">
   <div class="row head">
-    <h1 class="grow">Écran du téléphone</h1>
+    <h1 class="grow">{t("Écran du téléphone")}</h1>
     {#if running}
-      <span class="small muted dot">{fps} i/s</span>
+      <span class="small muted dot">{t("{n} i/s", { n: fps })}</span>
       <span class="small muted">{(kbps / 1000).toFixed(1)} Mb/s</span>
-      <button onclick={() => canvas.requestFullscreen()}>Plein écran</button>
-      <button class="danger" onclick={stop}>Arrêter</button>
+      <button onclick={() => canvas.requestFullscreen()}>{t("Plein écran")}</button>
+      <button class="danger" onclick={stop}>{t("Arrêter")}</button>
     {/if}
   </div>
 
   {#if !supported}
-    <p class="panel">Le décodage vidéo n'est pas disponible dans ce moteur d'affichage. Sous Windows, il est fourni par WebView2 (Microsoft Edge).</p>
+    <p class="panel">{t("Le décodage vidéo n'est pas disponible dans ce moteur d'affichage. Sous Windows, il est fourni par WebView2 (Microsoft Edge).")}</p>
   {:else if !app.has("screen_mirror")}
-    <p class="panel">Ce téléphone n'annonce pas la diffusion d'écran. Mettez à jour l'application Android.</p>
+    <p class="panel">{t("Ce téléphone n'annonce pas la diffusion d'écran. Mettez à jour l'application Android.")}</p>
   {:else if !running}
     <section class="panel stack">
-      <p class="muted">Android demandera votre accord sur le téléphone à chaque démarrage. Les contenus protégés (vidéos avec DRM, applis bancaires) apparaissent en noir : c'est une protection du système.</p>
+      <p class="muted">{t("Android demandera votre accord sur le téléphone à chaque démarrage. Les contenus protégés (vidéos avec DRM, applis bancaires) apparaissent en noir : c'est une protection du système.")}</p>
       <div class="settings">
-        <Segmented label="Définition" value={m.maxSize} onchange={(v) => set("maxSize", v)} options={[
-          { value: 960, label: "960 px", hint: "Économique" },
-          { value: 1280, label: "1280 px", hint: "Standard" },
-          { value: 1920, label: "1920 px", hint: "Haute" },
+        <Segmented label={t("Définition")} value={m.maxSize} onchange={(v) => set("maxSize", v)} options={[
+          { value: 960, label: t("960 px"), hint: t("Économique") },
+          { value: 1280, label: t("1280 px"), hint: t("Standard") },
+          { value: 1920, label: t("1920 px"), hint: t("Haute") },
         ]} />
-        <Segmented label="Débit" value={m.bitrate} onchange={(v) => set("bitrate", v)} options={[
+        <Segmented label={t("Débit")} value={m.bitrate} onchange={(v) => set("bitrate", v)} options={[
           { value: 4_000_000, label: "4 Mb/s" },
           { value: 8_000_000, label: "8 Mb/s" },
           { value: 16_000_000, label: "16 Mb/s" },
         ]} />
       </div>
-      <Toggle label="Son du téléphone sur le PC" hint="Les applications qui l'interdisent restent muettes." checked={m.withAudio} onchange={(v) => set("withAudio", v)} />
-      <div><button class="primary" disabled={!app.online} onclick={start}>Afficher l'écran</button></div>
+      <Toggle label={t("Son du téléphone sur le PC")} hint={t("Les applications qui l'interdisent restent muettes.")} checked={m.withAudio} onchange={(v) => set("withAudio", v)} />
+      <div><button class="primary" disabled={!app.online} onclick={start}>{t("Afficher l'écran")}</button></div>
     </section>
   {/if}
 
   <div class="screen" class:hidden={!running}>
-    <canvas bind:this={canvas} width="720" height="1280" onpointerdown={pointerDown} onpointerup={pointerUp} onwheel={wheel} aria-label="Écran du téléphone"></canvas>
+    <canvas bind:this={canvas} width="720" height="1280" onpointerdown={pointerDown} onpointerup={pointerUp} onwheel={wheel} aria-label={t("Écran du téléphone")}></canvas>
   </div>
 
   {#if running}
     {#if app.has("mirror_control")}
       <div class="row wrap">
-        <button onclick={() => send({ i: "key", key: "back" })}>Retour</button>
-        <button onclick={() => send({ i: "key", key: "home" })}>Accueil</button>
-        <button onclick={() => send({ i: "key", key: "recents" })}>Applis récentes</button>
-        <button onclick={() => send({ i: "key", key: "notifications" })}>Notifications</button>
-        <input type="text" class="grow" placeholder="Taper dans le champ sélectionné du téléphone" bind:value={text} onkeydown={(e) => e.key === "Enter" && sendText()} />
-        <button onclick={sendText}>Envoyer</button>
+        <button onclick={() => send({ i: "key", key: "back" })}>{t("Retour")}</button>
+        <button onclick={() => send({ i: "key", key: "home" })}>{t("Accueil")}</button>
+        <button onclick={() => send({ i: "key", key: "recents" })}>{t("Applis récentes")}</button>
+        <button onclick={() => send({ i: "key", key: "notifications" })}>{t("Notifications")}</button>
+        <input type="text" class="grow" placeholder={t("Taper dans le champ sélectionné du téléphone")} bind:value={text} onkeydown={(e) => e.key === "Enter" && sendText()} />
+        <button onclick={sendText}>{t("Envoyer")}</button>
       </div>
-      <p class="muted small">Clic : toucher. Clic long : appui long. Glisser : balayer. Molette : faire défiler.</p>
+      <p class="muted small">{t("Clic : toucher. Clic long : appui long. Glisser : balayer. Molette : faire défiler.")}</p>
     {:else}
-      <p class="muted small">Pour piloter le téléphone à la souris, activez « NOTHING CONNECT — contrôle à distance » dans Paramètres Android › Accessibilité.</p>
+      <p class="muted small">{t("Pour piloter le téléphone à la souris, activez « NOTHING CONNECT — contrôle à distance » dans Paramètres Android › Accessibilité.")}</p>
     {/if}
     {#if size}<p class="muted small">{size.w} × {size.h}</p>{/if}
   {/if}

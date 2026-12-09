@@ -1,0 +1,3866 @@
+{
+ "% en charge": {
+  "en": "% charging",
+  "es": "% cargando",
+  "de": "% wird geladen",
+  "it": "% in carica"
+ },
+ ", en charge": {
+  "en": ", charging",
+  "es": ", cargando",
+  "de": ", wird geladen",
+  "it": ", in carica"
+ },
+ "1280 px": {
+  "en": "1280 px",
+  "es": "1280 px",
+  "de": "1280 px",
+  "it": "1280 px"
+ },
+ "1920 px": {
+  "en": "1920 px",
+  "es": "1920 px",
+  "de": "1920 px",
+  "it": "1920 px"
+ },
+ "3 doigts vers le haut : vue des tâches. Vers le bas : bureau.": {
+  "en": "3 fingers up: Task View. Down: desktop.",
+  "es": "3 dedos hacia arriba: vista de tareas. Hacia abajo: escritorio.",
+  "de": "3 Finger nach oben: Aktive Anwendungen. Nach unten: Desktop.",
+  "it": "3 dita in su: visualizzazione attività. In giù: desktop."
+ },
+ "3 doigts à gauche ou à droite : application suivante ou précédente. 4 doigts : bureau virtuel.": {
+  "en": "3 fingers left or right: next or previous app. 4 fingers: virtual desktop.",
+  "es": "3 dedos a la izquierda o a la derecha: aplicación siguiente o anterior. 4 dedos: escritorio virtual.",
+  "de": "3 Finger nach links oder rechts: nächste oder vorherige App. 4 Finger: virtueller Desktop.",
+  "it": "3 dita a sinistra o a destra: app successiva o precedente. 4 dita: desktop virtuale."
+ },
+ "960 px": {
+  "en": "960 px",
+  "es": "960 px",
+  "de": "960 px",
+  "it": "960 px"
+ },
+ "Accepter": {
+  "en": "Accept",
+  "es": "Aceptar",
+  "de": "Annehmen",
+  "it": "Accetta"
+ },
+ "Acceptez l'ouverture sur le téléphone…": {
+  "en": "Accept on the phone…",
+  "es": "Acepte la apertura en el teléfono…",
+  "de": "Bestätigen Sie das Öffnen auf dem Telefon…",
+  "it": "Accetta l'apertura sul telefono…"
+ },
+ "Acceptez la capture du son sur le téléphone.": {
+  "en": "Accept sound capture on the phone.",
+  "es": "Acepte la captura de sonido en el teléfono.",
+  "de": "Bestätigen Sie die Tonaufnahme auf dem Telefon.",
+  "it": "Accetta l'acquisizione dell'audio sul telefono."
+ },
+ "Acceptez la diffusion de l'écran sur le téléphone.": {
+  "en": "Accept screen sharing on the phone.",
+  "es": "Acepte la transmisión de la pantalla en el teléfono.",
+  "de": "Bestätigen Sie die Bildschirmübertragung auf dem Telefon.",
+  "it": "Accetta la trasmissione dello schermo sul telefono."
+ },
+ "Accueil": {
+  "en": "Home",
+  "es": "Inicio",
+  "de": "Start",
+  "it": "Home"
+ },
+ "Accès aux notifications : pour afficher vos notifications et contrôler la musique depuis le PC.": {
+  "en": "Notification access: to show your notifications and control music from the PC.",
+  "es": "Acceso a las notificaciones: para mostrar sus notificaciones y controlar la música desde el PC.",
+  "de": "Zugriff auf Benachrichtigungen: um Ihre Benachrichtigungen anzuzeigen und Musik vom PC aus zu steuern.",
+  "it": "Accesso alle notifiche: per mostrare le notifiche e controllare la musica dal PC."
+ },
+ "Accès « Ne pas déranger » (facultatif) : pour l'activer depuis le PC.": {
+  "en": "\"Do not disturb\" access (optional): to turn it on from the PC.",
+  "es": "Acceso a «No molestar» (opcional): para activarlo desde el PC.",
+  "de": "Zugriff auf „Nicht stören“ (optional): um es vom PC aus einzuschalten.",
+  "it": "Accesso a «Non disturbare» (facoltativo): per attivarlo dal PC."
+ },
+ "Accès « Ne pas déranger » non autorisé sur le téléphone": {
+  "en": "\"Do not disturb\" access not allowed on the phone",
+  "es": "Acceso a «No molestar» no autorizado en el teléfono",
+  "de": "Zugriff auf „Nicht stören“ auf dem Telefon nicht erlaubt",
+  "it": "Accesso a «Non disturbare» non autorizzato sul telefono"
+ },
+ "Activer": {
+  "en": "Turn on",
+  "es": "Activar",
+  "de": "Aktivieren",
+  "it": "Attiva"
+ },
+ "Activer la signature de test": {
+  "en": "Turn on test signing",
+  "es": "Activar la firma de prueba",
+  "de": "Testsignatur aktivieren",
+  "it": "Attiva la firma di test"
+ },
+ "Actives": {
+  "en": "Active",
+  "es": "Activas",
+  "de": "Aktiv",
+  "it": "Attive"
+ },
+ "Activé": {
+  "en": "On",
+  "es": "Activado",
+  "de": "Ein",
+  "it": "Attivo"
+ },
+ "Actualiser": {
+  "en": "Refresh",
+  "es": "Actualizar",
+  "de": "Aktualisieren",
+  "it": "Aggiorna"
+ },
+ "Adresse du PC (affichée sur le PC)": {
+  "en": "PC address (shown on the PC)",
+  "es": "Dirección del PC (mostrada en el PC)",
+  "de": "Adresse des PCs (wird auf dem PC angezeigt)",
+  "it": "Indirizzo del PC (mostrato sul PC)"
+ },
+ "Adresse du PC : {adresse}": {
+  "en": "PC address: {adresse}",
+  "es": "Dirección del PC: {adresse}",
+  "de": "Adresse des PCs: {adresse}",
+  "it": "Indirizzo del PC: {adresse}"
+ },
+ "Adresse ou code invalide": {
+  "en": "Invalid address or code",
+  "es": "Dirección o código no válidos",
+  "de": "Ungültige Adresse oder ungültiger Code",
+  "it": "Indirizzo o codice non valido"
+ },
+ "Afficher": {
+  "en": "Show",
+  "es": "Mostrar",
+  "de": "Anzeigen",
+  "it": "Mostra"
+ },
+ "Afficher l'écran": {
+  "en": "Show screen",
+  "es": "Mostrar la pantalla",
+  "de": "Bildschirm anzeigen",
+  "it": "Mostra lo schermo"
+ },
+ "Afficher le code d'association": {
+  "en": "Show the pairing code",
+  "es": "Mostrar el código de vinculación",
+  "de": "Kopplungscode anzeigen",
+  "it": "Mostra il codice di associazione"
+ },
+ "Afficher une fenêtre Windows": {
+  "en": "Show a Windows pop-up",
+  "es": "Mostrar una ventana de Windows",
+  "de": "Windows-Fenster anzeigen",
+  "it": "Mostra una finestra di Windows"
+ },
+ "Aide le téléphone à trouver le PC si le réseau bloque la découverte. Pris en compte au prochain démarrage.": {
+  "en": "Helps the phone find the PC if the network blocks discovery. Applied at next start.",
+  "es": "Ayuda al teléfono a encontrar el PC si la red bloquea la detección. Se aplica en el próximo inicio.",
+  "de": "Hilft dem Telefon, den PC zu finden, wenn das Netzwerk die Erkennung blockiert. Wird beim nächsten Start übernommen.",
+  "it": "Aiuta il telefono a trovare il PC se la rete blocca il rilevamento. Applicato al prossimo avvio."
+ },
+ "Android demande l'accord à chaque démarrage. Certaines applications (appels, contenus protégés) interdisent la capture de leur son.": {
+  "en": "Android asks for consent each time. Some apps (calls, protected content) don't allow their sound to be captured.",
+  "es": "Android pide permiso en cada inicio. Algunas aplicaciones (llamadas, contenido protegido) no permiten capturar su sonido.",
+  "de": "Android fragt bei jedem Start nach Zustimmung. Manche Apps (Anrufe, geschützte Inhalte) erlauben keine Aufnahme ihres Tons.",
+  "it": "Android chiede il consenso a ogni avvio. Alcune app (chiamate, contenuti protetti) non consentono di acquisire il loro audio."
+ },
+ "Android demandera votre accord sur le téléphone à chaque démarrage. Les contenus protégés (vidéos avec DRM, applis bancaires) apparaissent en noir : c'est une protection du système.": {
+  "en": "Android will ask for your consent on the phone each time. Protected content (DRM videos, banking apps) appears black: that's a system protection.",
+  "es": "Android pedirá su permiso en el teléfono en cada inicio. El contenido protegido (vídeos con DRM, aplicaciones bancarias) aparece en negro: es una protección del sistema.",
+  "de": "Android fragt bei jedem Start auf dem Telefon nach Ihrer Zustimmung. Geschützte Inhalte (DRM-Videos, Banking-Apps) erscheinen schwarz: Das ist ein Schutz des Systems.",
+  "it": "Android chiederà il tuo consenso sul telefono a ogni avvio. I contenuti protetti (video con DRM, app bancarie) appaiono neri: è una protezione del sistema."
+ },
+ "Android peut demander d'autoriser l'installation depuis le navigateur, et Play Protect d'analyser l'appli : c'est normal pour une appli hors Play Store.": {
+  "en": "Android may ask you to allow installing from the browser, and Play Protect to scan the app: that's normal for an app outside the Play Store.",
+  "es": "Android puede pedir que autorice la instalación desde el navegador, y Play Protect analizar la aplicación: es normal para una aplicación fuera de Play Store.",
+  "de": "Android fragt eventuell, ob die Installation aus dem Browser erlaubt werden soll, und Play Protect möchte die App prüfen: Das ist bei Apps außerhalb des Play Store normal.",
+  "it": "Android può chiedere di consentire l'installazione dal browser e Play Protect di analizzare l'app: è normale per un'app fuori dal Play Store."
+ },
+ "Annonce Bluetooth": {
+  "en": "Bluetooth advertising",
+  "es": "Anuncio Bluetooth",
+  "de": "Bluetooth-Ankündigung",
+  "it": "Annuncio Bluetooth"
+ },
+ "Annuler": {
+  "en": "Cancel",
+  "es": "Cancelar",
+  "de": "Abbrechen",
+  "it": "Annulla"
+ },
+ "Annulé": {
+  "en": "Cancelled",
+  "es": "Cancelado",
+  "de": "Abgebrochen",
+  "it": "Annullato"
+ },
+ "Appareil supprimé et révoqué": {
+  "en": "Device removed and revoked",
+  "es": "Dispositivo eliminado y revocado",
+  "de": "Gerät entfernt und widerrufen",
+  "it": "Dispositivo rimosso e revocato"
+ },
+ "Appareils": {
+  "en": "Devices",
+  "es": "Dispositivos",
+  "de": "Geräte",
+  "it": "Dispositivi"
+ },
+ "Apparence": {
+  "en": "Appearance",
+  "es": "Apariencia",
+  "de": "Darstellung",
+  "it": "Aspetto"
+ },
+ "Appli du téléphone": {
+  "en": "Phone app",
+  "es": "Aplicación del teléfono",
+  "de": "Telefon-App",
+  "it": "App del telefono"
+ },
+ "Application": {
+  "en": "App",
+  "es": "Aplicación",
+  "de": "App",
+  "it": "App"
+ },
+ "Application Android {version} installée sur le téléphone": {
+  "en": "Android app {version} installed on the phone",
+  "es": "Aplicación de Android {version} instalada en el teléfono",
+  "de": "Android-App {version} auf dem Telefon installiert",
+  "it": "App Android {version} installata sul telefono"
+ },
+ "Applications": {
+  "en": "Apps",
+  "es": "Aplicaciones",
+  "de": "Apps",
+  "it": "App"
+ },
+ "Applis récentes": {
+  "en": "Recent apps",
+  "es": "Aplicaciones recientes",
+  "de": "Letzte Apps",
+  "it": "App recenti"
+ },
+ "Appuyez sur Accepter pour recevoir.": {
+  "en": "Tap Accept to receive.",
+  "es": "Toque Aceptar para recibir.",
+  "de": "Tippen Sie auf Annehmen, um zu empfangen.",
+  "it": "Tocca Accetta per ricevere."
+ },
+ "Archive illisible : {erreur}": {
+  "en": "Unreadable archive: {erreur}",
+  "es": "Archivo comprimido ilegible: {erreur}",
+  "de": "Archiv nicht lesbar: {erreur}",
+  "it": "Archivio illeggibile: {erreur}"
+ },
+ "Arrêter": {
+  "en": "Stop",
+  "es": "Detener",
+  "de": "Beenden",
+  "it": "Interrompi"
+ },
+ "Arrêter la sonnerie": {
+  "en": "Stop ringing",
+  "es": "Detener el timbre",
+  "de": "Klingeln beenden",
+  "it": "Interrompi la suoneria"
+ },
+ "Arrêté sur le téléphone": {
+  "en": "Stopped on the phone",
+  "es": "Detenido en el teléfono",
+  "de": "Auf dem Telefon beendet",
+  "it": "Interrotto sul telefono"
+ },
+ "Assistant d'installation": {
+  "en": "Setup assistant",
+  "es": "Asistente de instalación",
+  "de": "Einrichtungsassistent",
+  "it": "Procedura guidata"
+ },
+ "Association": {
+  "en": "Pairing",
+  "es": "Vinculación",
+  "de": "Kopplung",
+  "it": "Associazione"
+ },
+ "Association impossible": {
+  "en": "Pairing failed",
+  "es": "No se pudo vincular",
+  "de": "Kopplung nicht möglich",
+  "it": "Associazione non riuscita"
+ },
+ "Association impossible : {erreur}": {
+  "en": "Pairing failed: {erreur}",
+  "es": "No se pudo vincular: {erreur}",
+  "de": "Kopplung nicht möglich: {erreur}",
+  "it": "Associazione non riuscita: {erreur}"
+ },
+ "Association impossible : {raison}": {
+  "en": "Pairing failed: {raison}",
+  "es": "No se pudo vincular: {raison}",
+  "de": "Kopplung nicht möglich: {raison}",
+  "it": "Associazione non riuscita: {raison}"
+ },
+ "Association refusée par le PC : code incorrect ou expiré (il change toutes les 2 minutes), ou demande refusée sur le PC. Ouvrez un nouveau code et réessayez.": {
+  "en": "Pairing refused by the PC: wrong or expired code (it changes every 2 minutes), or the request was declined on the PC. Open a new code and try again.",
+  "es": "Vinculación rechazada por el PC: código incorrecto o caducado (cambia cada 2 minutos), o solicitud rechazada en el PC. Abra un nuevo código y vuelva a intentarlo.",
+  "de": "Kopplung vom PC abgelehnt: falscher oder abgelaufener Code (er ändert sich alle 2 Minuten) oder Anfrage auf dem PC abgelehnt. Öffnen Sie einen neuen Code und versuchen Sie es erneut.",
+  "it": "Associazione rifiutata dal PC: codice errato o scaduto (cambia ogni 2 minuti), oppure richiesta rifiutata sul PC. Apri un nuovo codice e riprova."
+ },
+ "Associer": {
+  "en": "Pair",
+  "es": "Vincular",
+  "de": "Koppeln",
+  "it": "Associa"
+ },
+ "Associer un PC": {
+  "en": "Pair a PC",
+  "es": "Vincular un PC",
+  "de": "PC koppeln",
+  "it": "Associa un PC"
+ },
+ "Associer un téléphone": {
+  "en": "Pair a phone",
+  "es": "Vincular un teléfono",
+  "de": "Telefon koppeln",
+  "it": "Associa un telefono"
+ },
+ "Associez un téléphone pour voir son état.": {
+  "en": "Pair a phone to see its status.",
+  "es": "Vincule un teléfono para ver su estado.",
+  "de": "Koppeln Sie ein Telefon, um seinen Status zu sehen.",
+  "it": "Associa un telefono per vederne lo stato."
+ },
+ "Associé": {
+  "en": "Paired",
+  "es": "Vinculado",
+  "de": "Gekoppelt",
+  "it": "Associato"
+ },
+ "Astuce : ajoutez la tuile « Presse-papiers → PC » aux réglages rapides.": {
+  "en": "Tip: add the \"Clipboard → PC\" tile to Quick Settings.",
+  "es": "Consejo: añada el mosaico «Portapapeles → PC» a los ajustes rápidos.",
+  "de": "Tipp: Fügen Sie die Kachel „Zwischenablage → PC“ zu den Schnelleinstellungen hinzu.",
+  "it": "Suggerimento: aggiungi il riquadro «Appunti → PC» alle impostazioni rapide."
+ },
+ "Aucun PC connecté": {
+  "en": "No PC connected",
+  "es": "Ningún PC conectado",
+  "de": "Kein PC verbunden",
+  "it": "Nessun PC connesso"
+ },
+ "Aucun PC n'est connecté. Ouvrez NOTHING CONNECT sur le PC, sur le même Wi-Fi ou par câble.": {
+  "en": "No PC is connected. Open NOTHING CONNECT on the PC, on the same Wi-Fi or over a cable.",
+  "es": "Ningún PC está conectado. Abra NOTHING CONNECT en el PC, en la misma red Wi-Fi o por cable.",
+  "de": "Kein PC verbunden. Öffnen Sie NOTHING CONNECT auf dem PC, im selben WLAN oder per Kabel.",
+  "it": "Nessun PC è connesso. Apri NOTHING CONNECT sul PC, sulla stessa rete Wi-Fi o via cavo."
+ },
+ "Aucun PC trouvé. Vérifiez que NOTHING CONNECT est ouvert sur le PC et que les deux appareils sont sur le même réseau.": {
+  "en": "No PC found. Check that NOTHING CONNECT is open on the PC and that both devices are on the same network.",
+  "es": "No se encontró ningún PC. Compruebe que NOTHING CONNECT está abierto en el PC y que ambos dispositivos están en la misma red.",
+  "de": "Kein PC gefunden. Prüfen Sie, ob NOTHING CONNECT auf dem PC geöffnet ist und beide Geräte im selben Netzwerk sind.",
+  "it": "Nessun PC trovato. Verifica che NOTHING CONNECT sia aperto sul PC e che i due dispositivi siano sulla stessa rete."
+ },
+ "Aucun appareil associé.": {
+  "en": "No paired devices.",
+  "es": "Ningún dispositivo vinculado.",
+  "de": "Keine gekoppelten Geräte.",
+  "it": "Nessun dispositivo associato."
+ },
+ "Aucun pilote d'écran installé sur ce PC (page Écran étendu).": {
+  "en": "No display driver installed on this PC (Extended display page).",
+  "es": "No hay ningún controlador de pantalla instalado en este PC (página Pantalla extendida).",
+  "de": "Kein Bildschirmtreiber auf diesem PC installiert (Seite Erweiterter Bildschirm).",
+  "it": "Nessun driver dello schermo installato su questo PC (pagina Schermo esteso)."
+ },
+ "Aucun transfert pendant cette session. Partagez un fichier vers « Envoyer au PC » depuis n'importe quelle application.": {
+  "en": "No transfers in this session. Share a file to \"Send to PC\" from any app.",
+  "es": "No hay transferencias en esta sesión. Comparta un archivo con «Enviar al PC» desde cualquier aplicación.",
+  "de": "Keine Übertragungen in dieser Sitzung. Teilen Sie eine Datei aus einer beliebigen App über „An PC senden“.",
+  "it": "Nessun trasferimento in questa sessione. Condividi un file con «Invia al PC» da qualsiasi app."
+ },
+ "Aucun transfert pour l'instant. Les fichiers envoyés et reçus apparaîtront ici.": {
+  "en": "No transfers yet. Sent and received files will appear here.",
+  "es": "Todavía no hay transferencias. Los archivos enviados y recibidos aparecerán aquí.",
+  "de": "Noch keine Übertragungen. Gesendete und empfangene Dateien erscheinen hier.",
+  "it": "Ancora nessun trasferimento. I file inviati e ricevuti compariranno qui."
+ },
+ "Aucun téléphone associé": {
+  "en": "No phone paired",
+  "es": "Ningún teléfono vinculado",
+  "de": "Kein Telefon gekoppelt",
+  "it": "Nessun telefono associato"
+ },
+ "Aucun téléphone connecté": {
+  "en": "No phone connected",
+  "es": "Ningún teléfono conectado",
+  "de": "Kein Telefon verbunden",
+  "it": "Nessun telefono connesso"
+ },
+ "Aucun téléphone connecté pour recevoir ces fichiers.": {
+  "en": "No phone connected to receive these files.",
+  "es": "Ningún teléfono conectado para recibir estos archivos.",
+  "de": "Kein Telefon verbunden, um diese Dateien zu empfangen.",
+  "it": "Nessun telefono connesso per ricevere questi file."
+ },
+ "Aucun téléphone ne peut se connecter tant que c'est activé.": {
+  "en": "No phone can connect while this is on.",
+  "es": "Ningún teléfono puede conectarse mientras esté activado.",
+  "de": "Kein Telefon kann sich verbinden, solange dies aktiviert ist.",
+  "it": "Nessun telefono può connettersi finché è attivo."
+ },
+ "Aucune lecture en cours. Lancez Spotify, YouTube Music, Deezer ou une autre application de lecture sur le téléphone.": {
+  "en": "Nothing playing. Start Spotify, YouTube Music, Deezer or another player app on the phone.",
+  "es": "Nada en reproducción. Abra Spotify, YouTube Music, Deezer u otra aplicación de reproducción en el teléfono.",
+  "de": "Es wird nichts abgespielt. Starten Sie Spotify, YouTube Music, Deezer oder eine andere Player-App auf dem Telefon.",
+  "it": "Nessuna riproduzione in corso. Avvia Spotify, YouTube Music, Deezer o un'altra app di riproduzione sul telefono."
+ },
+ "Aucune notification active. Sur le téléphone, autorisez « Accès aux notifications » pour NOTHING CONNECT afin de les recevoir ici.": {
+  "en": "No active notifications. On the phone, allow \"Notification access\" for NOTHING CONNECT to receive them here.",
+  "es": "Ninguna notificación activa. En el teléfono, permita «Acceso a las notificaciones» para NOTHING CONNECT para recibirlas aquí.",
+  "de": "Keine aktiven Benachrichtigungen. Erlauben Sie auf dem Telefon „Zugriff auf Benachrichtigungen“ für NOTHING CONNECT, um sie hier zu empfangen.",
+  "it": "Nessuna notifica attiva. Sul telefono, consenti «Accesso alle notifiche» per NOTHING CONNECT per riceverle qui."
+ },
+ "Aucune notification sur le téléphone.": {
+  "en": "No notifications on the phone.",
+  "es": "Ninguna notificación en el teléfono.",
+  "de": "Keine Benachrichtigungen auf dem Telefon.",
+  "it": "Nessuna notifica sul telefono."
+ },
+ "Autorisation d'enregistrer le son refusée": {
+  "en": "Permission to record sound denied",
+  "es": "Permiso para grabar sonido denegado",
+  "de": "Berechtigung zur Tonaufnahme verweigert",
+  "it": "Autorizzazione a registrare l'audio negata"
+ },
+ "Autorisation d'enregistrer le son refusée sur le téléphone": {
+  "en": "Permission to record sound denied on the phone",
+  "es": "Permiso para grabar sonido denegado en el teléfono",
+  "de": "Berechtigung zur Tonaufnahme auf dem Telefon verweigert",
+  "it": "Autorizzazione a registrare l'audio negata sul telefono"
+ },
+ "Autorisation de diffusion invalide": {
+  "en": "Invalid screen capture permission",
+  "es": "Permiso de transmisión no válido",
+  "de": "Ungültige Berechtigung zur Bildschirmübertragung",
+  "it": "Autorizzazione alla trasmissione non valida"
+ },
+ "Autorisation refusée : le pare-feu n'a pas été modifié.": {
+  "en": "Permission denied: the firewall was not changed.",
+  "es": "Autorización denegada: el cortafuegos no se modificó.",
+  "de": "Berechtigung verweigert: Die Firewall wurde nicht geändert.",
+  "it": "Autorizzazione negata: il firewall non è stato modificato."
+ },
+ "Autorisations": {
+  "en": "Permissions",
+  "es": "Permisos",
+  "de": "Berechtigungen",
+  "it": "Autorizzazioni"
+ },
+ "Autorisation…": {
+  "en": "Allowing…",
+  "es": "Autorizando…",
+  "de": "Wird erlaubt…",
+  "it": "Autorizzazione…"
+ },
+ "Autoriser": {
+  "en": "Allow",
+  "es": "Permitir",
+  "de": "Erlauben",
+  "it": "Consenti"
+ },
+ "Autoriser NOTHING CONNECT": {
+  "en": "Allow NOTHING CONNECT",
+  "es": "Permitir NOTHING CONNECT",
+  "de": "NOTHING CONNECT zulassen",
+  "it": "Consenti NOTHING CONNECT"
+ },
+ "Autoriser NOTHING CONNECT dans le pare-feu Windows": {
+  "en": "Allow NOTHING CONNECT through Windows Firewall",
+  "es": "Permitir NOTHING CONNECT en el Firewall de Windows",
+  "de": "NOTHING CONNECT in der Windows-Firewall zulassen",
+  "it": "Consenti NOTHING CONNECT in Windows Firewall"
+ },
+ "Autoriser ce téléphone ?": {
+  "en": "Allow this phone?",
+  "es": "¿Permitir este teléfono?",
+  "de": "Dieses Telefon erlauben?",
+  "it": "Consentire questo telefono?"
+ },
+ "Autoriser dans le pare-feu": {
+  "en": "Allow through the firewall",
+  "es": "Permitir en el cortafuegos",
+  "de": "In der Firewall zulassen",
+  "it": "Consenti nel firewall"
+ },
+ "Autoriser l'accès": {
+  "en": "Allow access",
+  "es": "Permitir el acceso",
+  "de": "Zugriff erlauben",
+  "it": "Consenti l'accesso"
+ },
+ "Batterie": {
+  "en": "Battery",
+  "es": "Batería",
+  "de": "Akku",
+  "it": "Batteria"
+ },
+ "Batterie faible": {
+  "en": "Low battery",
+  "es": "Batería baja",
+  "de": "Akku schwach",
+  "it": "Batteria scarica"
+ },
+ "Batterie inconnue": {
+  "en": "Battery unknown",
+  "es": "Batería desconocida",
+  "de": "Akku unbekannt",
+  "it": "Batteria sconosciuta"
+ },
+ "Bienvenue": {
+  "en": "Welcome",
+  "es": "Bienvenido",
+  "de": "Willkommen",
+  "it": "Benvenuto"
+ },
+ "Bluetooth": {
+  "en": "Bluetooth",
+  "es": "Bluetooth",
+  "de": "Bluetooth",
+  "it": "Bluetooth"
+ },
+ "Brancher l'écran": {
+  "en": "Connect the screen",
+  "es": "Conectar la pantalla",
+  "de": "Bildschirm verbinden",
+  "it": "Collega lo schermo"
+ },
+ "Branchez le téléphone et acceptez « Autoriser le débogage USB ».": {
+  "en": "Plug in the phone and accept \"Allow USB debugging\".",
+  "es": "Conecte el teléfono y acepte «Permitir depuración USB».",
+  "de": "Schließen Sie das Telefon an und bestätigen Sie „USB-Debugging zulassen“.",
+  "it": "Collega il telefono e accetta «Consenti debug USB»."
+ },
+ "C'est prêt.": {
+  "en": "All set.",
+  "es": "Todo listo.",
+  "de": "Alles bereit.",
+  "it": "È tutto pronto."
+ },
+ "Capture du son indisponible sur ce téléphone": {
+  "en": "Sound capture is not available on this phone",
+  "es": "La captura de sonido no está disponible en este teléfono",
+  "de": "Tonaufnahme ist auf diesem Telefon nicht verfügbar",
+  "it": "Acquisizione audio non disponibile su questo telefono"
+ },
+ "Carte graphique": {
+  "en": "Graphics card",
+  "es": "Tarjeta gráfica",
+  "de": "Grafikkarte",
+  "it": "Scheda grafica"
+ },
+ "Ce PC a révoqué l'association. Associez-le à nouveau.": {
+  "en": "This PC revoked the pairing. Pair it again.",
+  "es": "Este PC revocó la vinculación. Vuelva a vincularlo.",
+  "de": "Dieser PC hat die Kopplung widerrufen. Koppeln Sie ihn erneut.",
+  "it": "Questo PC ha revocato l'associazione. Associalo di nuovo."
+ },
+ "Ce PC ne correspond pas au QR code scanné (empreinte différente).": {
+  "en": "This PC doesn't match the scanned QR code (different fingerprint).",
+  "es": "Este PC no coincide con el código QR escaneado (huella diferente).",
+  "de": "Dieser PC passt nicht zum gescannten QR-Code (anderer Fingerabdruck).",
+  "it": "Questo PC non corrisponde al codice QR scansionato (impronta diversa)."
+ },
+ "Ce PC refuse le pilote intégré. Dernier recours :": {
+  "en": "This PC refuses the built-in driver. Last resort:",
+  "es": "Este PC rechaza el controlador integrado. Último recurso:",
+  "de": "Dieser PC lehnt den integrierten Treiber ab. Letzter Ausweg:",
+  "it": "Questo PC rifiuta il driver integrato. Ultima risorsa:"
+ },
+ "Ce réseau est classé « Public » (partage de connexion, Wi-Fi public) : Windows y bloque les connexions entrantes.": {
+  "en": "This network is set to \"Public\" (hotspot, public Wi-Fi): Windows blocks incoming connections on it.",
+  "es": "Esta red está clasificada como «Pública» (conexión compartida, Wi-Fi público): Windows bloquea en ella las conexiones entrantes.",
+  "de": "Dieses Netzwerk ist als „Öffentlich“ eingestuft (Hotspot, öffentliches WLAN): Windows blockiert dort eingehende Verbindungen.",
+  "it": "Questa rete è classificata come «Pubblica» (hotspot, Wi-Fi pubblico): Windows vi blocca le connessioni in entrata."
+ },
+ "Ce téléphone a saisi le bon code. Une fois autorisé, il pourra se reconnecter seul et échanger fichiers et notifications avec ce PC.": {
+  "en": "This phone entered the right code. Once allowed, it can reconnect on its own and exchange files and notifications with this PC.",
+  "es": "Este teléfono introdujo el código correcto. Una vez permitido, podrá reconectarse solo e intercambiar archivos y notificaciones con este PC.",
+  "de": "Dieses Telefon hat den richtigen Code eingegeben. Einmal erlaubt, kann es sich selbst neu verbinden und Dateien und Benachrichtigungen mit diesem PC austauschen.",
+  "it": "Questo telefono ha inserito il codice corretto. Una volta consentito, potrà riconnettersi da solo e scambiare file e notifiche con questo PC."
+ },
+ "Ce téléphone n'annonce aucune commande à distance.": {
+  "en": "This phone offers no remote commands.",
+  "es": "Este teléfono no ofrece ningún comando remoto.",
+  "de": "Dieses Telefon bietet keine Fernbefehle an.",
+  "it": "Questo telefono non offre comandi remoti."
+ },
+ "Ce téléphone n'annonce pas la diffusion d'écran. Mettez à jour l'application Android.": {
+  "en": "This phone doesn't offer screen sharing. Update the Android app.",
+  "es": "Este teléfono no ofrece transmisión de pantalla. Actualice la aplicación de Android.",
+  "de": "Dieses Telefon bietet keine Bildschirmübertragung. Aktualisieren Sie die Android-App.",
+  "it": "Questo telefono non offre la trasmissione dello schermo. Aggiorna l'app Android."
+ },
+ "Ce téléphone n'annonce pas le contrôle multimédia. Il nécessite l'accès aux notifications sur le téléphone.": {
+  "en": "This phone doesn't offer media control. It needs notification access on the phone.",
+  "es": "Este teléfono no ofrece control multimedia. Necesita acceso a las notificaciones en el teléfono.",
+  "de": "Dieses Telefon bietet keine Mediensteuerung. Dafür ist der Zugriff auf Benachrichtigungen auf dem Telefon nötig.",
+  "it": "Questo telefono non offre il controllo multimediale. Serve l'accesso alle notifiche sul telefono."
+ },
+ "Centre de contrôle": {
+  "en": "Control center",
+  "es": "Centro de control",
+  "de": "Kontrollzentrum",
+  "it": "Centro di controllo"
+ },
+ "Changer": {
+  "en": "Change",
+  "es": "Cambiar",
+  "de": "Ändern",
+  "it": "Cambia"
+ },
+ "Chercher aussi en Bluetooth": {
+  "en": "Also search over Bluetooth",
+  "es": "Buscar también por Bluetooth",
+  "de": "Auch über Bluetooth suchen",
+  "it": "Cerca anche via Bluetooth"
+ },
+ "Choisir des dossiers à envoyer": {
+  "en": "Choose folders to send",
+  "es": "Elegir carpetas para enviar",
+  "de": "Zu sendende Ordner auswählen",
+  "it": "Scegli le cartelle da inviare"
+ },
+ "Choisir des fichiers": {
+  "en": "Choose files",
+  "es": "Elegir archivos",
+  "de": "Dateien auswählen",
+  "it": "Scegli i file"
+ },
+ "Choisir des fichiers à envoyer": {
+  "en": "Choose files to send",
+  "es": "Elegir archivos para enviar",
+  "de": "Zu sendende Dateien auswählen",
+  "it": "Scegli i file da inviare"
+ },
+ "Choisir un dossier": {
+  "en": "Choose a folder",
+  "es": "Elegir una carpeta",
+  "de": "Ordner auswählen",
+  "it": "Scegli una cartella"
+ },
+ "Choisissez les applications dont les notifications sont transmises. Le filtre est appliqué sur le téléphone : une application désactivée n'envoie rien au PC.": {
+  "en": "Choose which apps' notifications are forwarded. The filter is applied on the phone: a turned-off app sends nothing to the PC.",
+  "es": "Elija las aplicaciones cuyas notificaciones se transmiten. El filtro se aplica en el teléfono: una aplicación desactivada no envía nada al PC.",
+  "de": "Wählen Sie die Apps, deren Benachrichtigungen weitergeleitet werden. Der Filter wird auf dem Telefon angewendet: Eine deaktivierte App sendet nichts an den PC.",
+  "it": "Scegli le app di cui inoltrare le notifiche. Il filtro è applicato sul telefono: un'app disattivata non invia nulla al PC."
+ },
+ "Clair": {
+  "en": "Light",
+  "es": "Claro",
+  "de": "Hell",
+  "it": "Chiaro"
+ },
+ "Clavier de Windows": {
+  "en": "Windows keyboard",
+  "es": "Teclado de Windows",
+  "de": "Windows-Tastatur",
+  "it": "Tastiera di Windows"
+ },
+ "Clavier du téléphone": {
+  "en": "Phone keyboard",
+  "es": "Teclado del teléfono",
+  "de": "Telefontastatur",
+  "it": "Tastiera del telefono"
+ },
+ "Clic : toucher. Clic long : appui long. Glisser : balayer. Molette : faire défiler.": {
+  "en": "Click: tap. Long click: long press. Drag: swipe. Wheel: scroll.",
+  "es": "Clic: tocar. Clic largo: pulsación larga. Arrastrar: deslizar. Rueda: desplazar.",
+  "de": "Klick: tippen. Langer Klick: lange drücken. Ziehen: wischen. Mausrad: scrollen.",
+  "it": "Clic: tocco. Clic lungo: pressione prolungata. Trascina: scorri. Rotella: scorrimento."
+ },
+ "Code invalide : saisissez les 6 chiffres affichés sur le PC.": {
+  "en": "Invalid code: enter the 6 digits shown on the PC.",
+  "es": "Código no válido: introduzca los 6 dígitos que aparecen en el PC.",
+  "de": "Ungültiger Code: Geben Sie die 6 auf dem PC angezeigten Ziffern ein.",
+  "it": "Codice non valido: inserisci le 6 cifre mostrate sul PC."
+ },
+ "Code à 6 chiffres": {
+  "en": "6-digit code",
+  "es": "Código de 6 dígitos",
+  "de": "6-stelliger Code",
+  "it": "Codice a 6 cifre"
+ },
+ "Collez un lien ou un texte à ouvrir sur le téléphone": {
+  "en": "Paste a link or text to open on the phone",
+  "es": "Pegue un enlace o un texto para abrir en el teléfono",
+  "de": "Fügen Sie einen Link oder Text ein, der auf dem Telefon geöffnet werden soll",
+  "it": "Incolla un link o un testo da aprire sul telefono"
+ },
+ "Commande non prise en charge": {
+  "en": "Command not supported",
+  "es": "Comando no compatible",
+  "de": "Befehl nicht unterstützt",
+  "it": "Comando non supportato"
+ },
+ "Commande refusée par le téléphone : {raison}": {
+  "en": "Command declined by the phone: {raison}",
+  "es": "Comando rechazado por el teléfono: {raison}",
+  "de": "Befehl vom Telefon abgelehnt: {raison}",
+  "it": "Comando rifiutato dal telefono: {raison}"
+ },
+ "Commandes": {
+  "en": "Commands",
+  "es": "Comandos",
+  "de": "Befehle",
+  "it": "Comandi"
+ },
+ "Comme Windows": {
+  "en": "Like Windows",
+  "es": "Como Windows",
+  "de": "Wie Windows",
+  "it": "Come Windows"
+ },
+ "Comme un écran tactile : défiler, zoomer, appui long, gestes à 3 et 4 doigts": {
+  "en": "Like a touchscreen: scroll, zoom, long press, 3- and 4-finger gestures",
+  "es": "Como una pantalla táctil: desplazar, ampliar, pulsación larga, gestos con 3 y 4 dedos",
+  "de": "Wie ein Touchscreen: scrollen, zoomen, lange drücken, Gesten mit 3 und 4 Fingern",
+  "it": "Come uno schermo tattile: scorrere, zoomare, pressione prolungata, gesti a 3 e 4 dita"
+ },
+ "Commencer": {
+  "en": "Get started",
+  "es": "Empezar",
+  "de": "Loslegen",
+  "it": "Inizia"
+ },
+ "Confirmez l'association sur le PC.": {
+  "en": "Confirm the pairing on the PC.",
+  "es": "Confirme la vinculación en el PC.",
+  "de": "Bestätigen Sie die Kopplung auf dem PC.",
+  "it": "Conferma l'associazione sul PC."
+ },
+ "Connectez d'abord un téléphone.": {
+  "en": "Connect a phone first.",
+  "es": "Conecte primero un teléfono.",
+  "de": "Verbinden Sie zuerst ein Telefon.",
+  "it": "Collega prima un telefono."
+ },
+ "Connecté": {
+  "en": "Connected",
+  "es": "Conectado",
+  "de": "Verbunden",
+  "it": "Connesso"
+ },
+ "Connecté en Wi-Fi": {
+  "en": "Connected over Wi-Fi",
+  "es": "Conectado por Wi-Fi",
+  "de": "Über WLAN verbunden",
+  "it": "Connesso via Wi-Fi"
+ },
+ "Connecté en Wi-Fi ({adresse})": {
+  "en": "Connected over Wi-Fi ({adresse})",
+  "es": "Conectado por Wi-Fi ({adresse})",
+  "de": "Über WLAN verbunden ({adresse})",
+  "it": "Connesso via Wi-Fi ({adresse})"
+ },
+ "Connecté par câble USB": {
+  "en": "Connected by USB cable",
+  "es": "Conectado por cable USB",
+  "de": "Per USB-Kabel verbunden",
+  "it": "Connesso tramite cavo USB"
+ },
+ "Connecté à {noms}": {
+  "en": "Connected to {noms}",
+  "es": "Conectado a {noms}",
+  "de": "Verbunden mit {noms}",
+  "it": "Connesso a {noms}"
+ },
+ "Connexion": {
+  "en": "Connection",
+  "es": "Conexión",
+  "de": "Verbindung",
+  "it": "Connessione"
+ },
+ "Connexion au PC": {
+  "en": "Connection to the PC",
+  "es": "Conexión con el PC",
+  "de": "Verbindung zum PC",
+  "it": "Connessione al PC"
+ },
+ "Connexion au PC…": {
+  "en": "Connecting to the PC…",
+  "es": "Conectando con el PC…",
+  "de": "Verbindung zum PC wird hergestellt…",
+  "it": "Connessione al PC…"
+ },
+ "Connexions suspendues": {
+  "en": "Connections paused",
+  "es": "Conexiones suspendidas",
+  "de": "Verbindungen pausiert",
+  "it": "Connessioni sospese"
+ },
+ "Conserver le texte dans l'historique": {
+  "en": "Keep text in history",
+  "es": "Conservar el texto en el historial",
+  "de": "Text im Verlauf behalten",
+  "it": "Conserva il testo nella cronologia"
+ },
+ "Conserver les deux": {
+  "en": "Keep both",
+  "es": "Conservar ambos",
+  "de": "Beide behalten",
+  "it": "Conserva entrambi"
+ },
+ "Contenu non conservé": {
+  "en": "Content not kept",
+  "es": "Contenido no conservado",
+  "de": "Inhalt nicht gespeichert",
+  "it": "Contenuto non conservato"
+ },
+ "Contrôle depuis le PC activé": {
+  "en": "Control from the PC on",
+  "es": "Control desde el PC activado",
+  "de": "Steuerung vom PC aktiviert",
+  "it": "Controllo dal PC attivo"
+ },
+ "Contrôle depuis le PC désactivé": {
+  "en": "Control from the PC off",
+  "es": "Control desde el PC desactivado",
+  "de": "Steuerung vom PC deaktiviert",
+  "it": "Controllo dal PC disattivato"
+ },
+ "Copie impossible": {
+  "en": "Could not copy",
+  "es": "No se pudo copiar",
+  "de": "Kopieren nicht möglich",
+  "it": "Copia non riuscita"
+ },
+ "Copier": {
+  "en": "Copy",
+  "es": "Copiar",
+  "de": "Kopieren",
+  "it": "Copia"
+ },
+ "Copié": {
+  "en": "Copied",
+  "es": "Copiado",
+  "de": "Kopiert",
+  "it": "Copiato"
+ },
+ "Câble USB": {
+  "en": "USB cable",
+  "es": "Cable USB",
+  "de": "USB-Kabel",
+  "it": "Cavo USB"
+ },
+ "Dans l'application Android, touchez « Associer un PC », puis scannez ce QR code ou saisissez le code.": {
+  "en": "In the Android app, tap \"Pair a PC\", then scan this QR code or enter the code.",
+  "es": "En la aplicación de Android, toque «Vincular un PC» y escanee este código QR o introduzca el código.",
+  "de": "Tippen Sie in der Android-App auf „PC koppeln“ und scannen Sie dann diesen QR-Code oder geben Sie den Code ein.",
+  "it": "Nell'app Android, tocca «Associa un PC», poi scansiona questo codice QR o inserisci il codice."
+ },
+ "Demande d'association": {
+  "en": "Pairing request",
+  "es": "Solicitud de vinculación",
+  "de": "Kopplungsanfrage",
+  "it": "Richiesta di associazione"
+ },
+ "Demandes et réceptions": {
+  "en": "Requests and incoming items",
+  "es": "Solicitudes y recepciones",
+  "de": "Anfragen und Empfang",
+  "it": "Richieste e ricezioni"
+ },
+ "Depuis ici": {
+  "en": "From here",
+  "es": "Desde aquí",
+  "de": "Ab hier",
+  "it": "Da qui"
+ },
+ "Depuis le PC : page Miroir pour voir ce téléphone (et l'entendre), page Écran étendu pour en faire un second écran. Le téléphone demande votre accord à chaque diffusion.": {
+  "en": "From the PC: the Mirror page to see (and hear) this phone, the Extended display page to make it a second screen. The phone asks for your consent each time.",
+  "es": "Desde el PC: página Espejo para ver (y oír) este teléfono, página Pantalla extendida para convertirlo en una segunda pantalla. El teléfono pide su permiso en cada transmisión.",
+  "de": "Vom PC aus: Seite Spiegeln, um dieses Telefon zu sehen (und zu hören), Seite Erweiterter Bildschirm, um es zum zweiten Bildschirm zu machen. Das Telefon fragt jedes Mal nach Ihrer Zustimmung.",
+  "it": "Dal PC: pagina Specchio per vedere (e sentire) questo telefono, pagina Schermo esteso per farne un secondo schermo. Il telefono chiede il tuo consenso a ogni trasmissione."
+ },
+ "Diagnostic créé dans Téléchargements\\NOTHING CONNECT": {
+  "en": "Diagnostics created in Downloads\\NOTHING CONNECT",
+  "es": "Diagnóstico creado en Descargas\\NOTHING CONNECT",
+  "de": "Diagnose erstellt unter Downloads\\NOTHING CONNECT",
+  "it": "Diagnostica creata in Download\\NOTHING CONNECT"
+ },
+ "Diagnostic et confidentialité": {
+  "en": "Diagnostics and privacy",
+  "es": "Diagnóstico y privacidad",
+  "de": "Diagnose und Datenschutz",
+  "it": "Diagnostica e privacy"
+ },
+ "Diffusion arrêtée sur le téléphone": {
+  "en": "Streaming stopped on the phone",
+  "es": "Transmisión detenida en el teléfono",
+  "de": "Übertragung auf dem Telefon beendet",
+  "it": "Trasmissione interrotta sul telefono"
+ },
+ "Diffusion impossible": {
+  "en": "Streaming failed",
+  "es": "No se pudo transmitir",
+  "de": "Übertragung nicht möglich",
+  "it": "Trasmissione non riuscita"
+ },
+ "Disponible uniquement sous Windows.": {
+  "en": "Only available on Windows.",
+  "es": "Disponible solo en Windows.",
+  "de": "Nur unter Windows verfügbar.",
+  "it": "Disponibile solo su Windows."
+ },
+ "Dossier de réception": {
+  "en": "Download folder",
+  "es": "Carpeta de recepción",
+  "de": "Empfangsordner",
+  "it": "Cartella di ricezione"
+ },
+ "Durée": {
+  "en": "Duration",
+  "es": "Duración",
+  "de": "Dauer",
+  "it": "Durata"
+ },
+ "Débit": {
+  "en": "Bitrate",
+  "es": "Tasa de bits",
+  "de": "Bitrate",
+  "it": "Bitrate"
+ },
+ "Débrancher": {
+  "en": "Disconnect",
+  "es": "Desconectar",
+  "de": "Trennen",
+  "it": "Scollega"
+ },
+ "Débrancher l'écran": {
+  "en": "Disconnect the screen",
+  "es": "Desconectar la pantalla",
+  "de": "Bildschirm trennen",
+  "it": "Scollega lo schermo"
+ },
+ "Déconnecté": {
+  "en": "Disconnected",
+  "es": "Desconectado",
+  "de": "Getrennt",
+  "it": "Disconnesso"
+ },
+ "Définition": {
+  "en": "Resolution",
+  "es": "Resolución",
+  "de": "Auflösung",
+  "it": "Risoluzione"
+ },
+ "Définition native du téléphone": {
+  "en": "The phone's native resolution",
+  "es": "Resolución nativa del teléfono",
+  "de": "Native Auflösung des Telefons",
+  "it": "Risoluzione nativa del telefono"
+ },
+ "Démarre réduit dans la zone de notification.": {
+  "en": "Starts minimised in the notification area.",
+  "es": "Se inicia minimizado en el área de notificación.",
+  "de": "Startet minimiert im Infobereich.",
+  "it": "Si avvia ridotto a icona nell'area di notifica."
+ },
+ "Démarrer": {
+  "en": "Start",
+  "es": "Iniciar",
+  "de": "Starten",
+  "it": "Avvia"
+ },
+ "Démarrer avec Windows": {
+  "en": "Start with Windows",
+  "es": "Iniciar con Windows",
+  "de": "Mit Windows starten",
+  "it": "Avvia con Windows"
+ },
+ "Déposer": {
+  "en": "Drop",
+  "es": "Soltar",
+  "de": "Ablegen",
+  "it": "Rilascia"
+ },
+ "Déposez des fichiers ou des dossiers n'importe où dans la fenêtre pour les envoyer à {nom}.": {
+  "en": "Drop files or folders anywhere in the window to send them to {nom}.",
+  "es": "Suelte archivos o carpetas en cualquier parte de la ventana para enviarlos a {nom}.",
+  "de": "Legen Sie Dateien oder Ordner irgendwo im Fenster ab, um sie an {nom} zu senden.",
+  "it": "Rilascia file o cartelle in un punto qualsiasi della finestra per inviarli a {nom}."
+ },
+ "Déposez des fichiers ou des dossiers n'importe où dans la fenêtre pour les envoyer.": {
+  "en": "Drop files or folders anywhere in the window to send them.",
+  "es": "Suelte archivos o carpetas en cualquier parte de la ventana para enviarlos.",
+  "de": "Legen Sie Dateien oder Ordner irgendwo im Fenster ab, um sie zu senden.",
+  "it": "Rilascia file o cartelle in un punto qualsiasi della finestra per inviarli."
+ },
+ "Désactivé": {
+  "en": "Off",
+  "es": "Desactivado",
+  "de": "Aus",
+  "it": "Disattivato"
+ },
+ "Désactivé : seuls l'application et l'heure sont conservés.": {
+  "en": "Off: only the app and the time are kept.",
+  "es": "Desactivado: solo se conservan la aplicación y la hora.",
+  "de": "Aus: Nur App und Uhrzeit werden gespeichert.",
+  "it": "Disattivato: vengono conservati solo l'app e l'ora."
+ },
+ "E/S : {erreur}": {
+  "en": "I/O: {erreur}",
+  "es": "E/S: {erreur}",
+  "de": "E/A: {erreur}",
+  "it": "I/O: {erreur}"
+ },
+ "Effacer": {
+  "en": "Clear",
+  "es": "Borrar",
+  "de": "Löschen",
+  "it": "Cancella"
+ },
+ "Effacer l'historique": {
+  "en": "Clear history",
+  "es": "Borrar el historial",
+  "de": "Verlauf löschen",
+  "it": "Cancella la cronologia"
+ },
+ "Effacer les données": {
+  "en": "Clear data",
+  "es": "Borrar los datos",
+  "de": "Daten löschen",
+  "it": "Cancella i dati"
+ },
+ "Effacer toutes les données": {
+  "en": "Clear all data",
+  "es": "Borrar todos los datos",
+  "de": "Alle Daten löschen",
+  "it": "Cancella tutti i dati"
+ },
+ "Empreinte : {empreinte}": {
+  "en": "Fingerprint: {empreinte}",
+  "es": "Huella: {empreinte}",
+  "de": "Fingerabdruck: {empreinte}",
+  "it": "Impronta: {empreinte}"
+ },
+ "Empreinte de ce PC : {empreinte}. Protocole v{protocole}. Aucune donnée n'est envoyée sur Internet ; les journaux ne contiennent ni clés ni contenus.": {
+  "en": "This PC's fingerprint: {empreinte}. Protocol v{protocole}. No data is sent over the Internet; logs contain no keys or content.",
+  "es": "Huella de este PC: {empreinte}. Protocolo v{protocole}. No se envía ningún dato por Internet; los registros no contienen claves ni contenido.",
+  "de": "Fingerabdruck dieses PCs: {empreinte}. Protokoll v{protocole}. Es werden keine Daten über das Internet gesendet; die Protokolle enthalten weder Schlüssel noch Inhalte.",
+  "it": "Impronta di questo PC: {empreinte}. Protocollo v{protocole}. Nessun dato viene inviato su Internet; i registri non contengono chiavi né contenuti."
+ },
+ "Empreinte de ce téléphone : {empreinte}": {
+  "en": "This phone's fingerprint: {empreinte}",
+  "es": "Huella de este teléfono: {empreinte}",
+  "de": "Fingerabdruck dieses Telefons: {empreinte}",
+  "it": "Impronta di questo telefono: {empreinte}"
+ },
+ "Empreinte de la mise à jour introuvable : installation annulée.": {
+  "en": "Update checksum not found: installation cancelled.",
+  "es": "No se encontró la huella de la actualización: instalación cancelada.",
+  "de": "Prüfsumme des Updates nicht gefunden: Installation abgebrochen.",
+  "it": "Impronta dell'aggiornamento non trovata: installazione annullata."
+ },
+ "Empreinte différente : le fichier téléchargé est corrompu. Installation annulée.": {
+  "en": "Checksum mismatch: the downloaded file is corrupted. Installation cancelled.",
+  "es": "Huella diferente: el archivo descargado está dañado. Instalación cancelada.",
+  "de": "Prüfsumme stimmt nicht: Die heruntergeladene Datei ist beschädigt. Installation abgebrochen.",
+  "it": "Impronta diversa: il file scaricato è danneggiato. Installazione annullata."
+ },
+ "Empreinte {empreinte}": {
+  "en": "Fingerprint {empreinte}",
+  "es": "Huella {empreinte}",
+  "de": "Fingerabdruck {empreinte}",
+  "it": "Impronta {empreinte}"
+ },
+ "En attente d'un PC associé sur le Wi-Fi": {
+  "en": "Waiting for a paired PC on Wi-Fi",
+  "es": "Esperando un PC vinculado en la red Wi-Fi",
+  "de": "Warten auf einen gekoppelten PC im WLAN",
+  "it": "In attesa di un PC associato sul Wi-Fi"
+ },
+ "En attente du PC": {
+  "en": "Waiting for the PC",
+  "es": "Esperando al PC",
+  "de": "Warten auf den PC",
+  "it": "In attesa del PC"
+ },
+ "En attente du destinataire": {
+  "en": "Waiting for the recipient",
+  "es": "Esperando al destinatario",
+  "de": "Warten auf den Empfänger",
+  "it": "In attesa del destinatario"
+ },
+ "En charge": {
+  "en": "Charging",
+  "es": "Cargando",
+  "de": "Wird geladen",
+  "it": "In carica"
+ },
+ "En cours": {
+  "en": "In progress",
+  "es": "En curso",
+  "de": "Läuft",
+  "it": "In corso"
+ },
+ "En lecture": {
+  "en": "Now playing",
+  "es": "Reproduciendo",
+  "de": "Wird abgespielt",
+  "it": "In riproduzione"
+ },
+ "En pause": {
+  "en": "Paused",
+  "es": "En pausa",
+  "de": "Pausiert",
+  "it": "In pausa"
+ },
+ "En pause : le téléphone affiche une autre appli. Touchez la notification « Écran étendu » sur le téléphone pour reprendre.": {
+  "en": "Paused: the phone is showing another app. Tap the \"Extended display\" notification on the phone to resume.",
+  "es": "En pausa: el teléfono muestra otra aplicación. Toque la notificación «Pantalla extendida» en el teléfono para reanudar.",
+  "de": "Pausiert: Das Telefon zeigt eine andere App. Tippen Sie auf dem Telefon auf die Benachrichtigung „Erweiterter Bildschirm“, um fortzufahren.",
+  "it": "In pausa: il telefono mostra un'altra app. Tocca la notifica «Schermo esteso» sul telefono per riprendere."
+ },
+ "En quelques étapes : le pare-feu, l'appli sur le téléphone, l'association, puis les options. Tout reste sur votre réseau local, chiffré, sans compte.": {
+  "en": "In a few steps: the firewall, the phone app, pairing, then the options. Everything stays on your local network, encrypted, with no account.",
+  "es": "En pocos pasos: el cortafuegos, la aplicación del teléfono, la vinculación y las opciones. Todo se queda en su red local, cifrado y sin cuenta.",
+  "de": "In wenigen Schritten: Firewall, Telefon-App, Kopplung, dann die Optionen. Alles bleibt in Ihrem lokalen Netzwerk, verschlüsselt und ohne Konto.",
+  "it": "In pochi passaggi: il firewall, l'app sul telefono, l'associazione e poi le opzioni. Tutto resta sulla tua rete locale, crittografato e senza account."
+ },
+ "Encodage": {
+  "en": "Encoding",
+  "es": "Codificación",
+  "de": "Kodierung",
+  "it": "Codifica"
+ },
+ "Encodage impossible": {
+  "en": "Encoding failed",
+  "es": "No se pudo codificar",
+  "de": "Kodierung nicht möglich",
+  "it": "Codifica non riuscita"
+ },
+ "Enregistrer": {
+  "en": "Save",
+  "es": "Guardar",
+  "de": "Speichern",
+  "it": "Salva"
+ },
+ "Envoi": {
+  "en": "Sending",
+  "es": "Envío",
+  "de": "Senden",
+  "it": "Invio"
+ },
+ "Envoi impossible": {
+  "en": "Could not send",
+  "es": "No se pudo enviar",
+  "de": "Senden nicht möglich",
+  "it": "Invio non riuscito"
+ },
+ "Envoi terminé": {
+  "en": "Sending complete",
+  "es": "Envío completado",
+  "de": "Senden abgeschlossen",
+  "it": "Invio completato"
+ },
+ "Envoi vers le PC": {
+  "en": "Sending to the PC",
+  "es": "Envío al PC",
+  "de": "Senden an den PC",
+  "it": "Invio al PC"
+ },
+ "Envoi vers {nom}…": {
+  "en": "Sending to {nom}…",
+  "es": "Enviando a {nom}…",
+  "de": "Wird an {nom} gesendet…",
+  "it": "Invio a {nom}…"
+ },
+ "Envoyer": {
+  "en": "Send",
+  "es": "Enviar",
+  "de": "Senden",
+  "it": "Invia"
+ },
+ "Envoyer au téléphone": {
+  "en": "Send to phone",
+  "es": "Enviar al teléfono",
+  "de": "An Telefon senden",
+  "it": "Invia al telefono"
+ },
+ "Envoyer au téléphone ce qui est copié": {
+  "en": "Send what's copied to the phone",
+  "es": "Enviar al teléfono lo copiado",
+  "de": "Kopiertes an das Telefon senden",
+  "it": "Invia al telefono ciò che è copiato"
+ },
+ "Envoyer des fichiers": {
+  "en": "Send files",
+  "es": "Enviar archivos",
+  "de": "Dateien senden",
+  "it": "Invia file"
+ },
+ "Envoyer des fichiers…": {
+  "en": "Send files…",
+  "es": "Enviar archivos…",
+  "de": "Dateien senden…",
+  "it": "Invia file…"
+ },
+ "Envoyer le presse-papiers au PC": {
+  "en": "Send the clipboard to the PC",
+  "es": "Enviar el portapapeles al PC",
+  "de": "Zwischenablage an den PC senden",
+  "it": "Invia gli appunti al PC"
+ },
+ "Envoyer le texte": {
+  "en": "Send text",
+  "es": "Enviar el texto",
+  "de": "Text senden",
+  "it": "Invia il testo"
+ },
+ "Envoyer les notifications au PC": {
+  "en": "Send notifications to the PC",
+  "es": "Enviar las notificaciones al PC",
+  "de": "Benachrichtigungen an den PC senden",
+  "it": "Invia le notifiche al PC"
+ },
+ "Envoyer vers {nom}": {
+  "en": "Send to {nom}",
+  "es": "Enviar a {nom}",
+  "de": "An {nom} senden",
+  "it": "Invia a {nom}"
+ },
+ "Envoyer à": {
+  "en": "Send to",
+  "es": "Enviar a",
+  "de": "Senden an",
+  "it": "Invia a"
+ },
+ "Envoyer à {nom}": {
+  "en": "Send to {nom}",
+  "es": "Enviar a {nom}",
+  "de": "An {nom} senden",
+  "it": "Invia a {nom}"
+ },
+ "Envoyé": {
+  "en": "Sent",
+  "es": "Enviado",
+  "de": "Gesendet",
+  "it": "Inviato"
+ },
+ "Envoyé au téléphone": {
+  "en": "Sent to the phone",
+  "es": "Enviado al teléfono",
+  "de": "An das Telefon gesendet",
+  "it": "Inviato al telefono"
+ },
+ "Envoyé à {nom}": {
+  "en": "Sent to {nom}",
+  "es": "Enviado a {nom}",
+  "de": "An {nom} gesendet",
+  "it": "Inviato a {nom}"
+ },
+ "Erreur : {erreur}": {
+  "en": "Error: {erreur}",
+  "es": "Error: {erreur}",
+  "de": "Fehler: {erreur}",
+  "it": "Errore: {erreur}"
+ },
+ "Erreur d'interface : {erreur}": {
+  "en": "Interface error: {erreur}",
+  "es": "Error de interfaz: {erreur}",
+  "de": "Oberflächenfehler: {erreur}",
+  "it": "Errore dell'interfaccia: {erreur}"
+ },
+ "Erreur inconnue": {
+  "en": "Unknown error",
+  "es": "Error desconocido",
+  "de": "Unbekannter Fehler",
+  "it": "Errore sconosciuto"
+ },
+ "Espace": {
+  "en": "Space",
+  "es": "Espacio",
+  "de": "Leertaste",
+  "it": "Spazio"
+ },
+ "Expire dans {n} s": {
+  "en": "Expires in {n} s",
+  "es": "Caduca en {n} s",
+  "de": "Läuft in {n} s ab",
+  "it": "Scade tra {n} s"
+ },
+ "Exporter un diagnostic": {
+  "en": "Export diagnostics",
+  "es": "Exportar un diagnóstico",
+  "de": "Diagnose exportieren",
+  "it": "Esporta una diagnostica"
+ },
+ "Facultatif, modifiable plus tard dans les Paramètres.": {
+  "en": "Optional, can be changed later in Settings.",
+  "es": "Opcional, se puede cambiar más tarde en Ajustes.",
+  "de": "Optional, später in den Einstellungen änderbar.",
+  "it": "Facoltativo, modificabile in seguito nelle Impostazioni."
+ },
+ "Faire sonner": {
+  "en": "Ring",
+  "es": "Hacer sonar",
+  "de": "Klingeln lassen",
+  "it": "Fai squillare"
+ },
+ "Fermer": {
+  "en": "Close",
+  "es": "Cerrar",
+  "de": "Schließen",
+  "it": "Chiudi"
+ },
+ "Fichier reçu": {
+  "en": "File received",
+  "es": "Archivo recibido",
+  "de": "Datei empfangen",
+  "it": "File ricevuto"
+ },
+ "Fichiers entrants — ouvrez NOTHING CONNECT pour accepter": {
+  "en": "Incoming files — open NOTHING CONNECT to accept",
+  "es": "Archivos entrantes: abra NOTHING CONNECT para aceptarlos",
+  "de": "Eingehende Dateien – öffnen Sie NOTHING CONNECT, um sie anzunehmen",
+  "it": "File in arrivo: apri NOTHING CONNECT per accettarli"
+ },
+ "Fichiers reçus": {
+  "en": "Received files",
+  "es": "Archivos recibidos",
+  "de": "Empfangene Dateien",
+  "it": "File ricevuti"
+ },
+ "Fichiers récents": {
+  "en": "Recent files",
+  "es": "Archivos recientes",
+  "de": "Zuletzt verwendete Dateien",
+  "it": "File recenti"
+ },
+ "Fichiers à accepter, liens et textes reçus du PC.": {
+  "en": "Files to accept, links and text received from the PC.",
+  "es": "Archivos por aceptar, enlaces y textos recibidos del PC.",
+  "de": "Anzunehmende Dateien, vom PC empfangene Links und Texte.",
+  "it": "File da accettare, link e testi ricevuti dal PC."
+ },
+ "Flux non pris en charge par le téléphone": {
+  "en": "Stream not supported by the phone",
+  "es": "Transmisión no compatible con el teléfono",
+  "de": "Übertragung vom Telefon nicht unterstützt",
+  "it": "Flusso non supportato dal telefono"
+ },
+ "Fréquence maximale de l'écran du téléphone": {
+  "en": "Maximum refresh rate of the phone's screen",
+  "es": "Frecuencia máxima de la pantalla del teléfono",
+  "de": "Maximale Bildwiederholrate des Telefonbildschirms",
+  "it": "Frequenza massima dello schermo del telefono"
+ },
+ "Garder": {
+  "en": "Keep",
+  "es": "Conservar",
+  "de": "Behalten",
+  "it": "Mantieni"
+ },
+ "Garder la qualité": {
+  "en": "Keep quality",
+  "es": "Mantener la calidad",
+  "de": "Qualität beibehalten",
+  "it": "Mantieni la qualità"
+ },
+ "Gestes sur le téléphone": {
+  "en": "Gestures on the phone",
+  "es": "Gestos en el teléfono",
+  "de": "Gesten auf dem Telefon",
+  "it": "Gesti sul telefono"
+ },
+ "Glisser : défiler. Pincer : zoomer. Appui long : clic droit.": {
+  "en": "Swipe: scroll. Pinch: zoom. Long press: right-click.",
+  "es": "Deslizar: desplazar. Pellizcar: ampliar. Pulsación larga: clic derecho.",
+  "de": "Wischen: scrollen. Zusammenziehen: zoomen. Lange drücken: Rechtsklick.",
+  "it": "Scorrere: scorrimento. Pizzicare: zoom. Pressione prolungata: clic destro."
+ },
+ "Glissez des fichiers sur cette fenêtre pour les envoyer au téléphone.": {
+  "en": "Drag files onto this window to send them to the phone.",
+  "es": "Arrastre archivos a esta ventana para enviarlos al teléfono.",
+  "de": "Ziehen Sie Dateien auf dieses Fenster, um sie an das Telefon zu senden.",
+  "it": "Trascina i file su questa finestra per inviarli al telefono."
+ },
+ "Glissez des fichiers sur la fenêtre pour les envoyer au téléphone, ou clic droit › Envoyer au téléphone.": {
+  "en": "Drag files onto the window to send them to the phone, or right-click › Send to phone.",
+  "es": "Arrastre archivos a la ventana para enviarlos al teléfono, o clic derecho › Enviar al teléfono.",
+  "de": "Ziehen Sie Dateien auf das Fenster, um sie an das Telefon zu senden, oder Rechtsklick › An Telefon senden.",
+  "it": "Trascina i file sulla finestra per inviarli al telefono, oppure clic destro › Invia al telefono."
+ },
+ "Glissez ici": {
+  "en": "Drag here",
+  "es": "Arrastre aquí",
+  "de": "Hierher ziehen",
+  "it": "Trascina qui"
+ },
+ "Grande": {
+  "en": "Large",
+  "es": "Grande",
+  "de": "Groß",
+  "it": "Grande"
+ },
+ "Haute": {
+  "en": "High",
+  "es": "Alta",
+  "de": "Hoch",
+  "it": "Alta"
+ },
+ "Historique": {
+  "en": "History",
+  "es": "Historial",
+  "de": "Verlauf",
+  "it": "Cronologia"
+ },
+ "Hors ligne": {
+  "en": "Offline",
+  "es": "Sin conexión",
+  "de": "Offline",
+  "it": "Offline"
+ },
+ "Hors ligne, reconnexion automatique dès qu'il est joignable": {
+  "en": "Offline, reconnects automatically as soon as it's reachable",
+  "es": "Sin conexión, se reconectará automáticamente en cuanto sea accesible",
+  "de": "Offline, verbindet sich automatisch neu, sobald er erreichbar ist",
+  "it": "Offline, si riconnette automaticamente appena è raggiungibile"
+ },
+ "Hors ligne, vu {quand}": {
+  "en": "Offline, seen {quand}",
+  "es": "Sin conexión, visto {quand}",
+  "de": "Offline, zuletzt gesehen {quand}",
+  "it": "Offline, visto {quand}"
+ },
+ "Ignorer": {
+  "en": "Dismiss",
+  "es": "Descartar",
+  "de": "Verwerfen",
+  "it": "Ignora"
+ },
+ "Il continue de recevoir fichiers et notifications. Pour l'arrêter : clic droit sur l'icône, puis Quitter complètement.": {
+  "en": "It keeps receiving files and notifications. To stop it: right-click the icon, then Quit completely.",
+  "es": "Sigue recibiendo archivos y notificaciones. Para detenerlo: clic derecho en el icono y Salir por completo.",
+  "de": "Es empfängt weiterhin Dateien und Benachrichtigungen. Zum Beenden: Rechtsklick auf das Symbol, dann Vollständig beenden.",
+  "it": "Continua a ricevere file e notifiche. Per fermarlo: clic destro sull'icona, poi Esci completamente."
+ },
+ "Il est en pause tant que vous êtes ailleurs sur le téléphone.": {
+  "en": "It's paused while you're elsewhere on the phone.",
+  "es": "Está en pausa mientras usted esté en otra parte del teléfono.",
+  "de": "Sie ist pausiert, solange Sie woanders auf dem Telefon sind.",
+  "it": "È in pausa mentre sei altrove sul telefono."
+ },
+ "Image envoyée à {nom}": {
+  "en": "Image sent to {nom}",
+  "es": "Imagen enviada a {nom}",
+  "de": "Bild an {nom} gesendet",
+  "it": "Immagine inviata a {nom}"
+ },
+ "Images par seconde": {
+  "en": "Frames per second",
+  "es": "Imágenes por segundo",
+  "de": "Bilder pro Sekunde",
+  "it": "Fotogrammi al secondo"
+ },
+ "Impossible d'enregistrer {fichier} dans Téléchargements : {erreur}. Le fichier reste dans le dossier de l'application.": {
+  "en": "Could not save {fichier} to Downloads: {erreur}. The file stays in the app's folder.",
+  "es": "No se pudo guardar {fichier} en Descargas: {erreur}. El archivo queda en la carpeta de la aplicación.",
+  "de": "{fichier} konnte nicht unter Downloads gespeichert werden: {erreur}. Die Datei bleibt im Ordner der App.",
+  "it": "Impossibile salvare {fichier} in Download: {erreur}. Il file resta nella cartella dell'app."
+ },
+ "Impossible de lire ces fichiers.": {
+  "en": "Could not read these files.",
+  "es": "No se pueden leer estos archivos.",
+  "de": "Diese Dateien können nicht gelesen werden.",
+  "it": "Impossibile leggere questi file."
+ },
+ "Indique que NOTHING CONNECT maintient la connexion en arrière-plan.": {
+  "en": "Shows that NOTHING CONNECT keeps the connection open in the background.",
+  "es": "Indica que NOTHING CONNECT mantiene la conexión en segundo plano.",
+  "de": "Zeigt an, dass NOTHING CONNECT die Verbindung im Hintergrund hält.",
+  "it": "Indica che NOTHING CONNECT mantiene la connessione in background."
+ },
+ "Indique que l'écran ou le son du téléphone est diffusé vers le PC.": {
+  "en": "Shows that the phone's screen or sound is being streamed to the PC.",
+  "es": "Indica que la pantalla o el sonido del teléfono se transmite al PC.",
+  "de": "Zeigt an, dass Bildschirm oder Ton des Telefons an den PC übertragen werden.",
+  "it": "Indica che lo schermo o l'audio del telefono è trasmesso al PC."
+ },
+ "Installation…": {
+  "en": "Installing…",
+  "es": "Instalando…",
+  "de": "Installation…",
+  "it": "Installazione…"
+ },
+ "Installer": {
+  "en": "Install",
+  "es": "Instalar",
+  "de": "Installieren",
+  "it": "Installa"
+ },
+ "Installer Virtual Display Driver": {
+  "en": "Install Virtual Display Driver",
+  "es": "Instalar Virtual Display Driver",
+  "de": "Virtual Display Driver installieren",
+  "it": "Installa Virtual Display Driver"
+ },
+ "Installer l'application Android par câble": {
+  "en": "Install the Android app by cable",
+  "es": "Instalar la aplicación de Android por cable",
+  "de": "Android-App per Kabel installieren",
+  "it": "Installa l'app Android via cavo"
+ },
+ "Installer la version {version}": {
+  "en": "Install version {version}",
+  "es": "Instalar la versión {version}",
+  "de": "Version {version} installieren",
+  "it": "Installa la versione {version}"
+ },
+ "Installer la version {version} ? L'application redémarrera ; vos appareils et réglages sont conservés.": {
+  "en": "Install version {version}? The app will restart; your devices and settings are kept.",
+  "es": "¿Instalar la versión {version}? La aplicación se reiniciará; se conservan sus dispositivos y ajustes.",
+  "de": "Version {version} installieren? Die App startet neu; Ihre Geräte und Einstellungen bleiben erhalten.",
+  "it": "Installare la versione {version}? L'app si riavvierà; dispositivi e impostazioni vengono conservati."
+ },
+ "Installer le pilote NOTHING CONNECT": {
+  "en": "Install the NOTHING CONNECT driver",
+  "es": "Instalar el controlador NOTHING CONNECT",
+  "de": "NOTHING CONNECT-Treiber installieren",
+  "it": "Installa il driver NOTHING CONNECT"
+ },
+ "Installer par câble": {
+  "en": "Install by cable",
+  "es": "Instalar por cable",
+  "de": "Per Kabel installieren",
+  "it": "Installa via cavo"
+ },
+ "Installer sur le téléphone branché": {
+  "en": "Install on the plugged-in phone",
+  "es": "Instalar en el teléfono conectado",
+  "de": "Auf dem angeschlossenen Telefon installieren",
+  "it": "Installa sul telefono collegato"
+ },
+ "Installer {version}": {
+  "en": "Install {version}",
+  "es": "Instalar {version}",
+  "de": "{version} installieren",
+  "it": "Installa {version}"
+ },
+ "Installez NOTHING CONNECT sur votre téléphone Android, puis associez-le avec un code ou un QR code. Le PC et le téléphone doivent être sur le même réseau Wi-Fi, ou reliés par un câble USB.": {
+  "en": "Install NOTHING CONNECT on your Android phone, then pair it with a code or a QR code. The PC and the phone must be on the same Wi-Fi network, or connected by a USB cable.",
+  "es": "Instale NOTHING CONNECT en su teléfono Android y vincúlelo con un código o un código QR. El PC y el teléfono deben estar en la misma red Wi-Fi o conectados por un cable USB.",
+  "de": "Installieren Sie NOTHING CONNECT auf Ihrem Android-Telefon und koppeln Sie es mit einem Code oder QR-Code. PC und Telefon müssen im selben WLAN sein oder per USB-Kabel verbunden.",
+  "it": "Installa NOTHING CONNECT sul tuo telefono Android, poi associalo con un codice o un codice QR. Il PC e il telefono devono essere sulla stessa rete Wi-Fi o collegati con un cavo USB."
+ },
+ "Installé": {
+  "en": "Installed",
+  "es": "Instalado",
+  "de": "Installiert",
+  "it": "Installato"
+ },
+ "Installés": {
+  "en": "Installed",
+  "es": "Instaladas",
+  "de": "Installiert",
+  "it": "Installati"
+ },
+ "Interrompu — reprise à la reconnexion": {
+  "en": "Interrupted — resumes on reconnection",
+  "es": "Interrumpido: se reanuda al reconectar",
+  "de": "Unterbrochen – wird bei erneuter Verbindung fortgesetzt",
+  "it": "Interrotto: riprende alla riconnessione"
+ },
+ "Interrompu, reprise à la reconnexion": {
+  "en": "Interrupted, will resume on reconnection",
+  "es": "Interrumpido, se reanudará al reconectar",
+  "de": "Unterbrochen, wird bei erneuter Verbindung fortgesetzt",
+  "it": "Interrotto, riprenderà alla riconnessione"
+ },
+ "L'installation a échoué (code {code}). Consultez les journaux.": {
+  "en": "Installation failed (code {code}). Check the logs.",
+  "es": "La instalación falló (código {code}). Consulte los registros.",
+  "de": "Installation fehlgeschlagen (Code {code}). Sehen Sie in den Protokollen nach.",
+  "it": "Installazione non riuscita (codice {code}). Consulta i registri."
+ },
+ "L'ouvrir dans le navigateur": {
+  "en": "Open it in the browser",
+  "es": "Abrirlo en el navegador",
+  "de": "Im Browser öffnen",
+  "it": "Aprilo nel browser"
+ },
+ "L'écran étendu n'est disponible que sous Windows.": {
+  "en": "The extended display is only available on Windows.",
+  "es": "La pantalla extendida solo está disponible en Windows.",
+  "de": "Der erweiterte Bildschirm ist nur unter Windows verfügbar.",
+  "it": "Lo schermo esteso è disponibile solo su Windows."
+ },
+ "La liste apparaît après la première connexion du téléphone avec l'accès aux notifications autorisé.": {
+  "en": "The list appears after the phone's first connection with notification access allowed.",
+  "es": "La lista aparece tras la primera conexión del teléfono con el acceso a las notificaciones permitido.",
+  "de": "Die Liste erscheint nach der ersten Verbindung des Telefons mit erlaubtem Zugriff auf Benachrichtigungen.",
+  "it": "L'elenco compare dopo la prima connessione del telefono con l'accesso alle notifiche consentito."
+ },
+ "La réception des notifications est désactivée. Réactivez-la dans Paramètres.": {
+  "en": "Receiving notifications is turned off. Turn it back on in Settings.",
+  "es": "La recepción de notificaciones está desactivada. Vuelva a activarla en Ajustes.",
+  "de": "Der Empfang von Benachrichtigungen ist deaktiviert. Aktivieren Sie ihn in den Einstellungen wieder.",
+  "it": "La ricezione delle notifiche è disattivata. Riattivala nelle Impostazioni."
+ },
+ "La version {version} est disponible.": {
+  "en": "Version {version} is available.",
+  "es": "La versión {version} está disponible.",
+  "de": "Version {version} ist verfügbar.",
+  "it": "La versione {version} è disponibile."
+ },
+ "Lancer": {
+  "en": "Start show",
+  "es": "Iniciar",
+  "de": "Starten",
+  "it": "Avvia"
+ },
+ "Langue": {
+  "en": "Language",
+  "es": "Idioma",
+  "de": "Sprache",
+  "it": "Lingua"
+ },
+ "Langue de Windows": {
+  "en": "Windows language",
+  "es": "Idioma de Windows",
+  "de": "Windows-Sprache",
+  "it": "Lingua di Windows"
+ },
+ "Langue du téléphone": {
+  "en": "Phone language",
+  "es": "Idioma del teléfono",
+  "de": "Sprache des Telefons",
+  "it": "Lingua del telefono"
+ },
+ "Le PC": {
+  "en": "The PC",
+  "es": "El PC",
+  "de": "Der PC",
+  "it": "Il PC"
+ },
+ "Le PC n'a pas terminé l'association à temps. Vérifiez que la fenêtre « Associer un téléphone » est toujours ouverte sur le PC, puis réessayez.": {
+  "en": "The PC didn't finish pairing in time. Check that the \"Pair a phone\" window is still open on the PC, then try again.",
+  "es": "El PC no terminó la vinculación a tiempo. Compruebe que la ventana «Vincular un teléfono» sigue abierta en el PC y vuelva a intentarlo.",
+  "de": "Der PC hat die Kopplung nicht rechtzeitig abgeschlossen. Prüfen Sie, ob das Fenster „Telefon koppeln“ auf dem PC noch geöffnet ist, und versuchen Sie es erneut.",
+  "it": "Il PC non ha completato l'associazione in tempo. Verifica che la finestra «Associa un telefono» sia ancora aperta sul PC, poi riprova."
+ },
+ "Le PC ne répond pas. Vérifiez que NOTHING CONNECT est ouvert sur le PC et que les deux appareils sont sur le même réseau. Sur un partage de connexion ou un Wi-Fi public, Windows bloque souvent les connexions : sur le PC, touchez « Autoriser dans le pare-feu » dans la fenêtre d'association. Autre solution : reliez le téléphone au PC par câble USB (débogage USB activé).": {
+  "en": "The PC isn't responding. Check that NOTHING CONNECT is open on the PC and that both devices are on the same network. On a hotspot or public Wi-Fi, Windows often blocks connections: on the PC, choose \"Allow through the firewall\" in the pairing window. Alternatively, connect the phone to the PC with a USB cable (USB debugging on).",
+  "es": "El PC no responde. Compruebe que NOTHING CONNECT está abierto en el PC y que ambos dispositivos están en la misma red. En una conexión compartida o Wi-Fi público, Windows suele bloquear las conexiones: en el PC, elija «Permitir en el cortafuegos» en la ventana de vinculación. Otra opción: conecte el teléfono al PC con un cable USB (depuración USB activada).",
+  "de": "Der PC antwortet nicht. Prüfen Sie, ob NOTHING CONNECT auf dem PC geöffnet ist und beide Geräte im selben Netzwerk sind. Bei einem Hotspot oder öffentlichen WLAN blockiert Windows oft Verbindungen: Wählen Sie auf dem PC im Kopplungsfenster „In der Firewall zulassen“. Alternativ verbinden Sie das Telefon per USB-Kabel mit dem PC (USB-Debugging aktiviert).",
+  "it": "Il PC non risponde. Verifica che NOTHING CONNECT sia aperto sul PC e che i due dispositivi siano sulla stessa rete. Su un hotspot o un Wi-Fi pubblico, Windows blocca spesso le connessioni: sul PC, scegli «Consenti nel firewall» nella finestra di associazione. In alternativa, collega il telefono al PC con un cavo USB (debug USB attivo)."
+ },
+ "Le PC utilise une ancienne version : mettez à jour NOTHING CONNECT sur Windows.": {
+  "en": "The PC is running an older version: update NOTHING CONNECT on Windows.",
+  "es": "El PC usa una versión anterior: actualice NOTHING CONNECT en Windows.",
+  "de": "Der PC verwendet eine ältere Version: Aktualisieren Sie NOTHING CONNECT unter Windows.",
+  "it": "Il PC usa una versione precedente: aggiorna NOTHING CONNECT su Windows."
+ },
+ "Le PC utilise une version plus récente : mettez à jour l'application.": {
+  "en": "The PC is running a newer version: update the app.",
+  "es": "El PC usa una versión más reciente: actualice la aplicación.",
+  "de": "Der PC verwendet eine neuere Version: Aktualisieren Sie die App.",
+  "it": "Il PC usa una versione più recente: aggiorna l'app."
+ },
+ "Le PC veut vous envoyer {fichier}": {
+  "en": "The PC wants to send you {fichier}",
+  "es": "El PC quiere enviarle {fichier}",
+  "de": "Der PC möchte Ihnen {fichier} senden",
+  "it": "Il PC vuole inviarti {fichier}"
+ },
+ "Le PC veut vous envoyer {n} fichiers": {
+  "en": "The PC wants to send you {n} files",
+  "es": "El PC quiere enviarle {n} archivos",
+  "de": "Der PC möchte Ihnen {n} Dateien senden",
+  "it": "Il PC vuole inviarti {n} file"
+ },
+ "Le bouton ajoute une règle « NOTHING CONNECT » pour cette application seulement. Windows demande une autorisation.": {
+  "en": "The button adds a \"NOTHING CONNECT\" rule for this app only. Windows asks for permission.",
+  "es": "El botón añade una regla «NOTHING CONNECT» solo para esta aplicación. Windows pide autorización.",
+  "de": "Die Schaltfläche fügt eine Regel „NOTHING CONNECT“ nur für diese App hinzu. Windows fragt nach einer Berechtigung.",
+  "it": "Il pulsante aggiunge una regola «NOTHING CONNECT» solo per questa app. Windows chiede un'autorizzazione."
+ },
+ "Le choix des applications se fait depuis le PC.": {
+  "en": "Apps are chosen from the PC.",
+  "es": "Las aplicaciones se eligen desde el PC.",
+  "de": "Die Apps werden am PC ausgewählt.",
+  "it": "Le app si scelgono dal PC."
+ },
+ "Le code a expiré.": {
+  "en": "The code has expired.",
+  "es": "El código ha caducado.",
+  "de": "Der Code ist abgelaufen.",
+  "it": "Il codice è scaduto."
+ },
+ "Le copier": {
+  "en": "Copy it",
+  "es": "Copiarlo",
+  "de": "Kopieren",
+  "it": "Copialo"
+ },
+ "Le diagnostic (.zip) réunit l'état du PC, la latence mesurée avec chaque téléphone connecté, l'écran étendu, l'USB, le pare-feu, les journaux du PC et le rapport du téléphone. Il contient les noms des appareils et les adresses du réseau local, mais aucune clé : à joindre quand vous signalez un problème.": {
+  "en": "The diagnostics (.zip) gathers the PC's status, the latency measured with each connected phone, the extended display, USB, the firewall, the PC logs and the phone's report. It contains device names and local network addresses, but no keys: attach it when you report a problem.",
+  "es": "El diagnóstico (.zip) reúne el estado del PC, la latencia medida con cada teléfono conectado, la pantalla extendida, el USB, el cortafuegos, los registros del PC y el informe del teléfono. Contiene los nombres de los dispositivos y las direcciones de la red local, pero ninguna clave: adjúntelo al informar de un problema.",
+  "de": "Die Diagnose (.zip) enthält den Status des PCs, die gemessene Latenz zu jedem verbundenen Telefon, den erweiterten Bildschirm, USB, die Firewall, die PC-Protokolle und den Bericht des Telefons. Sie enthält Gerätenamen und lokale Netzwerkadressen, aber keine Schlüssel: Fügen Sie sie bei, wenn Sie ein Problem melden.",
+  "it": "La diagnostica (.zip) raccoglie lo stato del PC, la latenza misurata con ogni telefono connesso, lo schermo esteso, l'USB, il firewall, i registri del PC e il rapporto del telefono. Contiene i nomi dei dispositivi e gli indirizzi della rete locale, ma nessuna chiave: allegala quando segnali un problema."
+ },
+ "Le décodage vidéo n'est pas disponible dans ce moteur d'affichage. Sous Windows, il est fourni par WebView2 (Microsoft Edge).": {
+  "en": "Video decoding isn't available in this rendering engine. On Windows, it's provided by WebView2 (Microsoft Edge).",
+  "es": "La decodificación de vídeo no está disponible en este motor de visualización. En Windows la proporciona WebView2 (Microsoft Edge).",
+  "de": "Videodekodierung ist in dieser Anzeige-Engine nicht verfügbar. Unter Windows wird sie von WebView2 (Microsoft Edge) bereitgestellt.",
+  "it": "La decodifica video non è disponibile in questo motore di visualizzazione. Su Windows è fornita da WebView2 (Microsoft Edge)."
+ },
+ "Le démarrage sécurisé (Secure Boot) empêche le mode signature de test. Il faut le désactiver dans le BIOS/UEFI, ou attendre une version du pilote signée par Microsoft.": {
+  "en": "Secure Boot prevents test-signing mode. Turn it off in the BIOS/UEFI, or wait for a version of the driver signed by Microsoft.",
+  "es": "El arranque seguro (Secure Boot) impide el modo de firma de prueba. Hay que desactivarlo en la BIOS/UEFI o esperar una versión del controlador firmada por Microsoft.",
+  "de": "Secure Boot verhindert den Testsignaturmodus. Deaktivieren Sie ihn im BIOS/UEFI oder warten Sie auf eine von Microsoft signierte Treiberversion.",
+  "it": "L'avvio protetto (Secure Boot) impedisce la modalità firma di test. Disattivalo nel BIOS/UEFI o attendi una versione del driver firmata da Microsoft."
+ },
+ "Le mode « signature de test » permet à Windows de charger un pilote qui n'est pas signé par Microsoft. Il affiche « Mode test » en bas de l'écran et demande un redémarrage. Avec le démarrage sécurisé (Secure Boot), il faut d'abord le désactiver dans le BIOS. Continuer ?": {
+  "en": "\"Test signing\" mode lets Windows load a driver that isn't signed by Microsoft. It shows \"Test Mode\" at the bottom of the screen and requires a restart. With Secure Boot, you must first turn it off in the BIOS. Continue?",
+  "es": "El modo «firma de prueba» permite a Windows cargar un controlador no firmado por Microsoft. Muestra «Modo de prueba» en la parte inferior de la pantalla y requiere reiniciar. Con el arranque seguro (Secure Boot), primero hay que desactivarlo en la BIOS. ¿Continuar?",
+  "de": "Der Modus „Testsignatur“ erlaubt Windows, einen nicht von Microsoft signierten Treiber zu laden. Er zeigt „Testmodus“ unten auf dem Bildschirm an und erfordert einen Neustart. Bei aktiviertem Secure Boot muss dieser zuerst im BIOS deaktiviert werden. Fortfahren?",
+  "it": "La modalità «firma di test» consente a Windows di caricare un driver non firmato da Microsoft. Mostra «Modalità test» in basso sullo schermo e richiede un riavvio. Con l'avvio protetto (Secure Boot) attivo, bisogna prima disattivarlo nel BIOS. Continuare?"
+ },
+ "Le pare-feu Windows bloque les connexions du téléphone : votre réseau est classé « Public ».": {
+  "en": "Windows Firewall is blocking connections from the phone: your network is set to \"Public\".",
+  "es": "El Firewall de Windows bloquea las conexiones del teléfono: su red está clasificada como «Pública».",
+  "de": "Die Windows-Firewall blockiert Verbindungen vom Telefon: Ihr Netzwerk ist als „Öffentlich“ eingestuft.",
+  "it": "Windows Firewall blocca le connessioni dal telefono: la tua rete è classificata come «Pubblica»."
+ },
+ "Le pare-feu Windows bloque les connexions du téléphone.": {
+  "en": "Windows Firewall is blocking connections from the phone.",
+  "es": "El Firewall de Windows bloquea las conexiones del teléfono.",
+  "de": "Die Windows-Firewall blockiert Verbindungen vom Telefon.",
+  "it": "Windows Firewall blocca le connessioni dal telefono."
+ },
+ "Le pare-feu Windows bloque peut-être le téléphone sur ce réseau.": {
+  "en": "Windows Firewall may be blocking the phone on this network.",
+  "es": "Puede que el Firewall de Windows bloquee el teléfono en esta red.",
+  "de": "Die Windows-Firewall blockiert das Telefon in diesem Netzwerk möglicherweise.",
+  "it": "Windows Firewall potrebbe bloccare il telefono su questa rete."
+ },
+ "Le pare-feu Windows peut bloquer le téléphone.": {
+  "en": "Windows Firewall may be blocking the phone.",
+  "es": "El Firewall de Windows puede bloquear el teléfono.",
+  "de": "Die Windows-Firewall blockiert möglicherweise das Telefon.",
+  "it": "Windows Firewall potrebbe bloccare il telefono."
+ },
+ "Le pare-feu laisse passer NOTHING CONNECT.": {
+  "en": "The firewall lets NOTHING CONNECT through.",
+  "es": "El cortafuegos deja pasar NOTHING CONNECT.",
+  "de": "Die Firewall lässt NOTHING CONNECT durch.",
+  "it": "Il firewall lascia passare NOTHING CONNECT."
+ },
+ "Le pare-feu n'a pas pu être modifié.": {
+  "en": "The firewall could not be changed.",
+  "es": "No se pudo modificar el cortafuegos.",
+  "de": "Die Firewall konnte nicht geändert werden.",
+  "it": "Impossibile modificare il firewall."
+ },
+ "Le pilote intégré s'installe sans mode test avec son propre certificat ; Windows demande une autorisation. Virtual Display Driver (libre, signé) est l'alternative si Windows refuse le premier.": {
+  "en": "The built-in driver installs without test mode using its own certificate; Windows asks for permission. Virtual Display Driver (free, signed) is the alternative if Windows refuses the first one.",
+  "es": "El controlador integrado se instala sin modo de prueba con su propio certificado; Windows pide autorización. Virtual Display Driver (libre, firmado) es la alternativa si Windows rechaza el primero.",
+  "de": "Der integrierte Treiber wird ohne Testmodus mit eigenem Zertifikat installiert; Windows fragt nach einer Berechtigung. Virtual Display Driver (frei, signiert) ist die Alternative, falls Windows den ersten ablehnt.",
+  "it": "Il driver integrato si installa senza modalità test con il proprio certificato; Windows chiede un'autorizzazione. Virtual Display Driver (libero, firmato) è l'alternativa se Windows rifiuta il primo."
+ },
+ "Le plus fluide": {
+  "en": "Smoothest",
+  "es": "La más fluida",
+  "de": "Am flüssigsten",
+  "it": "La più fluida"
+ },
+ "Le presse-papiers est vide : copiez d'abord un texte, un fichier ou une image.": {
+  "en": "The clipboard is empty: copy some text, a file or an image first.",
+  "es": "El portapapeles está vacío: copie primero un texto, un archivo o una imagen.",
+  "de": "Die Zwischenablage ist leer: Kopieren Sie zuerst einen Text, eine Datei oder ein Bild.",
+  "it": "Gli appunti sono vuoti: copia prima un testo, un file o un'immagine."
+ },
+ "Le presse-papiers est vide ou ne contient pas de texte.": {
+  "en": "The clipboard is empty or contains no text.",
+  "es": "El portapapeles está vacío o no contiene texto.",
+  "de": "Die Zwischenablage ist leer oder enthält keinen Text.",
+  "it": "Gli appunti sono vuoti o non contengono testo."
+ },
+ "Le son de Windows sort par le téléphone (écouteurs, enceinte).": {
+  "en": "Windows sound plays on the phone (headphones, speaker).",
+  "es": "El sonido de Windows sale por el teléfono (auriculares, altavoz).",
+  "de": "Der Windows-Ton wird über das Telefon ausgegeben (Kopfhörer, Lautsprecher).",
+  "it": "L'audio di Windows esce dal telefono (cuffie, altoparlante)."
+ },
+ "Le texte copié sur le PC est envoyé au téléphone, et inversement depuis l'appli Android. Désactivé par défaut.": {
+  "en": "Text copied on the PC is sent to the phone, and the other way round from the Android app. Off by default.",
+  "es": "El texto copiado en el PC se envía al teléfono, y al revés desde la aplicación de Android. Desactivado por defecto.",
+  "de": "Auf dem PC kopierter Text wird an das Telefon gesendet und umgekehrt über die Android-App. Standardmäßig deaktiviert.",
+  "it": "Il testo copiato sul PC viene inviato al telefono, e viceversa dall'app Android. Disattivato per impostazione predefinita."
+ },
+ "Le téléphone devient un second écran du PC. Pilote d'écran, autorisation Windows demandée.": {
+  "en": "The phone becomes a second screen for the PC. Display driver, Windows asks for permission.",
+  "es": "El teléfono se convierte en una segunda pantalla del PC. Controlador de pantalla, Windows pide autorización.",
+  "de": "Das Telefon wird zum zweiten Bildschirm des PCs. Bildschirmtreiber, Windows fragt nach einer Berechtigung.",
+  "it": "Il telefono diventa un secondo schermo del PC. Driver dello schermo, Windows chiede un'autorizzazione."
+ },
+ "Le téléphone devient un second écran, à placer dans Paramètres › Système › Écran.": {
+  "en": "The phone becomes a second screen; arrange it in Settings › System › Display.",
+  "es": "El teléfono se convierte en una segunda pantalla; colóquela en Configuración › Sistema › Pantalla.",
+  "de": "Das Telefon wird zum zweiten Bildschirm; anordnen unter Einstellungen › System › Bildschirm.",
+  "it": "Il telefono diventa un secondo schermo; posizionalo in Impostazioni › Sistema › Schermo."
+ },
+ "Le téléphone est un écran de Windows. Touchez-le pour cliquer et glisser.": {
+  "en": "The phone is a Windows screen. Touch it to click and drag.",
+  "es": "El teléfono es una pantalla de Windows. Tóquelo para hacer clic y arrastrar.",
+  "de": "Das Telefon ist ein Windows-Bildschirm. Berühren Sie es, um zu klicken und zu ziehen.",
+  "it": "Il telefono è uno schermo di Windows. Toccalo per fare clic e trascinare."
+ },
+ "Le téléphone et le PC doivent être sur le même Wi-Fi (ou reliés par câble USB).": {
+  "en": "The phone and the PC must be on the same Wi-Fi (or connected by USB cable).",
+  "es": "El teléfono y el PC deben estar en la misma red Wi-Fi (o conectados por cable USB).",
+  "de": "Telefon und PC müssen im selben WLAN sein (oder per USB-Kabel verbunden).",
+  "it": "Il telefono e il PC devono essere sulla stessa rete Wi-Fi (o collegati via cavo USB)."
+ },
+ "Le téléphone ne trouve pas le PC ?": {
+  "en": "The phone can't find the PC?",
+  "es": "¿El teléfono no encuentra el PC?",
+  "de": "Das Telefon findet den PC nicht?",
+  "it": "Il telefono non trova il PC?"
+ },
+ "Le téléphone sonne": {
+  "en": "The phone is ringing",
+  "es": "El teléfono está sonando",
+  "de": "Das Telefon klingelt",
+  "it": "Il telefono sta squillando"
+ },
+ "Le téléphone utilise une ancienne version : mettez à jour l'application Android.": {
+  "en": "The phone is running an older version: update the Android app.",
+  "es": "El teléfono usa una versión anterior: actualice la aplicación de Android.",
+  "de": "Das Telefon verwendet eine ältere Version: Aktualisieren Sie die Android-App.",
+  "it": "Il telefono usa una versione precedente: aggiorna l'app Android."
+ },
+ "Le téléphone utilise une version plus récente : mettez à jour NOTHING CONNECT sur ce PC.": {
+  "en": "The phone is running a newer version: update NOTHING CONNECT on this PC.",
+  "es": "El teléfono usa una versión más reciente: actualice NOTHING CONNECT en este PC.",
+  "de": "Das Telefon verwendet eine neuere Version: Aktualisieren Sie NOTHING CONNECT auf diesem PC.",
+  "it": "Il telefono usa una versione più recente: aggiorna NOTHING CONNECT su questo PC."
+ },
+ "Lecture": {
+  "en": "Play",
+  "es": "Reproducir",
+  "de": "Wiedergabe",
+  "it": "Riproduci"
+ },
+ "Lecture du son impossible sur le téléphone": {
+  "en": "Could not play sound on the phone",
+  "es": "No se puede reproducir el sonido en el teléfono",
+  "de": "Ton kann auf dem Telefon nicht wiedergegeben werden",
+  "it": "Impossibile riprodurre l'audio sul telefono"
+ },
+ "Lectures en cours": {
+  "en": "Now playing",
+  "es": "Reproducciones en curso",
+  "de": "Aktuelle Wiedergaben",
+  "it": "Riproduzioni in corso"
+ },
+ "Les applications qui l'interdisent restent muettes.": {
+  "en": "Apps that don't allow it stay silent.",
+  "es": "Las aplicaciones que no lo permiten quedan en silencio.",
+  "de": "Apps, die es nicht erlauben, bleiben stumm.",
+  "it": "Le app che non lo consentono restano mute."
+ },
+ "Les clés sont révoquées des deux côtés. Il faudra l'associer à nouveau.": {
+  "en": "The keys are revoked on both sides. You will need to pair it again.",
+  "es": "Las claves se revocan en ambos lados. Habrá que volver a vincularlo.",
+  "de": "Die Schlüssel werden auf beiden Seiten widerrufen. Sie müssen ihn erneut koppeln.",
+  "it": "Le chiavi vengono revocate da entrambi i lati. Dovrai associarlo di nuovo."
+ },
+ "Les deux appareils doivent être sur le même réseau (Wi-Fi, ou partage de connexion du téléphone).": {
+  "en": "Both devices must be on the same network (Wi-Fi, or the phone's hotspot).",
+  "es": "Ambos dispositivos deben estar en la misma red (Wi-Fi o conexión compartida del teléfono).",
+  "de": "Beide Geräte müssen im selben Netzwerk sein (WLAN oder Hotspot des Telefons).",
+  "it": "I due dispositivi devono essere sulla stessa rete (Wi-Fi o hotspot del telefono)."
+ },
+ "Les installer (Google, ≈ 7 Mo)": {
+  "en": "Install them (Google, ≈ 7 MB)",
+  "es": "Instalarlas (Google, ≈ 7 MB)",
+  "de": "Installieren (Google, ≈ 7 MB)",
+  "it": "Installali (Google, ≈ 7 MB)"
+ },
+ "Les mises à jour sont signées et vérifiées avant installation.": {
+  "en": "Updates are signed and verified before installation.",
+  "es": "Las actualizaciones están firmadas y se verifican antes de instalarse.",
+  "de": "Updates sind signiert und werden vor der Installation geprüft.",
+  "it": "Gli aggiornamenti sono firmati e verificati prima dell'installazione."
+ },
+ "Les notifications, fichiers et commandes passent par votre Wi-Fi local.": {
+  "en": "Notifications, files and commands go through your local Wi-Fi.",
+  "es": "Las notificaciones, los archivos y los comandos pasan por su Wi-Fi local.",
+  "de": "Benachrichtigungen, Dateien und Befehle laufen über Ihr lokales WLAN.",
+  "it": "Notifiche, file e comandi passano dalla tua rete Wi-Fi locale."
+ },
+ "Liaison": {
+  "en": "Connection",
+  "es": "Conexión",
+  "de": "Verbindung",
+  "it": "Collegamento"
+ },
+ "Liaison par câble USB": {
+  "en": "USB cable connection",
+  "es": "Conexión por cable USB",
+  "de": "USB-Kabelverbindung",
+  "it": "Collegamento via cavo USB"
+ },
+ "Liaison par câble plus fluide (débogage USB) :": {
+  "en": "Smoother cable connection (USB debugging):",
+  "es": "Conexión por cable más fluida (depuración USB):",
+  "de": "Flüssigere Kabelverbindung (USB-Debugging):",
+  "it": "Collegamento via cavo più fluido (debug USB):"
+ },
+ "Lien envoyé à {nom}": {
+  "en": "Link sent to {nom}",
+  "es": "Enlace enviado a {nom}",
+  "de": "Link an {nom} gesendet",
+  "it": "Link inviato a {nom}"
+ },
+ "Lien invalide": {
+  "en": "Invalid link",
+  "es": "Enlace no válido",
+  "de": "Ungültiger Link",
+  "it": "Link non valido"
+ },
+ "Lien reçu du PC": {
+  "en": "Link received from the PC",
+  "es": "Enlace recibido del PC",
+  "de": "Link vom PC empfangen",
+  "it": "Link ricevuto dal PC"
+ },
+ "Lien reçu du téléphone (copié)": {
+  "en": "Link received from the phone (copied)",
+  "es": "Enlace recibido del teléfono (copiado)",
+  "de": "Link vom Telefon empfangen (kopiert)",
+  "it": "Link ricevuto dal telefono (copiato)"
+ },
+ "Liens partagés depuis le téléphone": {
+  "en": "Links shared from the phone",
+  "es": "Enlaces compartidos desde el teléfono",
+  "de": "Vom Telefon geteilte Links",
+  "it": "Link condivisi dal telefono"
+ },
+ "Masquer le clavier": {
+  "en": "Hide keyboard",
+  "es": "Ocultar el teclado",
+  "de": "Tastatur ausblenden",
+  "it": "Nascondi la tastiera"
+ },
+ "Masquer le contenu sensible": {
+  "en": "Hide sensitive content",
+  "es": "Ocultar el contenido sensible",
+  "de": "Vertrauliche Inhalte ausblenden",
+  "it": "Nascondi i contenuti sensibili"
+ },
+ "Max": {
+  "en": "Max",
+  "es": "Máx.",
+  "de": "Max.",
+  "it": "Max"
+ },
+ "Max ({hz} Hz)": {
+  "en": "Max ({hz} Hz)",
+  "es": "Máx. ({hz} Hz)",
+  "de": "Max. ({hz} Hz)",
+  "it": "Max ({hz} Hz)"
+ },
+ "Max du téléphone": {
+  "en": "Phone's max",
+  "es": "Máx. del teléfono",
+  "de": "Max. des Telefons",
+  "it": "Max del telefono"
+ },
+ "Menu de l'écran étendu": {
+  "en": "Extended display menu",
+  "es": "Menú de la pantalla extendida",
+  "de": "Menü des erweiterten Bildschirms",
+  "it": "Menu dello schermo esteso"
+ },
+ "Mettez NOTHING CONNECT à jour sur le PC (0.7 ou plus)": {
+  "en": "Update NOTHING CONNECT on the PC (0.7 or later)",
+  "es": "Actualice NOTHING CONNECT en el PC (0.7 o posterior)",
+  "de": "Aktualisieren Sie NOTHING CONNECT auf dem PC (0.7 oder neuer)",
+  "it": "Aggiorna NOTHING CONNECT sul PC (0.7 o successiva)"
+ },
+ "Mettez à jour l'application Android pour utiliser l'écran étendu.": {
+  "en": "Update the Android app to use the extended display.",
+  "es": "Actualice la aplicación de Android para usar la pantalla extendida.",
+  "de": "Aktualisieren Sie die Android-App, um den erweiterten Bildschirm zu nutzen.",
+  "it": "Aggiorna l'app Android per usare lo schermo esteso."
+ },
+ "Mise à jour": {
+  "en": "Update",
+  "es": "Actualización",
+  "de": "Update",
+  "it": "Aggiornamento"
+ },
+ "Mises à jour": {
+  "en": "Updates",
+  "es": "Actualizaciones",
+  "de": "Updates",
+  "it": "Aggiornamenti"
+ },
+ "Mode économie : batterie du téléphone faible, 30 images/s et qualité réduite jusqu'à la recharge.": {
+  "en": "Power saving: the phone's battery is low, 30 fps and reduced quality until it charges.",
+  "es": "Modo de ahorro: batería del teléfono baja, 30 imágenes/s y calidad reducida hasta la recarga.",
+  "de": "Energiesparmodus: Akku des Telefons schwach, 30 Bilder/s und reduzierte Qualität bis zum Aufladen.",
+  "it": "Modalità risparmio: batteria del telefono scarica, 30 fps e qualità ridotta fino alla ricarica."
+ },
+ "Modules": {
+  "en": "Sections",
+  "es": "Secciones",
+  "de": "Bereiche",
+  "it": "Sezioni"
+ },
+ "Modèle": {
+  "en": "Model",
+  "es": "Modelo",
+  "de": "Modell",
+  "it": "Modello"
+ },
+ "Multimédia": {
+  "en": "Media",
+  "es": "Multimedia",
+  "de": "Medien",
+  "it": "Multimediale"
+ },
+ "NOTHING CONNECT est autorisé dans le pare-feu": {
+  "en": "NOTHING CONNECT is allowed through the firewall",
+  "es": "NOTHING CONNECT está permitido en el cortafuegos",
+  "de": "NOTHING CONNECT ist in der Firewall zugelassen",
+  "it": "NOTHING CONNECT è consentito nel firewall"
+ },
+ "NOTHING CONNECT relie ce PC à votre téléphone Android : fichiers, notifications, presse-papiers, son, écran du téléphone et écran étendu.": {
+  "en": "NOTHING CONNECT links this PC to your Android phone: files, notifications, clipboard, sound, phone screen and extended display.",
+  "es": "NOTHING CONNECT conecta este PC con su teléfono Android: archivos, notificaciones, portapapeles, sonido, pantalla del teléfono y pantalla extendida.",
+  "de": "NOTHING CONNECT verbindet diesen PC mit Ihrem Android-Telefon: Dateien, Benachrichtigungen, Zwischenablage, Ton, Telefonbildschirm und erweiterter Bildschirm.",
+  "it": "NOTHING CONNECT collega questo PC al tuo telefono Android: file, notifiche, appunti, audio, schermo del telefono e schermo esteso."
+ },
+ "NOTHING CONNECT reste actif": {
+  "en": "NOTHING CONNECT is still running",
+  "es": "NOTHING CONNECT sigue activo",
+  "de": "NOTHING CONNECT bleibt aktiv",
+  "it": "NOTHING CONNECT resta attivo"
+ },
+ "NVIDIA, AMD ou Intel : plus rapide, presque sans charge pour le processeur": {
+  "en": "NVIDIA, AMD or Intel: faster, with almost no load on the processor",
+  "es": "NVIDIA, AMD o Intel: más rápido, casi sin carga para el procesador",
+  "de": "NVIDIA, AMD oder Intel: schneller, fast ohne Last für den Prozessor",
+  "it": "NVIDIA, AMD o Intel: più veloce, quasi senza carico per il processore"
+ },
+ "Ne pas déranger": {
+  "en": "Do not disturb",
+  "es": "No molestar",
+  "de": "Nicht stören",
+  "it": "Non disturbare"
+ },
+ "Ne pas recevoir": {
+  "en": "Don't receive",
+  "es": "No recibir",
+  "de": "Nicht empfangen",
+  "it": "Non ricevere"
+ },
+ "Ne pas restreindre": {
+  "en": "Don't restrict",
+  "es": "No restringir",
+  "de": "Nicht einschränken",
+  "it": "Non limitare"
+ },
+ "Normale": {
+  "en": "Normal",
+  "es": "Normal",
+  "de": "Normal",
+  "it": "Normale"
+ },
+ "Notification permanente discrète tant que c'est activé.": {
+  "en": "A discreet permanent notification while this is on.",
+  "es": "Notificación permanente discreta mientras esté activado.",
+  "de": "Dezente dauerhafte Benachrichtigung, solange dies aktiviert ist.",
+  "it": "Notifica permanente discreta finché è attivo."
+ },
+ "Notifications": {
+  "en": "Notifications",
+  "es": "Notificaciones",
+  "de": "Benachrichtigungen",
+  "it": "Notifiche"
+ },
+ "Nouveau code": {
+  "en": "New code",
+  "es": "Nuevo código",
+  "de": "Neuer Code",
+  "it": "Nuovo codice"
+ },
+ "Nécessite l'autorisation « Accès Ne pas déranger » sur le téléphone.": {
+  "en": "Requires \"Do not disturb access\" permission on the phone.",
+  "es": "Requiere el permiso «Acceso a No molestar» en el teléfono.",
+  "de": "Erfordert die Berechtigung „Zugriff auf Nicht stören“ auf dem Telefon.",
+  "it": "Richiede l'autorizzazione «Accesso a Non disturbare» sul telefono."
+ },
+ "Options": {
+  "en": "Options",
+  "es": "Opciones",
+  "de": "Optionen",
+  "it": "Opzioni"
+ },
+ "Opération annulée dans la fenêtre d'autorisation Windows.": {
+  "en": "Cancelled in the Windows permission window.",
+  "es": "Operación cancelada en la ventana de autorización de Windows.",
+  "de": "Im Windows-Berechtigungsfenster abgebrochen.",
+  "it": "Operazione annullata nella finestra di autorizzazione di Windows."
+ },
+ "Orientation": {
+  "en": "Orientation",
+  "es": "Orientación",
+  "de": "Ausrichtung",
+  "it": "Orientamento"
+ },
+ "Ou branchez le câble USB avec le débogage USB activé : l'association passe alors par le câble.": {
+  "en": "Or plug in the USB cable with USB debugging on: pairing then goes over the cable.",
+  "es": "O conecte el cable USB con la depuración USB activada: la vinculación se hará entonces por el cable.",
+  "de": "Oder schließen Sie das USB-Kabel mit aktiviertem USB-Debugging an: Die Kopplung erfolgt dann über das Kabel.",
+  "it": "Oppure collega il cavo USB con il debug USB attivo: l'associazione passa allora dal cavo."
+ },
+ "Outil d'installation du pilote absent de cette version.": {
+  "en": "The driver installer is missing from this version.",
+  "es": "Esta versión no incluye la herramienta de instalación del controlador.",
+  "de": "Das Installationsprogramm des Treibers fehlt in dieser Version.",
+  "it": "Lo strumento di installazione del driver manca in questa versione."
+ },
+ "Outils USB absents.": {
+  "en": "USB tools missing.",
+  "es": "Faltan las herramientas USB.",
+  "de": "USB-Tools fehlen.",
+  "it": "Strumenti USB assenti."
+ },
+ "Outils USB installés : branchez le téléphone (débogage USB activé)": {
+  "en": "USB tools installed: plug in the phone (USB debugging on)",
+  "es": "Herramientas USB instaladas: conecte el teléfono (depuración USB activada)",
+  "de": "USB-Tools installiert: Schließen Sie das Telefon an (USB-Debugging aktiviert)",
+  "it": "Strumenti USB installati: collega il telefono (debug USB attivo)"
+ },
+ "Ouverte sur le téléphone": {
+  "en": "Opened on the phone",
+  "es": "Abierta en el teléfono",
+  "de": "Auf dem Telefon geöffnet",
+  "it": "Aperta sul telefono"
+ },
+ "Ouverture de l'écran sur le téléphone…": {
+  "en": "Opening the screen on the phone…",
+  "es": "Abriendo la pantalla en el teléfono…",
+  "de": "Bildschirm wird auf dem Telefon geöffnet…",
+  "it": "Apertura dello schermo sul telefono…"
+ },
+ "Ouverture…": {
+  "en": "Opening…",
+  "es": "Abriendo…",
+  "de": "Wird geöffnet…",
+  "it": "Apertura…"
+ },
+ "Ouvrez NOTHING CONNECT sur le PC. Les deux appareils doivent être sur le même Wi-Fi.": {
+  "en": "Open NOTHING CONNECT on the PC. Both devices must be on the same Wi-Fi.",
+  "es": "Abra NOTHING CONNECT en el PC. Ambos dispositivos deben estar en la misma red Wi-Fi.",
+  "de": "Öffnen Sie NOTHING CONNECT auf dem PC. Beide Geräte müssen im selben WLAN sein.",
+  "it": "Apri NOTHING CONNECT sul PC. I due dispositivi devono essere sulla stessa rete Wi-Fi."
+ },
+ "Ouvrez l'application sur le téléphone : il se reconnecte seul dès qu'il est sur le même réseau ou branché en USB.": {
+  "en": "Open the app on the phone: it reconnects on its own as soon as it's on the same network or plugged in over USB.",
+  "es": "Abra la aplicación en el teléfono: se reconecta solo en cuanto está en la misma red o conectado por USB.",
+  "de": "Öffnen Sie die App auf dem Telefon: Es verbindet sich automatisch, sobald es im selben Netzwerk oder per USB angeschlossen ist.",
+  "it": "Apri l'app sul telefono: si riconnette da solo appena è sulla stessa rete o collegato via USB."
+ },
+ "Ouvrir": {
+  "en": "Open",
+  "es": "Abrir",
+  "de": "Öffnen",
+  "it": "Apri"
+ },
+ "Ouvrir Accessibilité": {
+  "en": "Open Accessibility",
+  "es": "Abrir Accesibilidad",
+  "de": "Bedienungshilfen öffnen",
+  "it": "Apri Accessibilità"
+ },
+ "Ouvrir NOTHING CONNECT": {
+  "en": "Open NOTHING CONNECT",
+  "es": "Abrir NOTHING CONNECT",
+  "de": "NOTHING CONNECT öffnen",
+  "it": "Apri NOTHING CONNECT"
+ },
+ "Ouvrir la télécommande": {
+  "en": "Open the remote",
+  "es": "Abrir el mando",
+  "de": "Fernbedienung öffnen",
+  "it": "Apri il telecomando"
+ },
+ "Ouvrir les journaux": {
+  "en": "Open logs",
+  "es": "Abrir los registros",
+  "de": "Protokolle öffnen",
+  "it": "Apri i registri"
+ },
+ "Ouvrir sur le téléphone": {
+  "en": "Open on the phone",
+  "es": "Abrir en el teléfono",
+  "de": "Auf dem Telefon öffnen",
+  "it": "Apri sul telefono"
+ },
+ "PC associés": {
+  "en": "Paired PCs",
+  "es": "PC vinculados",
+  "de": "Gekoppelte PCs",
+  "it": "PC associati"
+ },
+ "PC connecté": {
+  "en": "PC connected",
+  "es": "PC conectado",
+  "de": "PC verbunden",
+  "it": "PC connesso"
+ },
+ "PC trouvé en Bluetooth": {
+  "en": "PC found over Bluetooth",
+  "es": "PC encontrado por Bluetooth",
+  "de": "PC über Bluetooth gefunden",
+  "it": "PC trovato via Bluetooth"
+ },
+ "PC trouvés sur ce Wi-Fi": {
+  "en": "PCs found on this Wi-Fi",
+  "es": "PC encontrados en esta red Wi-Fi",
+  "de": "In diesem WLAN gefundene PCs",
+  "it": "PC trovati su questa rete Wi-Fi"
+ },
+ "Par défaut": {
+  "en": "Default",
+  "es": "Predeterminado",
+  "de": "Standard",
+  "it": "Predefinito"
+ },
+ "Paramètres": {
+  "en": "Settings",
+  "es": "Ajustes",
+  "de": "Einstellungen",
+  "it": "Impostazioni"
+ },
+ "Pare-feu": {
+  "en": "Firewall",
+  "es": "Cortafuegos",
+  "de": "Firewall",
+  "it": "Firewall"
+ },
+ "Partage": {
+  "en": "Sharing",
+  "es": "Compartir",
+  "de": "Teilen",
+  "it": "Condivisione"
+ },
+ "Partagés depuis le téléphone": {
+  "en": "Shared from the phone",
+  "es": "Compartidos desde el teléfono",
+  "de": "Vom Telefon geteilt",
+  "it": "Condivisi dal telefono"
+ },
+ "Passer l'assistant": {
+  "en": "Skip setup",
+  "es": "Omitir el asistente",
+  "de": "Assistent überspringen",
+  "it": "Salta la procedura"
+ },
+ "Pause": {
+  "en": "Pause",
+  "es": "Pausa",
+  "de": "Pause",
+  "it": "Pausa"
+ },
+ "Paysage": {
+  "en": "Landscape",
+  "es": "Horizontal",
+  "de": "Querformat",
+  "it": "Orizzontale"
+ },
+ "Pilote absent.": {
+  "en": "Driver missing.",
+  "es": "Controlador ausente.",
+  "de": "Treiber fehlt.",
+  "it": "Driver assente."
+ },
+ "Pilote installé": {
+  "en": "Driver installed",
+  "es": "Controlador instalado",
+  "de": "Treiber installiert",
+  "it": "Driver installato"
+ },
+ "Pilote retiré": {
+  "en": "Driver removed",
+  "es": "Controlador quitado",
+  "de": "Treiber entfernt",
+  "it": "Driver rimosso"
+ },
+ "Piste précédente": {
+  "en": "Previous track",
+  "es": "Pista anterior",
+  "de": "Vorheriger Titel",
+  "it": "Brano precedente"
+ },
+ "Piste suivante": {
+  "en": "Next track",
+  "es": "Pista siguiente",
+  "de": "Nächster Titel",
+  "it": "Brano successivo"
+ },
+ "Plein écran": {
+  "en": "Full screen",
+  "es": "Pantalla completa",
+  "de": "Vollbild",
+  "it": "Schermo intero"
+ },
+ "Plus rapide et plus stable que le Wi-Fi. Outils officiels de Google, ≈ 7 Mo.": {
+  "en": "Faster and more stable than Wi-Fi. Official Google tools, ≈ 7 MB.",
+  "es": "Más rápido y estable que la Wi-Fi. Herramientas oficiales de Google, ≈ 7 MB.",
+  "de": "Schneller und stabiler als WLAN. Offizielle Google-Tools, ≈ 7 MB.",
+  "it": "Più veloce e stabile del Wi-Fi. Strumenti ufficiali di Google, ≈ 7 MB."
+ },
+ "Plus tard": {
+  "en": "Later",
+  "es": "Más tarde",
+  "de": "Später",
+  "it": "Più tardi"
+ },
+ "Pochette": {
+  "en": "Artwork",
+  "es": "Carátula",
+  "de": "Cover",
+  "it": "Copertina"
+ },
+ "Portrait": {
+  "en": "Portrait",
+  "es": "Vertical",
+  "de": "Hochformat",
+  "it": "Verticale"
+ },
+ "Pour les notifications marquées privées par Android (codes, messages bancaires).": {
+  "en": "For notifications Android marks as private (codes, banking messages).",
+  "es": "Para las notificaciones marcadas como privadas por Android (códigos, mensajes bancarios).",
+  "de": "Für Benachrichtigungen, die Android als privat markiert (Codes, Bankmitteilungen).",
+  "it": "Per le notifiche contrassegnate come private da Android (codici, messaggi bancari)."
+ },
+ "Pour piloter le téléphone à la souris, activez « NOTHING CONNECT — contrôle à distance » dans Paramètres Android › Accessibilité.": {
+  "en": "To control the phone with the mouse, turn on \"NOTHING CONNECT — remote control\" in Android Settings › Accessibility.",
+  "es": "Para controlar el teléfono con el ratón, active «NOTHING CONNECT: control remoto» en Ajustes de Android › Accesibilidad.",
+  "de": "Um das Telefon mit der Maus zu steuern, aktivieren Sie „NOTHING CONNECT – Fernsteuerung“ unter Android-Einstellungen › Bedienungshilfen.",
+  "it": "Per controllare il telefono con il mouse, attiva «NOTHING CONNECT — controllo remoto» in Impostazioni Android › Accessibilità."
+ },
+ "Pour toucher et taper sur le téléphone depuis le PC, activez « NOTHING CONNECT : contrôle depuis le PC » dans Accessibilité. ": {
+  "en": "To tap and type on the phone from the PC, turn on \"NOTHING CONNECT: control from the PC\" in Accessibility. ",
+  "es": "Para tocar y escribir en el teléfono desde el PC, active «NOTHING CONNECT: control desde el PC» en Accesibilidad. ",
+  "de": "Um das Telefon vom PC aus zu berühren und darauf zu tippen, aktivieren Sie „NOTHING CONNECT: Steuerung vom PC“ in den Bedienungshilfen. ",
+  "it": "Per toccare e digitare sul telefono dal PC, attiva «NOTHING CONNECT: controllo dal PC» in Accessibilità. "
+ },
+ "PowerPoint, Google Slides ou un PDF en plein écran sur le PC : diapositives avec les touches volume, chronomètre.": {
+  "en": "PowerPoint, Google Slides or a full-screen PDF on the PC: slides with the volume keys, timer.",
+  "es": "PowerPoint, Google Slides o un PDF a pantalla completa en el PC: diapositivas con las teclas de volumen, cronómetro.",
+  "de": "PowerPoint, Google Slides oder ein PDF im Vollbild auf dem PC: Folien mit den Lautstärketasten, Stoppuhr.",
+  "it": "PowerPoint, Google Slides o un PDF a schermo intero sul PC: diapositive con i tasti del volume, cronometro."
+ },
+ "Presse-papiers envoyé au PC": {
+  "en": "Clipboard sent to the PC",
+  "es": "Portapapeles enviado al PC",
+  "de": "Zwischenablage an den PC gesendet",
+  "it": "Appunti inviati al PC"
+ },
+ "Presse-papiers → PC": {
+  "en": "Clipboard → PC",
+  "es": "Portapapeles → PC",
+  "de": "Zwischenablage → PC",
+  "it": "Appunti → PC"
+ },
+ "Processeur": {
+  "en": "Processor",
+  "es": "Procesador",
+  "de": "Prozessor",
+  "it": "Processore"
+ },
+ "Progression des envois et réceptions de fichiers.": {
+  "en": "Progress of file sending and receiving.",
+  "es": "Progreso de los envíos y recepciones de archivos.",
+  "de": "Fortschritt beim Senden und Empfangen von Dateien.",
+  "it": "Avanzamento di invii e ricezioni di file."
+ },
+ "Précédent": {
+  "en": "Previous",
+  "es": "Anterior",
+  "de": "Zurück",
+  "it": "Precedente"
+ },
+ "Précédente": {
+  "en": "Previous",
+  "es": "Anterior",
+  "de": "Zurück",
+  "it": "Precedente"
+ },
+ "Préparation (≈ 15 s)…": {
+  "en": "Preparing (≈ 15 s)…",
+  "es": "Preparando (≈ 15 s)…",
+  "de": "Wird vorbereitet (≈ 15 s)…",
+  "it": "Preparazione (≈ 15 s)…"
+ },
+ "Présentation sur {nom}": {
+  "en": "Presenting on {nom}",
+  "es": "Presentación en {nom}",
+  "de": "Präsentation auf {nom}",
+  "it": "Presentazione su {nom}"
+ },
+ "Prêt": {
+  "en": "Ready",
+  "es": "Listo",
+  "de": "Bereit",
+  "it": "Pronto"
+ },
+ "QR code d'association": {
+  "en": "Pairing QR code",
+  "es": "Código QR de vinculación",
+  "de": "Kopplungs-QR-Code",
+  "it": "Codice QR di associazione"
+ },
+ "QR code de téléchargement de l'appli Android": {
+  "en": "Android app download QR code",
+  "es": "Código QR de descarga de la aplicación de Android",
+  "de": "QR-Code zum Herunterladen der Android-App",
+  "it": "Codice QR per scaricare l'app Android"
+ },
+ "QR code impossible": {
+  "en": "Could not create the QR code",
+  "es": "No se pudo crear el código QR",
+  "de": "QR-Code kann nicht erstellt werden",
+  "it": "Impossibile creare il codice QR"
+ },
+ "QR code non reconnu": {
+  "en": "QR code not recognised",
+  "es": "Código QR no reconocido",
+  "de": "QR-Code nicht erkannt",
+  "it": "Codice QR non riconosciuto"
+ },
+ "Qualité": {
+  "en": "Quality",
+  "es": "Calidad",
+  "de": "Qualität",
+  "it": "Qualità"
+ },
+ "Qualité et images/s s'appliquent tout de suite ; définition et orientation au prochain branchement.": {
+  "en": "Quality and fps apply immediately; resolution and orientation on the next connection.",
+  "es": "La calidad y las imágenes/s se aplican de inmediato; la resolución y la orientación, en la próxima conexión.",
+  "de": "Qualität und Bilder/s gelten sofort; Auflösung und Ausrichtung bei der nächsten Verbindung.",
+  "it": "Qualità e fps si applicano subito; risoluzione e orientamento al prossimo collegamento."
+ },
+ "Quand le partage du presse-papiers est activé sur le PC, le texte copié sur le PC est copié ici.": {
+  "en": "When clipboard sharing is on on the PC, text copied on the PC is copied here.",
+  "es": "Cuando el uso compartido del portapapeles está activado en el PC, el texto copiado en el PC se copia aquí.",
+  "de": "Wenn die Freigabe der Zwischenablage auf dem PC aktiviert ist, wird auf dem PC kopierter Text hierher kopiert.",
+  "it": "Quando la condivisione degli appunti è attiva sul PC, il testo copiato sul PC viene copiato qui."
+ },
+ "Quand un lien arrive": {
+  "en": "When a link arrives",
+  "es": "Cuando llega un enlace",
+  "de": "Wenn ein Link ankommt",
+  "it": "Quando arriva un link"
+ },
+ "Quitter complètement": {
+  "en": "Quit completely",
+  "es": "Salir por completo",
+  "de": "Vollständig beenden",
+  "it": "Esci completamente"
+ },
+ "Raccourci clavier": {
+  "en": "Keyboard shortcut",
+  "es": "Atajo de teclado",
+  "de": "Tastenkürzel",
+  "it": "Scorciatoia da tastiera"
+ },
+ "Raccourci invalide ({erreur})": {
+  "en": "Invalid shortcut ({erreur})",
+  "es": "Atajo no válido ({erreur})",
+  "de": "Ungültiges Tastenkürzel ({erreur})",
+  "it": "Scorciatoia non valida ({erreur})"
+ },
+ "Recevoir le presse-papiers du PC": {
+  "en": "Receive the PC's clipboard",
+  "es": "Recibir el portapapeles del PC",
+  "de": "Zwischenablage des PCs empfangen",
+  "it": "Ricevi gli appunti del PC"
+ },
+ "Recevoir les notifications du téléphone": {
+  "en": "Receive the phone's notifications",
+  "es": "Recibir las notificaciones del teléfono",
+  "de": "Benachrichtigungen des Telefons empfangen",
+  "it": "Ricevi le notifiche del telefono"
+ },
+ "Recevoir ses fichiers automatiquement": {
+  "en": "Receive its files automatically",
+  "es": "Recibir sus archivos automáticamente",
+  "de": "Seine Dateien automatisch empfangen",
+  "it": "Ricevi i suoi file automaticamente"
+ },
+ "Recherche du PC…": {
+  "en": "Looking for the PC…",
+  "es": "Buscando el PC…",
+  "de": "PC wird gesucht…",
+  "it": "Ricerca del PC…"
+ },
+ "Rechercher": {
+  "en": "Check",
+  "es": "Buscar",
+  "de": "Suchen",
+  "it": "Cerca"
+ },
+ "Rechercher une application": {
+  "en": "Search for an app",
+  "es": "Buscar una aplicación",
+  "de": "App suchen",
+  "it": "Cerca un'app"
+ },
+ "Rechercher une mise à jour": {
+  "en": "Check for updates",
+  "es": "Buscar actualizaciones",
+  "de": "Nach Updates suchen",
+  "it": "Cerca aggiornamenti"
+ },
+ "Rechercher à nouveau": {
+  "en": "Search again",
+  "es": "Buscar de nuevo",
+  "de": "Erneut suchen",
+  "it": "Cerca di nuovo"
+ },
+ "Recherche…": {
+  "en": "Checking…",
+  "es": "Buscando…",
+  "de": "Wird gesucht…",
+  "it": "Ricerca…"
+ },
+ "Redémarrez le PC pour terminer l'installation.": {
+  "en": "Restart the PC to finish installing.",
+  "es": "Reinicie el PC para completar la instalación.",
+  "de": "Starten Sie den PC neu, um die Installation abzuschließen.",
+  "it": "Riavvia il PC per completare l'installazione."
+ },
+ "Refuser": {
+  "en": "Decline",
+  "es": "Rechazar",
+  "de": "Ablehnen",
+  "it": "Rifiuta"
+ },
+ "Refusé": {
+  "en": "Declined",
+  "es": "Rechazado",
+  "de": "Abgelehnt",
+  "it": "Rifiutato"
+ },
+ "Refusé sur le téléphone": {
+  "en": "Declined on the phone",
+  "es": "Rechazado en el teléfono",
+  "de": "Auf dem Telefon abgelehnt",
+  "it": "Rifiutato sul telefono"
+ },
+ "Relancer l'assistant": {
+  "en": "Run setup again",
+  "es": "Volver a abrir el asistente",
+  "de": "Assistenten erneut starten",
+  "it": "Riavvia la procedura guidata"
+ },
+ "Reliez votre téléphone": {
+  "en": "Connect your phone",
+  "es": "Conecte su teléfono",
+  "de": "Verbinden Sie Ihr Telefon",
+  "it": "Collega il tuo telefono"
+ },
+ "Remettre à zéro": {
+  "en": "Reset",
+  "es": "Poner a cero",
+  "de": "Zurücksetzen",
+  "it": "Azzera"
+ },
+ "Remplacer": {
+  "en": "Replace",
+  "es": "Reemplazar",
+  "de": "Ersetzen",
+  "it": "Sostituisci"
+ },
+ "Renommer": {
+  "en": "Rename",
+  "es": "Renombrar",
+  "de": "Umbenennen",
+  "it": "Rinomina"
+ },
+ "Reprendre": {
+  "en": "Resume",
+  "es": "Reanudar",
+  "de": "Fortsetzen",
+  "it": "Riprendi"
+ },
+ "Rester connecté en arrière-plan": {
+  "en": "Stay connected in the background",
+  "es": "Mantenerse conectado en segundo plano",
+  "de": "Im Hintergrund verbunden bleiben",
+  "it": "Resta connesso in background"
+ },
+ "Retirer le pilote": {
+  "en": "Remove the driver",
+  "es": "Quitar el controlador",
+  "de": "Treiber entfernen",
+  "it": "Rimuovi il driver"
+ },
+ "Retour": {
+  "en": "Back",
+  "es": "Atrás",
+  "de": "Zurück",
+  "it": "Indietro"
+ },
+ "Retour d'Android : page précédente. Bouton flottant : clavier du téléphone, clavier de Windows, débrancher.": {
+  "en": "Android Back: previous page. Floating button: phone keyboard, Windows keyboard, disconnect.",
+  "es": "Atrás de Android: página anterior. Botón flotante: teclado del teléfono, teclado de Windows, desconectar.",
+  "de": "Android-Zurück: vorherige Seite. Schwebende Schaltfläche: Telefontastatur, Windows-Tastatur, trennen.",
+  "it": "Indietro di Android: pagina precedente. Pulsante mobile: tastiera del telefono, tastiera di Windows, scollega."
+ },
+ "Revenir": {
+  "en": "Return",
+  "es": "Volver",
+  "de": "Zurück",
+  "it": "Torna"
+ },
+ "Revenir à l'écran étendu": {
+  "en": "Return to the extended display",
+  "es": "Volver a la pantalla extendida",
+  "de": "Zurück zum erweiterten Bildschirm",
+  "it": "Torna allo schermo esteso"
+ },
+ "Reçu": {
+  "en": "Received",
+  "es": "Recibido",
+  "de": "Empfangen",
+  "it": "Ricevuto"
+ },
+ "Rien à envoyer.": {
+  "en": "Nothing to send.",
+  "es": "Nada que enviar.",
+  "de": "Nichts zu senden.",
+  "it": "Niente da inviare."
+ },
+ "Rien à régler ici.": {
+  "en": "Nothing to set up here.",
+  "es": "Nada que configurar aquí.",
+  "de": "Hier ist nichts einzustellen.",
+  "it": "Niente da configurare qui."
+ },
+ "Réception": {
+  "en": "Receiving",
+  "es": "Recepción",
+  "de": "Empfang",
+  "it": "Ricezione"
+ },
+ "Réception depuis le PC": {
+  "en": "Receiving from the PC",
+  "es": "Recepción desde el PC",
+  "de": "Empfang vom PC",
+  "it": "Ricezione dal PC"
+ },
+ "Réception terminée": {
+  "en": "Download complete",
+  "es": "Recepción completada",
+  "de": "Empfang abgeschlossen",
+  "it": "Ricezione completata"
+ },
+ "Réessayer": {
+  "en": "Try again",
+  "es": "Reintentar",
+  "de": "Erneut versuchen",
+  "it": "Riprova"
+ },
+ "Réglages": {
+  "en": "Settings",
+  "es": "Ajustes",
+  "de": "Einstellungen",
+  "it": "Impostazioni"
+ },
+ "Réglages enregistrés automatiquement.": {
+  "en": "Settings are saved automatically.",
+  "es": "Los ajustes se guardan automáticamente.",
+  "de": "Einstellungen werden automatisch gespeichert.",
+  "it": "Le impostazioni vengono salvate automaticamente."
+ },
+ "Réglages invalides": {
+  "en": "Invalid settings",
+  "es": "Ajustes no válidos",
+  "de": "Ungültige Einstellungen",
+  "it": "Impostazioni non valide"
+ },
+ "Réponse envoyée": {
+  "en": "Reply sent",
+  "es": "Respuesta enviada",
+  "de": "Antwort gesendet",
+  "it": "Risposta inviata"
+ },
+ "Réponse rapide": {
+  "en": "Quick reply",
+  "es": "Respuesta rápida",
+  "de": "Schnellantwort",
+  "it": "Risposta rapida"
+ },
+ "Réseau local uniquement, sans Internet ni compte. Port d'écoute : {port}. Au premier lancement, autorisez NOTHING CONNECT dans le pare-feu Windows pour les réseaux privés.": {
+  "en": "Local network only, no Internet or account. Listening port: {port}. On first launch, allow NOTHING CONNECT through Windows Firewall for private networks.",
+  "es": "Solo red local, sin Internet ni cuenta. Puerto de escucha: {port}. En el primer inicio, permita NOTHING CONNECT en el Firewall de Windows para redes privadas.",
+  "de": "Nur lokales Netzwerk, ohne Internet und Konto. Port: {port}. Erlauben Sie NOTHING CONNECT beim ersten Start in der Windows-Firewall für private Netzwerke.",
+  "it": "Solo rete locale, senza Internet né account. Porta di ascolto: {port}. Al primo avvio, consenti NOTHING CONNECT in Windows Firewall per le reti private."
+ },
+ "Réseau mobile": {
+  "en": "Mobile network",
+  "es": "Red móvil",
+  "de": "Mobilfunknetz",
+  "it": "Rete mobile"
+ },
+ "Révoqué": {
+  "en": "Revoked",
+  "es": "Revocado",
+  "de": "Widerrufen",
+  "it": "Revocato"
+ },
+ "Sans adresse, l'association passe par le câble USB (débogage USB activé).": {
+  "en": "Without an address, pairing goes over the USB cable (USB debugging on).",
+  "es": "Sin dirección, la vinculación se hace por el cable USB (depuración USB activada).",
+  "de": "Ohne Adresse erfolgt die Kopplung über das USB-Kabel (USB-Debugging aktiviert).",
+  "it": "Senza indirizzo, l'associazione passa dal cavo USB (debug USB attivo)."
+ },
+ "Sans restriction de batterie : pour que la connexion tienne quand le téléphone est en veille. Android peut sinon couper l'application.": {
+  "en": "Unrestricted battery use: so the connection holds while the phone sleeps. Otherwise Android may stop the app.",
+  "es": "Sin restricción de batería: para que la conexión se mantenga cuando el teléfono está en reposo. Si no, Android puede cerrar la aplicación.",
+  "de": "Ohne Akku-Einschränkung: damit die Verbindung im Ruhemodus bestehen bleibt. Sonst kann Android die App beenden.",
+  "it": "Senza limitazioni della batteria: perché la connessione resti attiva quando il telefono è in standby. Altrimenti Android può chiudere l'app."
+ },
+ "Sans titre": {
+  "en": "Untitled",
+  "es": "Sin título",
+  "de": "Ohne Titel",
+  "it": "Senza titolo"
+ },
+ "Scanner le QR code": {
+  "en": "Scan the QR code",
+  "es": "Escanear el código QR",
+  "de": "QR-Code scannen",
+  "it": "Scansiona il codice QR"
+ },
+ "Scannez ce QR code avec l'appareil photo du téléphone pour télécharger l'appli (NOTHING CONNECT {version}), puis ouvrez le fichier.": {
+  "en": "Scan this QR code with the phone's camera to download the app (NOTHING CONNECT {version}), then open the file.",
+  "es": "Escanee este código QR con la cámara del teléfono para descargar la aplicación (NOTHING CONNECT {version}) y abra el archivo.",
+  "de": "Scannen Sie diesen QR-Code mit der Kamera des Telefons, um die App herunterzuladen (NOTHING CONNECT {version}), und öffnen Sie dann die Datei.",
+  "it": "Scansiona questo codice QR con la fotocamera del telefono per scaricare l'app (NOTHING CONNECT {version}), poi apri il file."
+ },
+ "Scannez le QR code affiché sur le PC": {
+  "en": "Scan the QR code shown on the PC",
+  "es": "Escanee el código QR que aparece en el PC",
+  "de": "Scannen Sie den auf dem PC angezeigten QR-Code",
+  "it": "Scansiona il codice QR mostrato sul PC"
+ },
+ "Seuls les appareils associés peuvent se connecter. Tout appareil inconnu est refusé.": {
+  "en": "Only paired devices can connect. Any unknown device is refused.",
+  "es": "Solo los dispositivos vinculados pueden conectarse. Cualquier dispositivo desconocido se rechaza.",
+  "de": "Nur gekoppelte Geräte können sich verbinden. Jedes unbekannte Gerät wird abgelehnt.",
+  "it": "Solo i dispositivi associati possono connettersi. Ogni dispositivo sconosciuto viene rifiutato."
+ },
+ "Si Play Protect bloque l'installation du fichier .apk, installez-la depuis ce PC : la dernière version publiée est téléchargée, son empreinte vérifiée, puis installée par USB (vos réglages sont conservés lors d'une mise à jour).": {
+  "en": "If Play Protect blocks installing the .apk file, install it from this PC: the latest published version is downloaded, its checksum verified, then installed over USB (your settings are kept on update).",
+  "es": "Si Play Protect bloquea la instalación del archivo .apk, instálela desde este PC: se descarga la última versión publicada, se verifica su huella y se instala por USB (sus ajustes se conservan al actualizar).",
+  "de": "Wenn Play Protect die Installation der .apk-Datei blockiert, installieren Sie sie von diesem PC aus: Die neueste veröffentlichte Version wird heruntergeladen, ihre Prüfsumme geprüft und dann per USB installiert (Ihre Einstellungen bleiben bei einem Update erhalten).",
+  "it": "Se Play Protect blocca l'installazione del file .apk, installala da questo PC: viene scaricata l'ultima versione pubblicata, verificata la sua impronta e poi installata via USB (le impostazioni vengono conservate in caso di aggiornamento)."
+ },
+ "Si l'image est abîmée avec la carte graphique": {
+  "en": "If the image looks damaged with the graphics card",
+  "es": "Si la imagen se ve dañada con la tarjeta gráfica",
+  "de": "Falls das Bild mit der Grafikkarte fehlerhaft ist",
+  "it": "Se l'immagine è danneggiata con la scheda grafica"
+ },
+ "Si l'option est grisée : Paramètres › Applications › NOTHING CONNECT › menu ⋮ › Autoriser les paramètres restreints.": {
+  "en": "If the option is greyed out: Settings › Apps › NOTHING CONNECT › ⋮ menu › Allow restricted settings.",
+  "es": "Si la opción está atenuada: Ajustes › Aplicaciones › NOTHING CONNECT › menú ⋮ › Permitir ajustes restringidos.",
+  "de": "Wenn die Option ausgegraut ist: Einstellungen › Apps › NOTHING CONNECT › Menü ⋮ › Eingeschränkte Einstellungen zulassen.",
+  "it": "Se l'opzione è disattivata: Impostazioni › App › NOTHING CONNECT › menu ⋮ › Consenti impostazioni con limitazioni."
+ },
+ "Si un fichier du même nom existe déjà": {
+  "en": "If a file with the same name already exists",
+  "es": "Si ya existe un archivo con el mismo nombre",
+  "de": "Wenn bereits eine Datei mit demselben Namen existiert",
+  "it": "Se esiste già un file con lo stesso nome"
+ },
+ "Sinon, chaque envoi demande votre accord.": {
+  "en": "Otherwise, each transfer asks for your approval.",
+  "es": "Si no, cada envío pide su autorización.",
+  "de": "Andernfalls fragt jede Übertragung nach Ihrer Zustimmung.",
+  "it": "Altrimenti, ogni invio chiede il tuo consenso."
+ },
+ "Sombre": {
+  "en": "Dark",
+  "es": "Oscuro",
+  "de": "Dunkel",
+  "it": "Scuro"
+ },
+ "Son": {
+  "en": "Sound",
+  "es": "Sonido",
+  "de": "Ton",
+  "it": "Audio"
+ },
+ "Son du PC sur ce téléphone": {
+  "en": "PC sound on this phone",
+  "es": "Sonido del PC en este teléfono",
+  "de": "PC-Ton auf diesem Telefon",
+  "it": "Audio del PC su questo telefono"
+ },
+ "Son du PC sur le téléphone": {
+  "en": "PC sound on the phone",
+  "es": "Sonido del PC en el teléfono",
+  "de": "PC-Ton auf dem Telefon",
+  "it": "Audio del PC sul telefono"
+ },
+ "Son du téléphone sur le PC": {
+  "en": "Phone sound on the PC",
+  "es": "Sonido del teléfono en el PC",
+  "de": "Telefonton auf dem PC",
+  "it": "Audio del telefono sul PC"
+ },
+ "Son partagé avec le PC": {
+  "en": "Sound shared with the PC",
+  "es": "Sonido compartido con el PC",
+  "de": "Ton mit dem PC geteilt",
+  "it": "Audio condiviso con il PC"
+ },
+ "Souris": {
+  "en": "Mouse",
+  "es": "Ratón",
+  "de": "Maus",
+  "it": "Mouse"
+ },
+ "Sous 20 % hors charge : 30 images/s et qualité réduite, retour à la normale à 25 % ou en charge": {
+  "en": "Below 20% when not charging: 30 fps and reduced quality, back to normal at 25% or when charging",
+  "es": "Por debajo del 20 % sin cargar: 30 imágenes/s y calidad reducida, vuelta a la normalidad al 25 % o al cargar",
+  "de": "Unter 20 % ohne Laden: 30 Bilder/s und reduzierte Qualität, wieder normal bei 25 % oder beim Laden",
+  "it": "Sotto il 20% senza ricarica: 30 fps e qualità ridotta, ritorno alla normalità al 25% o in ricarica"
+ },
+ "Standard": {
+  "en": "Standard",
+  "es": "Estándar",
+  "de": "Standard",
+  "it": "Standard"
+ },
+ "Stockage libre": {
+  "en": "Free storage",
+  "es": "Almacenamiento libre",
+  "de": "Freier Speicher",
+  "it": "Spazio libero"
+ },
+ "Suivant": {
+  "en": "Next",
+  "es": "Siguiente",
+  "de": "Weiter",
+  "it": "Avanti"
+ },
+ "Suivante": {
+  "en": "Next",
+  "es": "Siguiente",
+  "de": "Weiter",
+  "it": "Successiva"
+ },
+ "Supprimer": {
+  "en": "Remove",
+  "es": "Eliminar",
+  "de": "Entfernen",
+  "it": "Rimuovi"
+ },
+ "Supprimer ce PC ?": {
+  "en": "Remove this PC?",
+  "es": "¿Eliminar este PC?",
+  "de": "Diesen PC entfernen?",
+  "it": "Rimuovere questo PC?"
+ },
+ "Supprimer et révoquer": {
+  "en": "Remove and revoke",
+  "es": "Eliminar y revocar",
+  "de": "Entfernen und widerrufen",
+  "it": "Rimuovi e revoca"
+ },
+ "Supprimer l'appareil": {
+  "en": "Remove device",
+  "es": "Eliminar el dispositivo",
+  "de": "Gerät entfernen",
+  "it": "Rimuovi il dispositivo"
+ },
+ "Supprimer {nom} ? Ses clés sont révoquées immédiatement : il faudra l'associer à nouveau.": {
+  "en": "Remove {nom}? Its keys are revoked immediately: you will need to pair it again.",
+  "es": "¿Eliminar {nom}? Sus claves se revocan de inmediato: habrá que volver a vincularlo.",
+  "de": "{nom} entfernen? Seine Schlüssel werden sofort widerrufen: Sie müssen es erneut koppeln.",
+  "it": "Rimuovere {nom}? Le sue chiavi vengono revocate subito: dovrai associarlo di nuovo."
+ },
+ "Sur batterie": {
+  "en": "On battery",
+  "es": "Con batería",
+  "de": "Akkubetrieb",
+  "it": "A batteria"
+ },
+ "Sur ce PC : installez « SDK Platform-Tools » de Google (contient adb).": {
+  "en": "On this PC: install Google's \"SDK Platform-Tools\" (includes adb).",
+  "es": "En este PC: instale «SDK Platform-Tools» de Google (incluye adb).",
+  "de": "Auf diesem PC: Installieren Sie Googles „SDK Platform-Tools“ (enthält adb).",
+  "it": "Su questo PC: installa «SDK Platform-Tools» di Google (contiene adb)."
+ },
+ "Sur le PC, ouvrez NOTHING CONNECT et choisissez « Associer un téléphone ». Un code s'affiche.": {
+  "en": "On the PC, open NOTHING CONNECT and choose \"Pair a phone\". A code appears.",
+  "es": "En el PC, abra NOTHING CONNECT y elija «Vincular un teléfono». Aparecerá un código.",
+  "de": "Öffnen Sie auf dem PC NOTHING CONNECT und wählen Sie „Telefon koppeln“. Ein Code wird angezeigt.",
+  "it": "Sul PC, apri NOTHING CONNECT e scegli «Associa un telefono». Compare un codice."
+ },
+ "Sur le téléphone : Paramètres › À propos › appuyez 7 fois sur « Numéro de build », puis Options pour les développeurs › Débogage USB.": {
+  "en": "On the phone: Settings › About › tap \"Build number\" 7 times, then Developer options › USB debugging.",
+  "es": "En el teléfono: Ajustes › Acerca del teléfono › toque 7 veces «Número de compilación» y luego Opciones para desarrolladores › Depuración USB.",
+  "de": "Auf dem Telefon: Einstellungen › Über das Telefon › 7-mal auf „Build-Nummer“ tippen, dann Entwickleroptionen › USB-Debugging.",
+  "it": "Sul telefono: Impostazioni › Info › tocca 7 volte «Numero build», poi Opzioni sviluppatore › Debug USB."
+ },
+ "Sur le téléphone : Partager › NOTHING CONNECT (YouTube, navigateur, Maps…). Les derniers reçus sont sur l'accueil. Les textes sont toujours copiés.": {
+  "en": "On the phone: Share › NOTHING CONNECT (YouTube, browser, Maps…). The latest ones are on the Home page. Text is always copied.",
+  "es": "En el teléfono: Compartir › NOTHING CONNECT (YouTube, navegador, Maps…). Los últimos recibidos están en Inicio. Los textos siempre se copian.",
+  "de": "Auf dem Telefon: Teilen › NOTHING CONNECT (YouTube, Browser, Maps…). Die zuletzt empfangenen stehen auf der Startseite. Texte werden immer kopiert.",
+  "it": "Sul telefono: Condividi › NOTHING CONNECT (YouTube, browser, Maps…). Gli ultimi ricevuti sono nella Home. I testi vengono sempre copiati."
+ },
+ "Sur le téléphone : Partager › NOTHING CONNECT ouvre le lien sur le PC.": {
+  "en": "On the phone: Share › NOTHING CONNECT opens the link on the PC.",
+  "es": "En el teléfono: Compartir › NOTHING CONNECT abre el enlace en el PC.",
+  "de": "Auf dem Telefon: Teilen › NOTHING CONNECT öffnet den Link auf dem PC.",
+  "it": "Sul telefono: Condividi › NOTHING CONNECT apre il link sul PC."
+ },
+ "Sur le téléphone, ouvrez NOTHING CONNECT et touchez « Associer un PC », puis scannez le QR code qui va s'afficher.": {
+  "en": "On the phone, open NOTHING CONNECT and tap \"Pair a PC\", then scan the QR code that will appear.",
+  "es": "En el teléfono, abra NOTHING CONNECT y toque «Vincular un PC», luego escanee el código QR que aparecerá.",
+  "de": "Öffnen Sie auf dem Telefon NOTHING CONNECT, tippen Sie auf „PC koppeln“ und scannen Sie dann den angezeigten QR-Code.",
+  "it": "Sul telefono, apri NOTHING CONNECT e tocca «Associa un PC», poi scansiona il codice QR che comparirà."
+ },
+ "Suspendre les connexions": {
+  "en": "Pause connections",
+  "es": "Suspender las conexiones",
+  "de": "Verbindungen pausieren",
+  "it": "Sospendi le connessioni"
+ },
+ "Suspendre toutes les connexions": {
+  "en": "Pause all connections",
+  "es": "Suspender todas las conexiones",
+  "de": "Alle Verbindungen pausieren",
+  "it": "Sospendi tutte le connessioni"
+ },
+ "Synchroniser le presse-papiers": {
+  "en": "Sync the clipboard",
+  "es": "Sincronizar el portapapeles",
+  "de": "Zwischenablage synchronisieren",
+  "it": "Sincronizza gli appunti"
+ },
+ "Tactile": {
+  "en": "Touch",
+  "es": "Táctil",
+  "de": "Touch",
+  "it": "Tattile"
+ },
+ "Taille de l'historique": {
+  "en": "History size",
+  "es": "Tamaño del historial",
+  "de": "Verlaufsgröße",
+  "it": "Dimensione della cronologia"
+ },
+ "Taille du texte": {
+  "en": "Text size",
+  "es": "Tamaño del texto",
+  "de": "Textgröße",
+  "it": "Dimensione del testo"
+ },
+ "Taper dans le champ sélectionné du téléphone": {
+  "en": "Type in the phone's selected field",
+  "es": "Escribir en el campo seleccionado del teléfono",
+  "de": "In das ausgewählte Feld des Telefons tippen",
+  "it": "Scrivi nel campo selezionato del telefono"
+ },
+ "Température batterie": {
+  "en": "Battery temperature",
+  "es": "Temperatura de la batería",
+  "de": "Akkutemperatur",
+  "it": "Temperatura della batteria"
+ },
+ "Terminer": {
+  "en": "End",
+  "es": "Finalizar",
+  "de": "Beenden",
+  "it": "Termina"
+ },
+ "Terminé": {
+  "en": "Done",
+  "es": "Completado",
+  "de": "Fertig",
+  "it": "Completato"
+ },
+ "Texte envoyé à {nom}": {
+  "en": "Text sent to {nom}",
+  "es": "Texto enviado a {nom}",
+  "de": "Text an {nom} gesendet",
+  "it": "Testo inviato a {nom}"
+ },
+ "Texte ou lien": {
+  "en": "Text or link",
+  "es": "Texto o enlace",
+  "de": "Text oder Link",
+  "it": "Testo o link"
+ },
+ "Texte reçu du PC (copié)": {
+  "en": "Text received from the PC (copied)",
+  "es": "Texto recibido del PC (copiado)",
+  "de": "Text vom PC empfangen (kopiert)",
+  "it": "Testo ricevuto dal PC (copiato)"
+ },
+ "Texte reçu du téléphone (copié)": {
+  "en": "Text received from the phone (copied)",
+  "es": "Texto recibido del teléfono (copiado)",
+  "de": "Text vom Telefon empfangen (kopiert)",
+  "it": "Testo ricevuto dal telefono (copiato)"
+ },
+ "Texte trop long pour le presse-papiers (1 Mo maximum).": {
+  "en": "Text too long for the clipboard (1 MB maximum).",
+  "es": "Texto demasiado largo para el portapapeles (1 MB como máximo).",
+  "de": "Text zu lang für die Zwischenablage (maximal 1 MB).",
+  "it": "Testo troppo lungo per gli appunti (massimo 1 MB)."
+ },
+ "Texte vide": {
+  "en": "Empty text",
+  "es": "Texto vacío",
+  "de": "Leerer Text",
+  "it": "Testo vuoto"
+ },
+ "Texte, lien, fichiers copiés dans l'Explorateur ou image (capture Win+Maj+S), même fenêtre fermée.": {
+  "en": "Text, link, files copied in File Explorer or an image (Win+Shift+S capture), even with the window closed.",
+  "es": "Texto, enlace, archivos copiados en el Explorador o imagen (captura Win+Mayús+S), incluso con la ventana cerrada.",
+  "de": "Text, Link, im Explorer kopierte Dateien oder ein Bild (Aufnahme mit Win+Umschalt+S), auch bei geschlossenem Fenster.",
+  "it": "Testo, link, file copiati in Esplora file o immagine (cattura Win+Maiusc+S), anche a finestra chiusa."
+ },
+ "Thème": {
+  "en": "Theme",
+  "es": "Tema",
+  "de": "Design",
+  "it": "Tema"
+ },
+ "Titre inconnu": {
+  "en": "Unknown title",
+  "es": "Título desconocido",
+  "de": "Unbekannter Titel",
+  "it": "Titolo sconosciuto"
+ },
+ "Total : {taille}. Destination : {dossier}": {
+  "en": "Total: {taille}. Destination: {dossier}",
+  "es": "Total: {taille}. Destino: {dossier}",
+  "de": "Gesamt: {taille}. Ziel: {dossier}",
+  "it": "Totale: {taille}. Destinazione: {dossier}"
+ },
+ "Toucher": {
+  "en": "Touch input",
+  "es": "Entrada táctil",
+  "de": "Berührung",
+  "it": "Tocco"
+ },
+ "Touchez Arrêter pour couper la diffusion.": {
+  "en": "Tap Stop to end streaming.",
+  "es": "Toque Detener para cortar la transmisión.",
+  "de": "Tippen Sie auf Beenden, um die Übertragung zu stoppen.",
+  "it": "Tocca Interrompi per fermare la trasmissione."
+ },
+ "Touchez pour afficher l'écran étendu.": {
+  "en": "Tap to show the extended display.",
+  "es": "Toque para mostrar la pantalla extendida.",
+  "de": "Tippen, um den erweiterten Bildschirm anzuzeigen.",
+  "it": "Tocca per mostrare lo schermo esteso."
+ },
+ "Touchez pour autoriser ou refuser.": {
+  "en": "Tap to allow or decline.",
+  "es": "Toque para permitir o rechazar.",
+  "de": "Tippen zum Erlauben oder Ablehnen.",
+  "it": "Tocca per consentire o rifiutare."
+ },
+ "Touchez pour revenir à l'écran étendu.": {
+  "en": "Tap to return to the extended display.",
+  "es": "Toque para volver a la pantalla extendida.",
+  "de": "Tippen, um zum erweiterten Bildschirm zurückzukehren.",
+  "it": "Tocca per tornare allo schermo esteso."
+ },
+ "Tout effacer": {
+  "en": "Clear everything",
+  "es": "Borrar todo",
+  "de": "Alles löschen",
+  "it": "Cancella tutto"
+ },
+ "Tout effacer ? Appareils associés, historique, réglages et identité de ce PC seront supprimés. Les fichiers déjà reçus sont conservés.": {
+  "en": "Clear everything? Paired devices, history, settings and this PC's identity will be deleted. Files already received are kept.",
+  "es": "¿Borrar todo? Se eliminarán los dispositivos vinculados, el historial, los ajustes y la identidad de este PC. Los archivos ya recibidos se conservan.",
+  "de": "Alles löschen? Gekoppelte Geräte, Verlauf, Einstellungen und die Identität dieses PCs werden gelöscht. Bereits empfangene Dateien bleiben erhalten.",
+  "it": "Cancellare tutto? Dispositivi associati, cronologia, impostazioni e identità di questo PC verranno eliminati. I file già ricevuti vengono conservati."
+ },
+ "Tout le son joué par Windows est envoyé au téléphone (latence d'environ un dixième de seconde).": {
+  "en": "All sound played by Windows is sent to the phone (latency of about a tenth of a second).",
+  "es": "Todo el sonido que reproduce Windows se envía al teléfono (latencia de aproximadamente una décima de segundo).",
+  "de": "Der gesamte von Windows wiedergegebene Ton wird an das Telefon gesendet (Latenz etwa eine Zehntelsekunde).",
+  "it": "Tutto l'audio riprodotto da Windows viene inviato al telefono (latenza di circa un decimo di secondo)."
+ },
+ "Tout voir": {
+  "en": "See all",
+  "es": "Ver todo",
+  "de": "Alle anzeigen",
+  "it": "Vedi tutto"
+ },
+ "Transfert": {
+  "en": "Transfer",
+  "es": "Transferencia",
+  "de": "Übertragung",
+  "it": "Trasferimento"
+ },
+ "Transfert annulé": {
+  "en": "Transfer cancelled",
+  "es": "Transferencia cancelada",
+  "de": "Übertragung abgebrochen",
+  "it": "Trasferimento annullato"
+ },
+ "Transfert en pause": {
+  "en": "Transfer paused",
+  "es": "Transferencia en pausa",
+  "de": "Übertragung pausiert",
+  "it": "Trasferimento in pausa"
+ },
+ "Transfert interrompu, reprise à la reconnexion": {
+  "en": "Transfer interrupted, will resume on reconnection",
+  "es": "Transferencia interrumpida, se reanudará al reconectar",
+  "de": "Übertragung unterbrochen, wird bei erneuter Verbindung fortgesetzt",
+  "it": "Trasferimento interrotto, riprenderà alla riconnessione"
+ },
+ "Transfert échoué": {
+  "en": "Transfer failed",
+  "es": "Transferencia fallida",
+  "de": "Übertragung fehlgeschlagen",
+  "it": "Trasferimento non riuscito"
+ },
+ "Transfert échoué : {raison}": {
+  "en": "Transfer failed: {raison}",
+  "es": "Transferencia fallida: {raison}",
+  "de": "Übertragung fehlgeschlagen: {raison}",
+  "it": "Trasferimento non riuscito: {raison}"
+ },
+ "Transferts": {
+  "en": "Transfers",
+  "es": "Transferencias",
+  "de": "Übertragungen",
+  "it": "Trasferimenti"
+ },
+ "Très grande": {
+  "en": "Extra large",
+  "es": "Muy grande",
+  "de": "Sehr groß",
+  "it": "Molto grande"
+ },
+ "Téléchargement impossible : {erreur}": {
+  "en": "Download failed: {erreur}",
+  "es": "No se pudo descargar: {erreur}",
+  "de": "Download nicht möglich: {erreur}",
+  "it": "Download non riuscito: {erreur}"
+ },
+ "Téléchargement {pct} %": {
+  "en": "Downloading {pct}%",
+  "es": "Descargando {pct} %",
+  "de": "Download {pct} %",
+  "it": "Download {pct}%"
+ },
+ "Téléchargements\\NOTHING CONNECT": {
+  "en": "Downloads\\NOTHING CONNECT",
+  "es": "Descargas\\NOTHING CONNECT",
+  "de": "Downloads\\NOTHING CONNECT",
+  "it": "Download\\NOTHING CONNECT"
+ },
+ "Téléchargement…": {
+  "en": "Downloading…",
+  "es": "Descargando…",
+  "de": "Wird heruntergeladen…",
+  "it": "Download…"
+ },
+ "Télécommande de présentation": {
+  "en": "Presentation remote",
+  "es": "Mando de presentación",
+  "de": "Präsentationsfernbedienung",
+  "it": "Telecomando per presentazioni"
+ },
+ "Téléphone": {
+  "en": "Phone",
+  "es": "Teléfono",
+  "de": "Telefon",
+  "it": "Telefono"
+ },
+ "Téléphone associé : {nom}.": {
+  "en": "Phone paired: {nom}.",
+  "es": "Teléfono vinculado: {nom}.",
+  "de": "Telefon gekoppelt: {nom}.",
+  "it": "Telefono associato: {nom}."
+ },
+ "Téléphone branché : acceptez « Autoriser le débogage USB » sur son écran pour passer en liaison par câble.": {
+  "en": "Phone plugged in: accept \"Allow USB debugging\" on its screen to switch to the cable connection.",
+  "es": "Teléfono conectado: acepte «Permitir depuración USB» en su pantalla para pasar a la conexión por cable.",
+  "de": "Telefon angeschlossen: Bestätigen Sie „USB-Debugging zulassen“ auf dem Bildschirm, um zur Kabelverbindung zu wechseln.",
+  "it": "Telefono collegato: accetta «Consenti debug USB» sul suo schermo per passare al collegamento via cavo."
+ },
+ "Téléphone branché en USB (débogage USB) : installation directe.": {
+  "en": "Phone plugged in over USB (USB debugging): direct install.",
+  "es": "Teléfono conectado por USB (depuración USB): instalación directa.",
+  "de": "Telefon per USB angeschlossen (USB-Debugging): direkte Installation.",
+  "it": "Telefono collegato via USB (debug USB): installazione diretta."
+ },
+ "Téléphone hors ligne. Dernières valeurs reçues {quand}.": {
+  "en": "Phone offline. Last values received {quand}.",
+  "es": "Teléfono sin conexión. Últimos valores recibidos {quand}.",
+  "de": "Telefon offline. Letzte Werte empfangen {quand}.",
+  "it": "Telefono offline. Ultimi valori ricevuti {quand}."
+ },
+ "Un doigt déplace et clique comme une souris": {
+  "en": "One finger moves and clicks like a mouse",
+  "es": "Un dedo mueve y hace clic como un ratón",
+  "de": "Ein Finger bewegt und klickt wie eine Maus",
+  "it": "Un dito sposta e fa clic come un mouse"
+ },
+ "Un fichier identique (même empreinte SHA-256) n'est jamais dupliqué.": {
+  "en": "An identical file (same SHA-256 checksum) is never duplicated.",
+  "es": "Un archivo idéntico (misma huella SHA-256) nunca se duplica.",
+  "de": "Eine identische Datei (gleiche SHA-256-Prüfsumme) wird nie doppelt gespeichert.",
+  "it": "Un file identico (stessa impronta SHA-256) non viene mai duplicato."
+ },
+ "Un pilote d'écran virtuel est nécessaire, une seule fois.": {
+  "en": "A virtual display driver is needed, just once.",
+  "es": "Se necesita un controlador de pantalla virtual, una sola vez.",
+  "de": "Ein virtueller Bildschirmtreiber wird einmalig benötigt.",
+  "it": "Serve un driver dello schermo virtuale, una volta sola."
+ },
+ "Une règle du pare-feu bloque NOTHING CONNECT (souvent créée en refusant la fenêtre de Windows).": {
+  "en": "A firewall rule blocks NOTHING CONNECT (often created by declining the Windows prompt).",
+  "es": "Una regla del cortafuegos bloquea NOTHING CONNECT (a menudo creada al rechazar la ventana de Windows).",
+  "de": "Eine Firewall-Regel blockiert NOTHING CONNECT (oft entstanden durch Ablehnen des Windows-Fensters).",
+  "it": "Una regola del firewall blocca NOTHING CONNECT (spesso creata rifiutando la finestra di Windows)."
+ },
+ "Utilise adb (débogage USB) quand le téléphone est branché : liaison prioritaire sur le Wi-Fi.": {
+  "en": "Uses adb (USB debugging) when the phone is plugged in: takes priority over Wi-Fi.",
+  "es": "Usa adb (depuración USB) cuando el teléfono está conectado: conexión prioritaria sobre la Wi-Fi.",
+  "de": "Verwendet adb (USB-Debugging), wenn das Telefon angeschlossen ist: hat Vorrang vor WLAN.",
+  "it": "Usa adb (debug USB) quando il telefono è collegato: collegamento prioritario rispetto al Wi-Fi."
+ },
+ "Version installée": {
+  "en": "Installed version",
+  "es": "Versión instalada",
+  "de": "Installierte Version",
+  "it": "Versione installata"
+ },
+ "Version installée :": {
+  "en": "Installed version:",
+  "es": "Versión instalada:",
+  "de": "Installierte Version:",
+  "it": "Versione installata:"
+ },
+ "Version {version}": {
+  "en": "Version {version}",
+  "es": "Versión {version}",
+  "de": "Version {version}",
+  "it": "Versione {version}"
+ },
+ "Version {version} disponible.": {
+  "en": "Version {version} available.",
+  "es": "Versión {version} disponible.",
+  "de": "Version {version} verfügbar.",
+  "it": "Versione {version} disponibile."
+ },
+ "Version {version} disponible. Vos PC associés et réglages sont conservés.": {
+  "en": "Version {version} available. Your paired PCs and settings are kept.",
+  "es": "Versión {version} disponible. Se conservan sus PC vinculados y ajustes.",
+  "de": "Version {version} verfügbar. Ihre gekoppelten PCs und Einstellungen bleiben erhalten.",
+  "it": "Versione {version} disponibile. I PC associati e le impostazioni vengono conservati."
+ },
+ "Vibrer": {
+  "en": "Vibrate",
+  "es": "Vibrar",
+  "de": "Vibrieren",
+  "it": "Vibra"
+ },
+ "Voir l'écran du téléphone": {
+  "en": "View the phone's screen",
+  "es": "Ver la pantalla del teléfono",
+  "de": "Telefonbildschirm anzeigen",
+  "it": "Vedi lo schermo del telefono"
+ },
+ "Voir la mise à jour": {
+  "en": "View the update",
+  "es": "Ver la actualización",
+  "de": "Update ansehen",
+  "it": "Vedi l'aggiornamento"
+ },
+ "Volume + : suivante · Volume − : précédente": {
+  "en": "Volume +: next · Volume −: previous",
+  "es": "Volumen +: siguiente · Volumen −: anterior",
+  "de": "Lauter: weiter · Leiser: zurück",
+  "it": "Volume +: successiva · Volume −: precedente"
+ },
+ "Volume multimédia": {
+  "en": "Media volume",
+  "es": "Volumen multimedia",
+  "de": "Medienlautstärke",
+  "it": "Volume multimediale"
+ },
+ "Vous avez la dernière version.": {
+  "en": "You have the latest version.",
+  "es": "Tiene la última versión.",
+  "de": "Sie haben die neueste Version.",
+  "it": "Hai l'ultima versione."
+ },
+ "Vu": {
+  "en": "Seen",
+  "es": "Visto",
+  "de": "Zuletzt gesehen",
+  "it": "Visto"
+ },
+ "Vérification du pare-feu Windows…": {
+  "en": "Checking Windows Firewall…",
+  "es": "Comprobando el Firewall de Windows…",
+  "de": "Windows-Firewall wird geprüft…",
+  "it": "Verifica di Windows Firewall…"
+ },
+ "Vérification du pilote…": {
+  "en": "Checking the driver…",
+  "es": "Comprobando el controlador…",
+  "de": "Treiber wird geprüft…",
+  "it": "Verifica del driver…"
+ },
+ "Vérification impossible : {erreur}": {
+  "en": "Could not check: {erreur}",
+  "es": "No se pudo comprobar: {erreur}",
+  "de": "Prüfung nicht möglich: {erreur}",
+  "it": "Verifica non riuscita: {erreur}"
+ },
+ "Windows refuse les pilotes non signés par Microsoft. Activez d'abord le mode « signature de test » (bouton ci-dessous), puis redémarrez.": {
+  "en": "Windows refuses drivers not signed by Microsoft. First turn on \"test signing\" mode (button below), then restart.",
+  "es": "Windows rechaza los controladores no firmados por Microsoft. Active primero el modo «firma de prueba» (botón de abajo) y reinicie.",
+  "de": "Windows lehnt nicht von Microsoft signierte Treiber ab. Aktivieren Sie zuerst den Modus „Testsignatur“ (Schaltfläche unten) und starten Sie dann neu.",
+  "it": "Windows rifiuta i driver non firmati da Microsoft. Attiva prima la modalità «firma di test» (pulsante qui sotto), poi riavvia."
+ },
+ "acceptez « Autoriser le débogage USB » sur le téléphone": {
+  "en": "accept \"Allow USB debugging\" on the phone",
+  "es": "acepte «Permitir depuración USB» en el teléfono",
+  "de": "bestätigen Sie „USB-Debugging zulassen“ auf dem Telefon",
+  "it": "accetta «Consenti debug USB» sul telefono"
+ },
+ "activer la signature de test": {
+  "en": "turn on test signing",
+  "es": "activar la firma de prueba",
+  "de": "Testsignatur aktivieren",
+  "it": "attiva la firma di test"
+ },
+ "adb absent de l'archive téléchargée": {
+  "en": "adb missing from the downloaded archive",
+  "es": "adb no está en el archivo descargado",
+  "de": "adb fehlt im heruntergeladenen Archiv",
+  "it": "adb assente dall'archivio scaricato"
+ },
+ "adb introuvable": {
+  "en": "adb not found",
+  "es": "adb no encontrado",
+  "de": "adb nicht gefunden",
+  "it": "adb non trovato"
+ },
+ "adb trouvé. Aucun téléphone branché en USB.": {
+  "en": "adb found. No phone plugged in over USB.",
+  "es": "adb encontrado. Ningún teléfono conectado por USB.",
+  "de": "adb gefunden. Kein Telefon per USB angeschlossen.",
+  "it": "adb trovato. Nessun telefono collegato via USB."
+ },
+ "adresse invalide": {
+  "en": "invalid address",
+  "es": "dirección no válida",
+  "de": "ungültige Adresse",
+  "it": "indirizzo non valido"
+ },
+ "appareil inconnu": {
+  "en": "unknown device",
+  "es": "dispositivo desconocido",
+  "de": "unbekanntes Gerät",
+  "it": "dispositivo sconosciuto"
+ },
+ "appareil inconnu refusé": {
+  "en": "unknown device refused",
+  "es": "dispositivo desconocido rechazado",
+  "de": "unbekanntes Gerät abgelehnt",
+  "it": "dispositivo sconosciuto rifiutato"
+ },
+ "appareil non connecté": {
+  "en": "device not connected",
+  "es": "dispositivo no conectado",
+  "de": "Gerät nicht verbunden",
+  "it": "dispositivo non connesso"
+ },
+ "association : {erreur}": {
+  "en": "pairing: {erreur}",
+  "es": "vinculación: {erreur}",
+  "de": "Kopplung: {erreur}",
+  "it": "associazione: {erreur}"
+ },
+ "aucun encodeur H.264 disponible": {
+  "en": "no H.264 encoder available",
+  "es": "ningún codificador H.264 disponible",
+  "de": "kein H.264-Encoder verfügbar",
+  "it": "nessun codificatore H.264 disponibile"
+ },
+ "aucune association en cours": {
+  "en": "no pairing in progress",
+  "es": "ninguna vinculación en curso",
+  "de": "keine Kopplung im Gange",
+  "it": "nessuna associazione in corso"
+ },
+ "chemin refusé : {chemin}": {
+  "en": "path refused: {chemin}",
+  "es": "ruta rechazada: {chemin}",
+  "de": "Pfad abgelehnt: {chemin}",
+  "it": "percorso rifiutato: {chemin}"
+ },
+ "code expiré": {
+  "en": "code expired",
+  "es": "código caducado",
+  "de": "Code abgelaufen",
+  "it": "codice scaduto"
+ },
+ "connexion fermée par le pair": {
+  "en": "connection closed by the other device",
+  "es": "conexión cerrada por el otro dispositivo",
+  "de": "Verbindung vom anderen Gerät geschlossen",
+  "it": "connessione chiusa dall'altro dispositivo"
+ },
+ "degrés Celsius": {
+  "en": "degrees Celsius",
+  "es": "grados Celsius",
+  "de": "Grad Celsius",
+  "it": "gradi Celsius"
+ },
+ "délai dépassé": {
+  "en": "timed out",
+  "es": "tiempo agotado",
+  "de": "Zeitüberschreitung",
+  "it": "tempo scaduto"
+ },
+ "empreinte SHA-256 différente : fichier corrompu": {
+  "en": "SHA-256 checksum mismatch: corrupted file",
+  "es": "huella SHA-256 diferente: archivo dañado",
+  "de": "SHA-256-Prüfsumme stimmt nicht: beschädigte Datei",
+  "it": "impronta SHA-256 diversa: file danneggiato"
+ },
+ "et {n} autres": {
+  "en": "and {n} more",
+  "es": "y {n} más",
+  "de": "und {n} weitere",
+  "it": "e altri {n}"
+ },
+ "format de code ou de QR invalide": {
+  "en": "invalid code or QR format",
+  "es": "formato de código o QR no válido",
+  "de": "ungültiges Code- oder QR-Format",
+  "it": "formato di codice o QR non valido"
+ },
+ "images JPEG": {
+  "en": "JPEG images",
+  "es": "imágenes JPEG",
+  "de": "JPEG-Bilder",
+  "it": "immagini JPEG"
+ },
+ "images/s": {
+  "en": "fps",
+  "es": "imágenes/s",
+  "de": "Bilder/s",
+  "it": "fps"
+ },
+ "inconnue": {
+  "en": "unknown",
+  "es": "desconocida",
+  "de": "unbekannt",
+  "it": "sconosciuta"
+ },
+ "installation des outils…": {
+  "en": "installing tools…",
+  "es": "instalando herramientas…",
+  "de": "Tools werden installiert…",
+  "it": "installazione degli strumenti…"
+ },
+ "installer les outils USB": {
+  "en": "install the USB tools",
+  "es": "instalar las herramientas USB",
+  "de": "USB-Tools installieren",
+  "it": "installa gli strumenti USB"
+ },
+ "jamais": {
+  "en": "never",
+  "es": "nunca",
+  "de": "nie",
+  "it": "mai"
+ },
+ "l'appareil ne correspond pas à la clé attendue": {
+  "en": "the device doesn't match the expected key",
+  "es": "el dispositivo no coincide con la clave esperada",
+  "de": "das Gerät passt nicht zum erwarteten Schlüssel",
+  "it": "il dispositivo non corrisponde alla chiave prevista"
+ },
+ "le fichier dépasse la taille annoncée": {
+  "en": "the file exceeds the announced size",
+  "es": "el archivo supera el tamaño anunciado",
+  "de": "die Datei überschreitet die angekündigte Größe",
+  "it": "il file supera la dimensione annunciata"
+ },
+ "le fichier source a changé pendant l'envoi": {
+  "en": "the source file changed during sending",
+  "es": "el archivo de origen cambió durante el envío",
+  "de": "die Quelldatei hat sich während des Sendens geändert",
+  "it": "il file di origine è cambiato durante l'invio"
+ },
+ "le téléphone": {
+  "en": "the phone",
+  "es": "el teléfono",
+  "de": "das Telefon",
+  "it": "il telefono"
+ },
+ "liaison USB active": {
+  "en": "USB connection active",
+  "es": "conexión USB activa",
+  "de": "USB-Verbindung aktiv",
+  "it": "collegamento USB attivo"
+ },
+ "maintenant": {
+  "en": "now",
+  "es": "ahora",
+  "de": "jetzt",
+  "it": "ora"
+ },
+ "opération impossible dans l'état actuel": {
+  "en": "operation not possible in the current state",
+  "es": "operación imposible en el estado actual",
+  "de": "Vorgang im aktuellen Zustand nicht möglich",
+  "it": "operazione impossibile nello stato attuale"
+ },
+ "prêt": {
+  "en": "ready",
+  "es": "listo",
+  "de": "bereit",
+  "it": "pronto"
+ },
+ "raison inconnue": {
+  "en": "unknown reason",
+  "es": "motivo desconocido",
+  "de": "unbekannter Grund",
+  "it": "motivo sconosciuto"
+ },
+ "reste {duree}": {
+  "en": "{duree} left",
+  "es": "quedan {duree}",
+  "de": "noch {duree}",
+  "it": "{duree} rimanenti"
+ },
+ "reste {n} s": {
+  "en": "{n} s left",
+  "es": "quedan {n} s",
+  "de": "noch {n} s",
+  "it": "{n} s rimanenti"
+ },
+ "sur {total}": {
+  "en": "of {total}",
+  "es": "de {total}",
+  "de": "von {total}",
+  "it": "di {total}"
+ },
+ "transfert inconnu": {
+  "en": "unknown transfer",
+  "es": "transferencia desconocida",
+  "de": "unbekannte Übertragung",
+  "it": "trasferimento sconosciuto"
+ },
+ "trop d'essais, recommencez l'association": {
+  "en": "too many attempts, start pairing again",
+  "es": "demasiados intentos, vuelva a empezar la vinculación",
+  "de": "zu viele Versuche, starten Sie die Kopplung neu",
+  "it": "troppi tentativi, ricomincia l'associazione"
+ },
+ "trop de fichiers": {
+  "en": "too many files",
+  "es": "demasiados archivos",
+  "de": "zu viele Dateien",
+  "it": "troppi file"
+ },
+ "vidéo H.264": {
+  "en": "H.264 video",
+  "es": "vídeo H.264",
+  "de": "H.264-Video",
+  "it": "video H.264"
+ },
+ "votre PC": {
+  "en": "your PC",
+  "es": "su PC",
+  "de": "Ihr PC",
+  "it": "il tuo PC"
+ },
+ "winget n'a pas pu installer le pilote : {erreur}": {
+  "en": "winget could not install the driver: {erreur}",
+  "es": "winget no pudo instalar el controlador: {erreur}",
+  "de": "winget konnte den Treiber nicht installieren: {erreur}",
+  "it": "winget non è riuscito a installare il driver: {erreur}"
+ },
+ "{fait} sur {total}": {
+  "en": "{fait} of {total}",
+  "es": "{fait} de {total}",
+  "de": "{fait} von {total}",
+  "it": "{fait} di {total}"
+ },
+ "{libre} sur {total}": {
+  "en": "{libre} of {total}",
+  "es": "{libre} de {total}",
+  "de": "{libre} von {total}",
+  "it": "{libre} di {total}"
+ },
+ "{nom} est associé": {
+  "en": "{nom} is paired",
+  "es": "{nom} está vinculado",
+  "de": "{nom} ist gekoppelt",
+  "it": "{nom} è associato"
+ },
+ "{nom} n'est pas connecté. Ouvrez NOTHING CONNECT sur le PC, sur le même Wi-Fi ou par câble.": {
+  "en": "{nom} is not connected. Open NOTHING CONNECT on the PC, on the same Wi-Fi or over a cable.",
+  "es": "{nom} no está conectado. Abra NOTHING CONNECT en el PC, en la misma red Wi-Fi o por cable.",
+  "de": "{nom} ist nicht verbunden. Öffnen Sie NOTHING CONNECT auf dem PC, im selben WLAN oder per Kabel.",
+  "it": "{nom} non è connesso. Apri NOTHING CONNECT sul PC, sulla stessa rete Wi-Fi o via cavo."
+ },
+ "{nom} veut afficher l'écran du téléphone": {
+  "en": "{nom} wants to show the phone's screen",
+  "es": "{nom} quiere mostrar la pantalla del teléfono",
+  "de": "{nom} möchte den Bildschirm des Telefons anzeigen",
+  "it": "{nom} vuole mostrare lo schermo del telefono"
+ },
+ "{nom} veut diffuser le son du téléphone": {
+  "en": "{nom} wants to stream the phone's sound",
+  "es": "{nom} quiere transmitir el sonido del teléfono",
+  "de": "{nom} möchte den Ton des Telefons übertragen",
+  "it": "{nom} vuole trasmettere l'audio del telefono"
+ },
+ "{nom} veut utiliser ce téléphone comme écran": {
+  "en": "{nom} wants to use this phone as a display",
+  "es": "{nom} quiere usar este teléfono como pantalla",
+  "de": "{nom} möchte dieses Telefon als Bildschirm verwenden",
+  "it": "{nom} vuole usare questo telefono come schermo"
+ },
+ "{nom} veut vous envoyer un fichier": {
+  "en": "{nom} wants to send you a file",
+  "es": "{nom} quiere enviarle un archivo",
+  "de": "{nom} möchte Ihnen eine Datei senden",
+  "it": "{nom} vuole inviarti un file"
+ },
+ "{nom} veut vous envoyer {fichier}": {
+  "en": "{nom} wants to send you {fichier}",
+  "es": "{nom} quiere enviarle {fichier}",
+  "de": "{nom} möchte Ihnen {fichier} senden",
+  "it": "{nom} vuole inviarti {fichier}"
+ },
+ "{nom} veut vous envoyer {n} fichiers": {
+  "en": "{nom} wants to send you {n} files",
+  "es": "{nom} quiere enviarle {n} archivos",
+  "de": "{nom} möchte Ihnen {n} Dateien senden",
+  "it": "{nom} vuole inviarti {n} file"
+ },
+ "{n} fichiers": {
+  "en": "{n} files",
+  "es": "{n} archivos",
+  "de": "{n} Dateien",
+  "it": "{n} file"
+ },
+ "{n} i/s": {
+  "en": "{n} fps",
+  "es": "{n} img/s",
+  "de": "{n} fps",
+  "it": "{n} fps"
+ },
+ "{n} notifications": {
+  "en": "{n} notifications",
+  "es": "{n} notificaciones",
+  "de": "{n} Benachrichtigungen",
+  "it": "{n} notifiche"
+ },
+ "{n} notifications conservées (limite : {limite}).": {
+  "en": "{n} notifications kept (limit: {limite}).",
+  "es": "{n} notificaciones conservadas (límite: {limite}).",
+  "de": "{n} Benachrichtigungen gespeichert (Limit: {limite}).",
+  "it": "{n} notifiche conservate (limite: {limite})."
+ },
+ "{n} élément(s) envoyé(s) à {nom}": {
+  "en": "{n} item(s) sent to {nom}",
+  "es": "{n} elemento(s) enviado(s) a {nom}",
+  "de": "{n} Element(e) an {nom} gesendet",
+  "it": "{n} elemento/i inviato/i a {nom}"
+ },
+ "{raccourci} envoie au téléphone ce que vous avez copié.": {
+  "en": "{raccourci} sends what you copied to the phone.",
+  "es": "{raccourci} envía al teléfono lo que ha copiado.",
+  "de": "{raccourci} sendet das Kopierte an das Telefon.",
+  "it": "{raccourci} invia al telefono ciò che hai copiato."
+ },
+ "{raccourci} est déjà utilisé par une autre application : choisissez-en un autre.": {
+  "en": "{raccourci} is already used by another app: choose a different one.",
+  "es": "{raccourci} ya lo usa otra aplicación: elija otro.",
+  "de": "{raccourci} wird bereits von einer anderen App verwendet: Wählen Sie ein anderes.",
+  "it": "{raccourci} è già usato da un'altra app: scegline un altro."
+ },
+ "{taille}, enregistrés dans Téléchargements/NOTHING CONNECT": {
+  "en": "{taille}, saved to Downloads/NOTHING CONNECT",
+  "es": "{taille}, guardados en Descargas/NOTHING CONNECT",
+  "de": "{taille}, gespeichert unter Downloads/NOTHING CONNECT",
+  "it": "{taille}, salvati in Download/NOTHING CONNECT"
+ },
+ "{unite} sur {total}": {
+  "en": "{unite} of {total}",
+  "es": "{unite} de {total}",
+  "de": "{unite} von {total}",
+  "it": "{unite} di {total}"
+ },
+ "À accepter": {
+  "en": "To accept",
+  "es": "Por aceptar",
+  "de": "Anzunehmen",
+  "it": "Da accettare"
+ },
+ "Échec": {
+  "en": "Failed",
+  "es": "Fallido",
+  "de": "Fehlgeschlagen",
+  "it": "Non riuscito"
+ },
+ "Échec : {raison}. La version actuelle reste installée.": {
+  "en": "Failed: {raison}. The current version stays installed.",
+  "es": "Error: {raison}. La versión actual sigue instalada.",
+  "de": "Fehlgeschlagen: {raison}. Die aktuelle Version bleibt installiert.",
+  "it": "Non riuscito: {raison}. La versione attuale resta installata."
+ },
+ "Économie": {
+  "en": "Saver",
+  "es": "Ahorro",
+  "de": "Sparsam",
+  "it": "Risparmio"
+ },
+ "Économique": {
+  "en": "Economy",
+  "es": "Económico",
+  "de": "Sparsam",
+  "it": "Economico"
+ },
+ "Économiser": {
+  "en": "Save power",
+  "es": "Ahorrar",
+  "de": "Energie sparen",
+  "it": "Risparmia"
+ },
+ "Écouter sur le PC": {
+  "en": "Listen on the PC",
+  "es": "Escuchar en el PC",
+  "de": "Auf dem PC anhören",
+  "it": "Ascolta sul PC"
+ },
+ "Écran du téléphone": {
+  "en": "Phone screen",
+  "es": "Pantalla del teléfono",
+  "de": "Telefonbildschirm",
+  "it": "Schermo del telefono"
+ },
+ "Écran et son partagés": {
+  "en": "Screen and sound shared",
+  "es": "Pantalla y sonido compartidos",
+  "de": "Bildschirm und Ton geteilt",
+  "it": "Schermo e audio condivisi"
+ },
+ "Écran noir": {
+  "en": "Black screen",
+  "es": "Pantalla negra",
+  "de": "Schwarzer Bildschirm",
+  "it": "Schermo nero"
+ },
+ "Écran partagé avec le PC": {
+  "en": "Screen shared with the PC",
+  "es": "Pantalla compartida con el PC",
+  "de": "Bildschirm mit dem PC geteilt",
+  "it": "Schermo condiviso con il PC"
+ },
+ "Écran étendu": {
+  "en": "Extended display",
+  "es": "Pantalla extendida",
+  "de": "Erweiterter Bildschirm",
+  "it": "Schermo esteso"
+ },
+ "Écran étendu de {nom}": {
+  "en": "Extended display of {nom}",
+  "es": "Pantalla extendida de {nom}",
+  "de": "Erweiterter Bildschirm von {nom}",
+  "it": "Schermo esteso di {nom}"
+ },
+ "Écran étendu de {nom} ouvert": {
+  "en": "Extended display of {nom} open",
+  "es": "Pantalla extendida de {nom} abierta",
+  "de": "Erweiterter Bildschirm von {nom} geöffnet",
+  "it": "Schermo esteso di {nom} aperto"
+ },
+ "Écran, son et presse-papiers": {
+  "en": "Screen, sound and clipboard",
+  "es": "Pantalla, sonido y portapapeles",
+  "de": "Bildschirm, Ton und Zwischenablage",
+  "it": "Schermo, audio e appunti"
+ },
+ "Écrivez une réponse d'abord.": {
+  "en": "Write a reply first.",
+  "es": "Escriba primero una respuesta.",
+  "de": "Schreiben Sie zuerst eine Antwort.",
+  "it": "Scrivi prima una risposta."
+ },
+ "Équilibré": {
+  "en": "Balanced",
+  "es": "Equilibrada",
+  "de": "Ausgewogen",
+  "it": "Bilanciata"
+ },
+ "Étapes": {
+  "en": "Steps",
+  "es": "Pasos",
+  "de": "Schritte",
+  "it": "Passaggi"
+ },
+ "État": {
+  "en": "Status",
+  "es": "Estado",
+  "de": "Status",
+  "it": "Stato"
+ },
+ "à l'instant": {
+  "en": "just now",
+  "es": "ahora mismo",
+  "de": "gerade eben",
+  "it": "proprio ora"
+ }
+}

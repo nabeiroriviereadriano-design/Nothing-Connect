@@ -1,5 +1,8 @@
 package io.github.nabeiroriviereadriano.nothingconnect.stream
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+import io.github.nabeiroriviereadriano.nothingconnect.core.trPc
+
 import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.PendingIntent
@@ -67,7 +70,7 @@ class MirrorService : Service() {
             if (id != Display.DEFAULT_DISPLAY || !running || !video) return
             val (w, h, _) = targetSize()
             // Rotation : on recrée l'encodeur à la nouvelle taille (même affichage virtuel).
-            if (w != width || h != height) handler.post { runCatching { startEncoder() }.onFailure { fail("Encodage impossible : ${it.message}") } }
+            if (w != width || h != height) handler.post { runCatching { startEncoder() }.onFailure { fail(trPc("Encodage impossible") + " : ${it.message}") } }
         }
     }
 
@@ -75,7 +78,7 @@ class MirrorService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
-            stopAll(notifyPc = true, reason = "Arrêté sur le téléphone")
+            stopAll(notifyPc = true, reason = trPc("Arrêté sur le téléphone"))
             return START_NOT_STICKY
         }
         val data = intent?.let { if (Build.VERSION.SDK_INT >= 33) it.getParcelableExtra(EXTRA_DATA, Intent::class.java) else @Suppress("DEPRECATION") it.getParcelableExtra(EXTRA_DATA) }
@@ -94,12 +97,12 @@ class MirrorService : Service() {
         // Android 14+ : le service doit être au premier plan (type mediaProjection) avant d'obtenir la projection.
         ServiceCompat.startForeground(this, Notifs.ID_MIRROR, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
         val mp = runCatching { getSystemService(MediaProjectionManager::class.java).getMediaProjection(intent.getIntExtra(EXTRA_RESULT, 0), data) }.getOrNull()
-        if (mp == null) { fail("Autorisation de diffusion invalide"); return START_NOT_STICKY }
+        if (mp == null) { fail(trPc("Autorisation de diffusion invalide")); return START_NOT_STICKY }
         projection = mp
         mp.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() {
                 // Ignoré si cette projection a déjà été remplacée par une nouvelle demande.
-                handler.post { if (projection === mp) stopAll(notifyPc = true, reason = "Diffusion arrêtée sur le téléphone") }
+                handler.post { if (projection === mp) stopAll(notifyPc = true, reason = trPc("Diffusion arrêtée sur le téléphone")) }
             }
         }, handler)
         running = true
@@ -112,10 +115,10 @@ class MirrorService : Service() {
                     startEncoder()
                 }
                 if (audio) startAudio()
-                if (!video && !audio) fail("Autorisation d'enregistrer le son refusée")
+                if (!video && !audio) fail(trPc("Autorisation d'enregistrer le son refusée"))
             } catch (e: Exception) {
                 Log.w(TAG, "démarrage", e)
-                fail("Diffusion impossible : ${e.message}")
+                fail(trPc("Diffusion impossible") + " : ${e.message}")
             }
         }
         return START_NOT_STICKY
@@ -125,10 +128,10 @@ class MirrorService : Service() {
         val stop = PendingIntent.getService(this, 1, Intent(this, MirrorService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, Notifs.CH_STREAM)
             .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle(if (video) "Écran partagé avec le PC" else "Son partagé avec le PC")
-            .setContentText("Touchez Arrêter pour couper la diffusion.")
+            .setContentTitle(if (video) tr("Écran partagé avec le PC") else tr("Son partagé avec le PC"))
+            .setContentText(tr("Touchez Arrêter pour couper la diffusion."))
             .setOngoing(true)
-            .addAction(0, "Arrêter", stop)
+            .addAction(0, tr("Arrêter"), stop)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }
@@ -182,7 +185,7 @@ class MirrorService : Service() {
             created = runCatching { createCodec(w, h) }.getOrNull()
             if (created != null) break
         }
-        val (c, s) = created ?: throw IllegalStateException("aucun encodeur H.264 disponible")
+        val (c, s) = created ?: throw IllegalStateException(trPc("aucun encodeur H.264 disponible"))
         val old = codec
         val oldSurface = inputSurface
         codec = c
@@ -272,7 +275,7 @@ class MirrorService : Service() {
         val rec = AudioRecord.Builder().setAudioFormat(format).setBufferSizeInBytes(max(min, CHUNK * 8)).setAudioPlaybackCaptureConfig(cfg).build()
         if (rec.state != AudioRecord.STATE_INITIALIZED) {
             rec.release()
-            Core.send(peer, Streams.stopMessage("phone_audio", "Capture du son indisponible sur ce téléphone"))
+            Core.send(peer, Streams.stopMessage("phone_audio", trPc("Capture du son indisponible sur ce téléphone")))
             return
         }
         record = rec

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t, tx } from "../lib/i18n.svelte";
   import { onMount } from "svelte";
   import { listen } from "@tauri-apps/api/event";
   import { confirm } from "@tauri-apps/plugin-dialog";
@@ -14,15 +15,15 @@
   let fpsOptions = $derived.by(() => {
     const o: { value: number; label: string; hint?: string }[] = [{ value: 30, label: "30" }, { value: 60, label: "60" }];
     if (hz && hz > 90) o.push({ value: 90, label: "90" });
-    o.push({ value: 0, label: hz && hz > 60 ? `Max (${hz} Hz)` : "Max du téléphone", hint: "Fréquence maximale de l'écran du téléphone" });
+    o.push({ value: 0, label: hz && hz > 60 ? t("Max ({hz} Hz)", { hz }) : t("Max du téléphone"), hint: t("Fréquence maximale de l'écran du téléphone") });
     return o;
   });
   let canStart = $derived(app.online && app.has("extended_display") && !!st?.installed);
 
   async function enableTestSigning() {
     const ok = await confirm(
-      "Le mode « signature de test » permet à Windows de charger un pilote qui n'est pas signé par Microsoft. Il affiche « Mode test » en bas de l'écran et demande un redémarrage. Avec le démarrage sécurisé (Secure Boot), il faut d'abord le désactiver dans le BIOS. Continuer ?",
-      { title: "Activer la signature de test", kind: "warning", okLabel: "Activer", cancelLabel: "Annuler" },
+      t("Le mode « signature de test » permet à Windows de charger un pilote qui n'est pas signé par Microsoft. Il affiche « Mode test » en bas de l'écran et demande un redémarrage. Avec le démarrage sécurisé (Secure Boot), il faut d'abord le désactiver dans le BIOS. Continuer ?"),
+      { title: t("Activer la signature de test"), kind: "warning", okLabel: t("Activer"), cancelLabel: t("Annuler") },
     );
     if (ok) await display.setup("enable-testsigning");
   }
@@ -31,7 +32,7 @@
     const unwatch = display.watch();
     const un = listen<string>("nc-display-error", (e) => {
       display.starting = false;
-      app.toast(e.payload, "error");
+      app.toast(tx(e.payload), "error");
     });
     return () => {
       unwatch();
@@ -44,104 +45,104 @@
   <header>
     <span class="glyph"><Icon name="monitor" size={22} /></span>
     <div class="title">
-      <h2 id="ext-title">Écran étendu</h2>
+      <h2 id="ext-title">{t("Écran étendu")}</h2>
       <p class="muted small">
-        {#if display.active}Le téléphone est un écran de Windows. Touchez-le pour cliquer et glisser.
-        {:else if display.starting}Acceptez l'ouverture sur le téléphone…
-        {:else}Le téléphone devient un second écran, à placer dans Paramètres › Système › Écran.{/if}
+        {#if display.active}{t("Le téléphone est un écran de Windows. Touchez-le pour cliquer et glisser.")}
+        {:else if display.starting}{t("Acceptez l'ouverture sur le téléphone…")}
+        {:else}{t("Le téléphone devient un second écran, à placer dans Paramètres › Système › Écran.")}{/if}
       </p>
     </div>
     {#if st?.supported && st.installed}
       {#if display.active}
-        <button class="danger big" onclick={() => display.stop()}>Débrancher</button>
+        <button class="danger big" onclick={() => display.stop()}>{t("Débrancher")}</button>
       {:else}
         <button class="primary big" disabled={!canStart || display.starting} onclick={() => display.start()}>
-          {display.starting ? "Ouverture…" : "Brancher l'écran"}
+          {display.starting ? t("Ouverture…") : t("Brancher l'écran")}
         </button>
       {/if}
     {/if}
   </header>
 
   {#if !st}
-    <p class="muted small">Vérification du pilote…</p>
+    <p class="muted small">{t("Vérification du pilote…")}</p>
   {:else if !st.supported}
-    <p class="muted small">Disponible uniquement sous Windows.</p>
+    <p class="muted small">{t("Disponible uniquement sous Windows.")}</p>
   {:else if !st.installed}
     <div class="driver">
-      <p>Un pilote d'écran virtuel est nécessaire, une seule fois.</p>
+      <p>{t("Un pilote d'écran virtuel est nécessaire, une seule fois.")}</p>
       <div class="row wrap">
         {#if st.setup_available}
-          <button class="primary" disabled={display.busy} onclick={() => display.setup("install")}>{display.busy ? "Installation…" : "Installer le pilote NOTHING CONNECT"}</button>
+          <button class="primary" disabled={display.busy} onclick={() => display.setup("install")}>{display.busy ? t("Installation…") : t("Installer le pilote NOTHING CONNECT")}</button>
         {/if}
-        <button disabled={display.busy} onclick={() => display.setup("install-vdd")}>Installer Virtual Display Driver</button>
+        <button disabled={display.busy} onclick={() => display.setup("install-vdd")}>{t("Installer Virtual Display Driver")}</button>
       </div>
-      <p class="muted small">Le pilote intégré s'installe sans mode test avec son propre certificat ; Windows demande une autorisation. Virtual Display Driver (libre, signé) est l'alternative si Windows refuse le premier.</p>
+      <p class="muted small">{t("Le pilote intégré s'installe sans mode test avec son propre certificat ; Windows demande une autorisation. Virtual Display Driver (libre, signé) est l'alternative si Windows refuse le premier.")}</p>
       {#if display.ownFailed && !st.testsigning}
-        <p class="muted small">Ce PC refuse le pilote intégré. Dernier recours : <button class="link" onclick={enableTestSigning}>activer la signature de test</button>.</p>
+        <p class="muted small">{t("Ce PC refuse le pilote intégré. Dernier recours :")} <button class="link" onclick={enableTestSigning}>{t("activer la signature de test")}</button>.</p>
       {/if}
-      {#if display.needReboot}<p class="warn small">Redémarrez le PC pour terminer l'installation.</p>{/if}
+      {#if display.needReboot}<p class="warn small">{t("Redémarrez le PC pour terminer l'installation.")}</p>{/if}
     </div>
   {:else}
     {#if display.active}
       <div class="stats" aria-live="polite">
-        <div><span class="dot n">{st.fps}</span><span class="muted small">images/s</span></div>
+        <div><span class="dot n">{st.fps}</span><span class="muted small">{t("images/s")}</span></div>
         <div><span class="dot n">{st.refresh_hz || "—"}</span><span class="muted small">Hz</span></div>
         <div><span class="dot n">{(st.kbps / 1000).toFixed(st.kbps < 10000 ? 1 : 0)}</span><span class="muted small">Mb/s</span></div>
-        <div><span class="dot n res">{st.width}×{st.height}</span><span class="muted small">{st.codec === "h264" ? (st.encoder ?? "vidéo H.264") : "images JPEG"}, {app.name(st.active_peer!)}</span></div>
+        <div><span class="dot n res">{st.width}×{st.height}</span><span class="muted small">{st.codec === "h264" ? (st.encoder ?? t("vidéo H.264")) : t("images JPEG")}, {app.name(st.active_peer!)}</span></div>
       </div>
       {#if st.paused}
-        <p class="muted small">En pause : le téléphone affiche une autre appli. Touchez la notification « Écran étendu » sur le téléphone pour reprendre.</p>
+        <p class="muted small">{t("En pause : le téléphone affiche une autre appli. Touchez la notification « Écran étendu » sur le téléphone pour reprendre.")}</p>
       {:else if st.power_save}
-        <p class="muted small">Mode économie : batterie du téléphone faible, 30 images/s et qualité réduite jusqu'à la recharge.</p>
+        <p class="muted small">{t("Mode économie : batterie du téléphone faible, 30 images/s et qualité réduite jusqu'à la recharge.")}</p>
       {/if}
     {:else if !app.has("extended_display") && app.device}
-      <p class="muted small">Mettez à jour l'application Android pour utiliser l'écran étendu.</p>
+      <p class="muted small">{t("Mettez à jour l'application Android pour utiliser l'écran étendu.")}</p>
     {/if}
 
     <div class="settings">
-      <Segmented label="Définition" value={p.scale} onchange={(v) => display.change("scale", v)} options={[
-        { value: 0.5, label: "50 %", hint: "Le plus fluide" },
-        { value: 0.75, label: "75 %", hint: "Équilibré" },
-        { value: 1, label: "100 %", hint: "Définition native du téléphone" },
+      <Segmented label={t("Définition")} value={p.scale} onchange={(v) => display.change("scale", v)} options={[
+        { value: 0.5, label: "50 %", hint: t("Le plus fluide") },
+        { value: 0.75, label: "75 %", hint: t("Équilibré") },
+        { value: 1, label: "100 %", hint: t("Définition native du téléphone") },
       ]} />
-      <Segmented label="Qualité" value={p.quality} onchange={(v) => display.change("quality", v)} options={[
-        { value: 45, label: "Économie" },
-        { value: 70, label: "Standard" },
-        { value: 85, label: "Haute" },
-        { value: 95, label: "Max" },
+      <Segmented label={t("Qualité")} value={p.quality} onchange={(v) => display.change("quality", v)} options={[
+        { value: 45, label: t("Économie") },
+        { value: 70, label: t("Standard") },
+        { value: 85, label: t("Haute") },
+        { value: 95, label: t("Max") },
       ]} />
-      <Segmented label="Images par seconde" value={p.fps} onchange={(v) => display.change("fps", v)} options={fpsOptions} />
-      <Segmented label="Orientation" value={p.portrait} onchange={(v) => display.change("portrait", v)} options={[
-        { value: false, label: "Paysage" },
-        { value: true, label: "Portrait" },
+      <Segmented label={t("Images par seconde")} value={p.fps} onchange={(v) => display.change("fps", v)} options={fpsOptions} />
+      <Segmented label={t("Orientation")} value={p.portrait} onchange={(v) => display.change("portrait", v)} options={[
+        { value: false, label: t("Paysage") },
+        { value: true, label: t("Portrait") },
       ]} />
-      <Segmented label="Encodage" value={p.gpu} onchange={(v) => display.change("gpu", v)} options={[
-        { value: true, label: "Carte graphique", hint: "NVIDIA, AMD ou Intel : plus rapide, presque sans charge pour le processeur" },
-        { value: false, label: "Processeur", hint: "Si l'image est abîmée avec la carte graphique" },
+      <Segmented label={t("Encodage")} value={p.gpu} onchange={(v) => display.change("gpu", v)} options={[
+        { value: true, label: t("Carte graphique"), hint: t("NVIDIA, AMD ou Intel : plus rapide, presque sans charge pour le processeur") },
+        { value: false, label: t("Processeur"), hint: t("Si l'image est abîmée avec la carte graphique") },
       ]} />
-      <Segmented label="Toucher" value={p.touch} onchange={(v) => display.change("touch", v)} options={[
-        { value: true, label: "Tactile", hint: "Comme un écran tactile : défiler, zoomer, appui long, gestes à 3 et 4 doigts" },
-        { value: false, label: "Souris", hint: "Un doigt déplace et clique comme une souris" },
+      <Segmented label={t("Toucher")} value={p.touch} onchange={(v) => display.change("touch", v)} options={[
+        { value: true, label: t("Tactile"), hint: t("Comme un écran tactile : défiler, zoomer, appui long, gestes à 3 et 4 doigts") },
+        { value: false, label: t("Souris"), hint: t("Un doigt déplace et clique comme une souris") },
       ]} />
-      <Segmented label="Batterie faible" value={p.eco} onchange={(v) => display.change("eco", v)} options={[
-        { value: true, label: "Économiser", hint: "Sous 20 % hors charge : 30 images/s et qualité réduite, retour à la normale à 25 % ou en charge" },
-        { value: false, label: "Garder la qualité" },
+      <Segmented label={t("Batterie faible")} value={p.eco} onchange={(v) => display.change("eco", v)} options={[
+        { value: true, label: t("Économiser"), hint: t("Sous 20 % hors charge : 30 images/s et qualité réduite, retour à la normale à 25 % ou en charge") },
+        { value: false, label: t("Garder la qualité") },
       ]} />
     </div>
     {#if p.touch}
       <details class="help">
-        <summary class="small">Gestes sur le téléphone</summary>
+        <summary class="small">{t("Gestes sur le téléphone")}</summary>
         <ul class="small muted">
-          <li>Glisser : défiler. Pincer : zoomer. Appui long : clic droit.</li>
-          <li>3 doigts vers le haut : vue des tâches. Vers le bas : bureau.</li>
-          <li>3 doigts à gauche ou à droite : application suivante ou précédente. 4 doigts : bureau virtuel.</li>
-          <li>Retour d'Android : page précédente. Bouton flottant : clavier du téléphone, clavier de Windows, débrancher.</li>
+          <li>{t("Glisser : défiler. Pincer : zoomer. Appui long : clic droit.")}</li>
+          <li>{t("3 doigts vers le haut : vue des tâches. Vers le bas : bureau.")}</li>
+          <li>{t("3 doigts à gauche ou à droite : application suivante ou précédente. 4 doigts : bureau virtuel.")}</li>
+          <li>{t("Retour d'Android : page précédente. Bouton flottant : clavier du téléphone, clavier de Windows, débrancher.")}</li>
         </ul>
       </details>
     {/if}
     <p class="muted small foot">
-      <span>Réglages enregistrés automatiquement.{#if display.active}{" "}Qualité et images/s s'appliquent tout de suite ; définition et orientation au prochain branchement.{/if}</span>
-      {#if st.backend === "nothing-connect"}<button class="link" disabled={display.busy || display.active} onclick={() => display.setup("uninstall")}>Retirer le pilote</button>{/if}
+      <span>{t("Réglages enregistrés automatiquement.")}{#if display.active}{" "}{t("Qualité et images/s s'appliquent tout de suite ; définition et orientation au prochain branchement.")}{/if}</span>
+      {#if st.backend === "nothing-connect"}<button class="link" disabled={display.busy || display.active} onclick={() => display.setup("uninstall")}>{t("Retirer le pilote")}</button>{/if}
     </p>
   {/if}
 </section>

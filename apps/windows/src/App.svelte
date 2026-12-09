@@ -20,20 +20,21 @@
   import Welcome from "./components/Welcome.svelte";
   import PairingRequest from "./components/PairingRequest.svelte";
   import { pickAndSend } from "./lib/send";
+  import { t, tk } from "./lib/i18n.svelte";
 
   type NavItem = { id: Page; label: string; icon: IconName };
   // L'écran étendu se pilote depuis l'accueil.
   const NAV: NavItem[] = [
-    { id: "home", label: "Accueil", icon: "home" },
-    { id: "share", label: "Partage", icon: "share" },
-    { id: "notifications", label: "Notifications", icon: "bell" },
-    { id: "mirror", label: "Écran du téléphone", icon: "phone" },
-    { id: "media", label: "Multimédia", icon: "play" },
-    { id: "control", label: "Centre de contrôle", icon: "sliders" },
+    { id: "home", label: tk("Accueil"), icon: "home" },
+    { id: "share", label: tk("Partage"), icon: "share" },
+    { id: "notifications", label: tk("Notifications"), icon: "bell" },
+    { id: "mirror", label: tk("Écran du téléphone"), icon: "phone" },
+    { id: "media", label: tk("Multimédia"), icon: "play" },
+    { id: "control", label: tk("Centre de contrôle"), icon: "sliders" },
   ];
   const NAV_BOTTOM: NavItem[] = [
-    { id: "devices", label: "Appareils", icon: "link" },
-    { id: "settings", label: "Paramètres", icon: "gear" },
+    { id: "devices", label: tk("Appareils"), icon: "link" },
+    { id: "settings", label: tk("Paramètres"), icon: "gear" },
   ];
 
   let dragging = $state(false);
@@ -41,7 +42,7 @@
 
   async function sendPaths(paths: string[]) {
     if (!app.selected || !app.online) {
-      app.toast("Aucun téléphone connecté pour recevoir ces fichiers.", "error");
+      app.toast(t("Aucun téléphone connecté pour recevoir ces fichiers."), "error");
       return;
     }
     app.page = "share";
@@ -86,7 +87,7 @@
 
     <div class="device">
       {#if app.devices.length > 1}
-        <select aria-label="Téléphone" bind:value={app.selected}>
+        <select aria-label={t("Téléphone")} bind:value={app.selected}>
           {#each app.devices as d}
             <option value={d.id}>{d.custom_name || d.name}</option>
           {/each}
@@ -97,31 +98,31 @@
         <div class="chips">
           <span class="chip" class:live-chip={app.online}>
             <span class={app.online ? "live" : "idle"}></span>
-            {app.online ? (app.link?.link === "usb" ? "USB" : "Wi-Fi") : app.refused[app.device.id] ? "Révoqué" : "Hors ligne"}
+            {app.online ? (app.link?.link === "usb" ? "USB" : "Wi-Fi") : app.refused[app.device.id] ? t("Révoqué") : t("Hors ligne")}
           </span>
           {#if app.online && battery != null}<span class="chip"><span class="dot">{battery}</span>%</span>{/if}
         </div>
       {:else}
-        <span class="muted small">Aucun téléphone associé</span>
+        <span class="muted small">{t("Aucun téléphone associé")}</span>
       {/if}
     </div>
 
     {#snippet item(n: NavItem)}
       <button class="nav" class:active={app.page === n.id} aria-current={app.page === n.id ? "page" : undefined} onclick={() => (app.page = n.id)}>
         <Icon name={n.icon} />
-        <span class="grow">{n.label}</span>
+        <span class="grow label" title={t(n.label)}>{t(n.label)}</span>
         {#if n.id === "notifications" && unread > 0}<span class="count">{unread}</span>{/if}
         {#if n.id === "share" && activeTransfers > 0}<span class="count">{activeTransfers}</span>{/if}
       </button>
     {/snippet}
 
-    <nav aria-label="Modules">
+    <nav aria-label={t("Modules")}>
       {#each NAV as n}{@render item(n)}{/each}
     </nav>
 
-    <nav class="bottom" aria-label="Réglages">
+    <nav class="bottom" aria-label={t("Réglages")}>
       {#if app.settings?.suspended}
-        <p class="suspended small">Connexions suspendues</p>
+        <p class="suspended small">{t("Connexions suspendues")}</p>
       {/if}
       {#each NAV_BOTTOM as n}{@render item(n)}{/each}
     </nav>
@@ -130,8 +131,8 @@
   <main>
     {#if app.updateVersion}
       <div class="update row">
-        <span class="grow">La version {app.updateVersion} est disponible.</span>
-        <button class="primary" onclick={() => (app.page = "settings")}>Voir la mise à jour</button>
+        <span class="grow">{t("La version {version} est disponible.", { version: app.updateVersion })}</span>
+        <button class="primary" onclick={() => (app.page = "settings")}>{t("Voir la mise à jour")}</button>
       </div>
     {/if}
     {#if ready}
@@ -149,8 +150,8 @@
 
 {#if dragging}
   <div class="drop" aria-hidden="true">
-    <p class="dot">Déposer</p>
-    <p class="muted">{app.online ? `Envoyer vers ${app.name(app.selected!)}` : "Aucun téléphone connecté"}</p>
+    <p class="dot">{t("Déposer")}</p>
+    <p class="muted">{app.online ? t("Envoyer vers {nom}", { nom: app.name(app.selected!) }) : t("Aucun téléphone connecté")}</p>
   </div>
 {/if}
 
@@ -159,8 +160,8 @@
 {#if app.pairingRequest}<PairingRequest />{/if}
 
 <div class="toasts" aria-live="polite">
-  {#each app.toasts as t (t.id)}
-    <div class="toast" class:error={t.tone === "error"}>{t.text}</div>
+  {#each app.toasts as toast (toast.id)}
+    <div class="toast" class:error={toast.tone === "error"}>{toast.text}</div>
   {/each}
 </div>
 
@@ -181,7 +182,8 @@
   .nav:hover:not(.active) { color: var(--white); border-color: transparent; background: var(--surface); }
   .nav.active, .nav.active:hover { color: var(--white); background: var(--surface-2); border-color: transparent; }
   .nav.active :global(svg) { color: var(--red); }
-  .count { font-size: 12px; min-width: 22px; text-align: center; padding: 2px 6px; border-radius: 10px; background: var(--red); color: var(--white); }
+  .nav .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .count { flex: none; font-size: 12px; min-width: 22px; text-align: center; padding: 2px 6px; border-radius: 10px; background: var(--red); color: var(--white); }
   .suspended { color: var(--red); padding: 0 12px 6px; }
   main { overflow-y: auto; padding: 36px 44px 60px; }
   main > :global(*) { max-width: 960px; }

@@ -12,6 +12,7 @@ mod display;
 mod firewall;
 mod h264enc;
 mod hotkey;
+mod i18n;
 mod links;
 mod media;
 #[cfg(windows)]

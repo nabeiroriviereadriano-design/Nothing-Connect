@@ -109,9 +109,11 @@ pub fn allow() -> Result<(), String> {
             .to_lowercase()
             .contains("annul")
     {
-        Err("Autorisation refusée : le pare-feu n'a pas été modifié.".into())
+        Err(crate::i18n::t(
+            "Autorisation refusée : le pare-feu n'a pas été modifié.",
+        ))
     } else {
-        Err("Le pare-feu n'a pas pu être modifié.".into())
+        Err(crate::i18n::t("Le pare-feu n'a pas pu être modifié."))
     }
 }
 

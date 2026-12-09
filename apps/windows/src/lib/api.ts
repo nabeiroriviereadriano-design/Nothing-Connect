@@ -117,6 +117,8 @@ export interface Settings {
   ble_advertise: boolean;
   link_action: "open" | "copy";
   hotkey: string;
+  /** Langue de l'interface (vide = langue de Windows). */
+  language: string;
 }
 
 /** Lien ou texte partagé depuis le téléphone. */
@@ -223,6 +225,7 @@ export const api = {
   hotkeyPresets: () => invoke<string[]>("hotkey_presets"),
   uiZoom: (scale: number) => invoke<void>("ui_zoom", { scale }),
   qrSvg: (text: string) => invoke<string>("qr_svg", { text }),
+  i18nSet: (lang: string) => invoke<void>("i18n_set", { lang }),
   usbToolsInstall: () => invoke<string>("usb_tools_install"),
   uiPrefsSet: (prefs: object) => invoke<void>("ui_prefs_set", { prefs }),
 };

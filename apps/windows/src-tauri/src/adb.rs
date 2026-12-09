@@ -228,12 +228,21 @@ pub fn install_tools() -> Result<String, String> {
     let resp = ureq::get(url)
         .timeout(Duration::from_secs(120))
         .call()
-        .map_err(|e| format!("téléchargement impossible : {e}"))?;
+        .map_err(|e| {
+            crate::i18n::tf(
+                "Téléchargement impossible : {erreur}",
+                &[("erreur", &e.to_string())],
+            )
+        })?;
     let mut bytes = Vec::new();
     let mut reader = std::io::Read::take(resp.into_reader(), 64 << 20);
     std::io::Read::read_to_end(&mut reader, &mut bytes).map_err(|e| e.to_string())?;
-    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes))
-        .map_err(|e| format!("archive illisible : {e}"))?;
+    let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).map_err(|e| {
+        crate::i18n::tf(
+            "Archive illisible : {erreur}",
+            &[("erreur", &e.to_string())],
+        )
+    })?;
     let tmp = dir.with_extension("tmp");
     let _ = std::fs::remove_dir_all(&tmp);
     std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
@@ -264,7 +273,7 @@ pub fn install_tools() -> Result<String, String> {
     }
     let exe = if cfg!(windows) { "adb.exe" } else { "adb" };
     if !tmp.join(exe).is_file() {
-        return Err("adb absent de l'archive téléchargée".into());
+        return Err(crate::i18n::t("adb absent de l'archive téléchargée"));
     }
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::rename(&tmp, &dir).map_err(|e| e.to_string())?;

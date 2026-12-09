@@ -2,7 +2,7 @@
 //! même fenêtre fermée. Fichiers copiés dans l'Explorateur → envoi des fichiers ; texte ou
 //! lien → partage (le téléphone le copie) ; image (capture Win+Maj+S…) → envoi en PNG.
 
-use crate::AppState;
+use crate::{i18n, AppState};
 use nc_core::protocol::{Message, ShareKind};
 use std::path::PathBuf;
 use std::time::Duration;
@@ -19,9 +19,12 @@ pub fn apply(app: &AppHandle, accel: &str) -> Result<(), String> {
     if accel.is_empty() {
         return Ok(());
     }
-    let sc: Shortcut = accel
-        .parse()
-        .map_err(|e| format!("Raccourci invalide ({e})"))?;
+    let sc = accel.parse::<Shortcut>().map_err(|e| {
+        i18n::tf(
+            "Raccourci invalide ({erreur})",
+            &[("erreur", &e.to_string())],
+        )
+    })?;
     gs.on_shortcut(sc, |app, _, ev| {
         if ev.state == ShortcutState::Pressed {
             let app = app.clone();
@@ -30,7 +33,10 @@ pub fn apply(app: &AppHandle, accel: &str) -> Result<(), String> {
     })
     .map_err(|e| {
         tracing::warn!("raccourci {accel} : {e}");
-        format!("{accel} est déjà utilisé par une autre application : choisissez-en un autre.")
+        i18n::tf(
+            "{raccourci} est déjà utilisé par une autre application : choisissez-en un autre.",
+            &[("raccourci", accel)],
+        )
     })
 }
 
@@ -70,7 +76,7 @@ fn send_clipboard(app: &AppHandle) {
         node.connected_peers().into_iter().next().map(|l| l.peer_id)
     };
     let Some(peer) = peer else {
-        toast(app, "Aucun téléphone connecté", None);
+        toast(app, &i18n::t("Aucun téléphone connecté"), None);
         return;
     };
     let name = state
@@ -81,7 +87,7 @@ fn send_clipboard(app: &AppHandle) {
         .ok()
         .and_then(|d| d.into_iter().find(|d| d.id == peer))
         .map(|d| d.display_name().to_owned())
-        .unwrap_or_else(|| "le téléphone".into());
+        .unwrap_or_else(|| i18n::t("le téléphone"));
 
     let result = match read_clipboard() {
         Copied::Files(files) => {
@@ -91,27 +97,37 @@ fn send_clipboard(app: &AppHandle) {
                 .lock()
                 .unwrap()
                 .send_paths(&peer, files)
-                .map(|_| format!("{n} élément(s) envoyé(s) à {name}"))
+                .map(|_| {
+                    i18n::tf(
+                        "{n} élément(s) envoyé(s) à {nom}",
+                        &[("n", &n.to_string()), ("nom", &name)],
+                    )
+                })
                 .map_err(|e| e.to_string())
         }
-        Copied::Text(t) => share_text(&state.node.lock().unwrap(), &peer, &t)
-            .map(|link| format!("{} envoyé à {name}", if link { "Lien" } else { "Texte" })),
+        Copied::Text(t) => share_text(&state.node.lock().unwrap(), &peer, &t).map(|link| {
+            if link {
+                i18n::tf("Lien envoyé à {nom}", &[("nom", &name)])
+            } else {
+                i18n::tf("Texte envoyé à {nom}", &[("nom", &name)])
+            }
+        }),
         Copied::Image(img) => save_png(&img).and_then(|p| {
             state
                 .node
                 .lock()
                 .unwrap()
                 .send_paths(&peer, vec![p])
-                .map(|_| format!("Image envoyée à {name}"))
+                .map(|_| i18n::tf("Image envoyée à {nom}", &[("nom", &name)]))
                 .map_err(|e| e.to_string())
         }),
-        Copied::Nothing => Err(
-            "Le presse-papiers est vide : copiez d'abord un texte, un fichier ou une image.".into(),
-        ),
+        Copied::Nothing => Err(i18n::t(
+            "Le presse-papiers est vide : copiez d'abord un texte, un fichier ou une image.",
+        )),
     };
     match result {
         Ok(msg) => toast(app, &msg, None),
-        Err(e) => toast(app, "Envoi impossible", Some(&e)),
+        Err(e) => toast(app, &i18n::t("Envoi impossible"), Some(&e)),
     }
 }
 
@@ -119,7 +135,7 @@ fn send_clipboard(app: &AppHandle) {
 pub fn share_text(node: &nc_core::Node, peer: &str, content: &str) -> Result<bool, String> {
     let trimmed = content.trim();
     if trimmed.is_empty() {
-        return Err("Texte vide".into());
+        return Err(i18n::t("Texte vide"));
     }
     let is_link = !trimmed.contains(char::is_whitespace)
         && (trimmed.starts_with("http://") || trimmed.starts_with("https://"));

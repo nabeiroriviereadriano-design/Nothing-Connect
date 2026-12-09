@@ -142,7 +142,9 @@ mod stub {
             DisplayStatus::default()
         }
         pub fn setup(&self, _app: &AppHandle, _arg: &str) -> Result<String, String> {
-            Err("L'écran étendu n'est disponible que sous Windows.".into())
+            Err(crate::i18n::t(
+                "L'écran étendu n'est disponible que sous Windows.",
+            ))
         }
         pub fn on_phone_ready(
             &self,
@@ -153,7 +155,9 @@ mod stub {
             _hz: u32,
             _h264: bool,
         ) -> Result<(), String> {
-            Err("L'écran étendu n'est disponible que sous Windows.".into())
+            Err(crate::i18n::t(
+                "L'écran étendu n'est disponible que sous Windows.",
+            ))
         }
         pub fn stop(&self, _app: &AppHandle) {}
         pub fn stop_if_peer(&self, _app: &AppHandle, _peer: &str) {}
@@ -935,13 +939,16 @@ mod win {
         if out.status.success() {
             Ok("redemarrage".into())
         } else {
-            Err(format!(
-                "winget n'a pas pu installer le pilote : {}",
-                String::from_utf8_lossy(&out.stdout)
-                    .lines()
-                    .last()
-                    .unwrap_or("")
-                    .trim()
+            Err(crate::i18n::tf(
+                "winget n'a pas pu installer le pilote : {erreur}",
+                &[(
+                    "erreur",
+                    String::from_utf8_lossy(&out.stdout)
+                        .lines()
+                        .last()
+                        .unwrap_or("")
+                        .trim(),
+                )],
             ))
         }
     }
@@ -1060,8 +1067,9 @@ mod win {
             if arg == "install-vdd" {
                 return install_vdd();
             }
-            let exe =
-                setup_exe(app).ok_or("Outil d'installation du pilote absent de cette version.")?;
+            let exe = setup_exe(app).ok_or_else(|| {
+                crate::i18n::t("Outil d'installation du pilote absent de cette version.")
+            })?;
             let dir = exe.parent().unwrap().to_string_lossy().into_owned();
             let mut cmd = std::process::Command::new(&exe);
             cmd.arg(arg);
@@ -1076,11 +1084,14 @@ mod win {
             match code {
                 0 => Ok("ok".into()),
                 12 => Ok("redemarrage".into()),
-                3 => Err("Opération annulée dans la fenêtre d'autorisation Windows.".into()),
-                10 => Err("Windows refuse les pilotes non signés par Microsoft. Activez d'abord le mode « signature de test » (bouton ci-dessous), puis redémarrez.".into()),
-                11 => Err("Le démarrage sécurisé (Secure Boot) empêche le mode signature de test. Il faut le désactiver dans le BIOS/UEFI, ou attendre une version du pilote signée par Microsoft.".into()),
-                2 => Err("Pilote absent.".into()),
-                c => Err(format!("L'installation a échoué (code {c}). Consultez les journaux.")),
+                3 => Err(crate::i18n::t("Opération annulée dans la fenêtre d'autorisation Windows.")),
+                10 => Err(crate::i18n::t("Windows refuse les pilotes non signés par Microsoft. Activez d'abord le mode « signature de test » (bouton ci-dessous), puis redémarrez.")),
+                11 => Err(crate::i18n::t("Le démarrage sécurisé (Secure Boot) empêche le mode signature de test. Il faut le désactiver dans le BIOS/UEFI, ou attendre une version du pilote signée par Microsoft.")),
+                2 => Err(crate::i18n::t("Pilote absent.")),
+                c => Err(crate::i18n::tf(
+                    "L'installation a échoué (code {code}). Consultez les journaux.",
+                    &[("code", &c.to_string())],
+                )),
             }
         }
 
@@ -1099,7 +1110,9 @@ mod win {
             } else if vdd::present() {
                 Backend::Vdd
             } else {
-                return Err("Aucun pilote d'écran installé sur ce PC (page Écran étendu).".into());
+                return Err(crate::i18n::t(
+                    "Aucun pilote d'écran installé sur ce PC (page Écran étendu).",
+                ));
             };
             // Nouvelle annonce du téléphone (écran rouvert) : on relance la capture ; l'écran
             // précédent n'est retiré que s'il venait de l'autre pilote.

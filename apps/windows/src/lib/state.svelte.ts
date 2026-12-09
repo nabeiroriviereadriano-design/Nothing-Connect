@@ -5,13 +5,14 @@ import {
   type NotificationRecord, type PeerLink, type PhoneNotification, type Settings, type TransferRecord, type TransferState,
   type StreamKind, type StreamParams, type UsbStatus, type Received,
 } from "./api";
+import { i18n, resolveLang, t, tx } from "./i18n.svelte";
 
 /** Téléchargement des outils USB (adb) en cours. */
 export const usbTools = $state({ installing: false });
 
 export async function installUsbTools() {
   usbTools.installing = true;
-  await app.run(api.usbToolsInstall(), "Outils USB installés : branchez le téléphone (débogage USB activé)");
+  await app.run(api.usbToolsInstall(), t("Outils USB installés : branchez le téléphone (débogage USB activé)"));
   usbTools.installing = false;
 }
 
@@ -91,13 +92,28 @@ class AppStore {
     setTimeout(() => (this.toasts = this.toasts.filter((t) => t.id !== id)), 4200);
   }
 
+  /** Langue de l'interface (réglage, ou langue de Windows), transmise aussi à Windows (notifications, menu). */
+  /** Change la langue de l'interface (vide = langue de Windows). */
+  async setLanguage(language: string) {
+    if (!this.settings) return;
+    await this.run(api.setSettings({ ...this.settings, language }));
+    this.settings = await api.getSettings();
+    this.applyLang();
+  }
+
+  applyLang() {
+    i18n.lang = resolveLang(this.settings?.language);
+    document.documentElement.lang = i18n.lang;
+    api.i18nSet(i18n.lang).catch(() => {});
+  }
+
   async run<T>(p: Promise<T>, ok?: string): Promise<T | undefined> {
     try {
       const v = await p;
       if (ok) this.toast(ok);
       return v;
     } catch (e) {
-      this.toast(String(e), "error");
+      this.toast(tx(String(e)), "error");
       return undefined;
     }
   }
@@ -119,11 +135,15 @@ class AppStore {
 
   async init() {
     await listen<CoreEvent>("nc-event", (e) => this.onEvent(e.payload));
-    await listen("nc-settings-changed", async () => (this.settings = await api.getSettings()));
+    await listen("nc-settings-changed", async () => {
+      this.settings = await api.getSettings();
+      this.applyLang();
+    });
     await listen<UsbStatus>("nc-usb", (e) => (this.usb = e.payload));
     this.usb = await api.usbStatus();
     this.info = await api.appInfo();
     this.settings = await api.getSettings();
+    this.applyLang();
     this.shares = await api.sharesList().catch(() => []);
     const snap = await api.snapshot();
     this.status = snap.status;
@@ -150,7 +170,7 @@ class AppStore {
         this.pairingOpen = false;
         this.pairingRequest = null;
         this.selected = e.device.id;
-        this.toast(`${e.device.name} est associé`);
+        this.toast(t("{nom} est associé", { nom: e.device.name }));
         this.refreshDevices();
         break;
       case "pairing_request":
@@ -163,7 +183,7 @@ class AppStore {
         break;
       case "pairing_failed":
         this.pairingRequest = null;
-        this.toast(`Association impossible : ${e.reason}`, "error");
+        this.toast(t("Association impossible : {raison}", { raison: tx(e.reason) }), "error");
         break;
       case "pairing_window_closed":
         break;
@@ -175,8 +195,8 @@ class AppStore {
       case "incompatible_version":
         this.toast(
           e.remote > e.local
-            ? "Le téléphone utilise une version plus récente : mettez à jour NOTHING CONNECT sur ce PC."
-            : "Le téléphone utilise une ancienne version : mettez à jour l'application Android.",
+            ? t("Le téléphone utilise une version plus récente : mettez à jour NOTHING CONNECT sur ce PC.")
+            : t("Le téléphone utilise une ancienne version : mettez à jour l'application Android."),
           "error",
         );
         break;
@@ -215,12 +235,12 @@ class AppStore {
         } else if (m.t === "stream_stop" && m.kind) {
           delete this.streams[m.kind];
           this.streamStopped[m.kind] = m.reason ?? null;
-          if (m.reason) this.toast(m.reason, "error");
+          if (m.reason) this.toast(tx(m.reason), "error");
         }
         break;
       }
       case "command_result":
-        if (!e.ok) this.toast(`Commande refusée par le téléphone : ${e.error ?? "raison inconnue"}`, "error");
+        if (!e.ok) this.toast(t("Commande refusée par le téléphone : {raison}", { raison: e.error ? tx(e.error) : t("raison inconnue") }), "error");
         break;
       case "transfer_incoming":
         this.incoming = [...this.incoming.filter((i) => i.id !== e.id), { id: e.id, peer_id: e.peer_id, files: e.files, total_bytes: e.total_bytes }];
@@ -245,14 +265,14 @@ class AppStore {
         break;
       }
       case "transfer_finished": {
-        const t = this.transfers[e.id];
-        if (t) {
-          t.state = e.state;
-          t.error = e.error;
-          if (e.state === "completed") t.bytes_done = t.total_bytes;
+        const tr = this.transfers[e.id];
+        if (tr) {
+          tr.state = e.state;
+          tr.error = e.error;
+          if (e.state === "completed") tr.bytes_done = tr.total_bytes;
         }
         this.incoming = this.incoming.filter((i) => i.id !== e.id);
-        if (e.state === "failed") this.toast(`Transfert échoué : ${e.error ?? ""}`, "error");
+        if (e.state === "failed") this.toast(t("Transfert échoué : {raison}", { raison: tx(e.error ?? "") }), "error");
         this.refreshHistory();
         break;
       }

@@ -1,5 +1,8 @@
 package io.github.nabeiroriviereadriano.nothingconnect.stream
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+import io.github.nabeiroriviereadriano.nothingconnect.core.trPc
+
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -27,14 +30,14 @@ class ProjectionActivity : ComponentActivity() {
         if (r.resultCode == Activity.RESULT_OK && r.data != null) {
             MirrorService.start(this, r.resultCode, r.data!!, peer, kind, params, audioAllowed())
         } else {
-            Core.send(peer, Streams.stopMessage(kind, "Refusé sur le téléphone"))
+            Core.send(peer, Streams.stopMessage(kind, trPc("Refusé sur le téléphone")))
         }
         finish()
     }
 
     private val micPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted && kind == "phone_audio") {
-            Core.send(peer, Streams.stopMessage(kind, "Autorisation d'enregistrer le son refusée sur le téléphone"))
+            Core.send(peer, Streams.stopMessage(kind, trPc("Autorisation d'enregistrer le son refusée sur le téléphone")))
             finish()
         } else {
             askProjection()
@@ -70,9 +73,9 @@ class ProjectionActivity : ComponentActivity() {
         fun request(ctx: Context, peer: String, kind: String, params: JSONObject) {
             val i = Intent(ctx, ProjectionActivity::class.java)
                 .putExtra(EXTRA_PEER, peer).putExtra(EXTRA_KIND, kind).putExtra(EXTRA_PARAMS, params.toString())
-            val name = Core.devices.value.firstOrNull { it.id == peer }?.name ?: "Le PC"
-            val what = if (kind == "mirror") "afficher l'écran du téléphone" else "diffuser le son du téléphone"
-            Streams.openOrNotify(ctx, i, "$name veut $what", "Touchez pour autoriser ou refuser.")
+            val name = Core.devices.value.firstOrNull { it.id == peer }?.name ?: tr("Le PC")
+            val title = if (kind == "mirror") tr("{nom} veut afficher l'écran du téléphone", "nom" to name) else tr("{nom} veut diffuser le son du téléphone", "nom" to name)
+            Streams.openOrNotify(ctx, i, title, tr("Touchez pour autoriser ou refuser."))
         }
     }
 }

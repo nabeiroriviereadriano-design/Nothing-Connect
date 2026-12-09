@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.stream
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.app.PendingIntent
 import android.content.ClipboardManager
 import android.content.Intent
@@ -32,11 +34,11 @@ class ClipboardSendActivity : ComponentActivity() {
         val text = getSystemService(ClipboardManager::class.java).primaryClip
             ?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString()
         val msg = when {
-            text.isNullOrEmpty() -> "Le presse-papiers est vide ou ne contient pas de texte."
-            text.length > 1_000_000 -> "Texte trop long pour le presse-papiers (1 Mo maximum)."
+            text.isNullOrEmpty() -> tr("Le presse-papiers est vide ou ne contient pas de texte.")
+            text.length > 1_000_000 -> tr("Texte trop long pour le presse-papiers (1 Mo maximum).")
             else -> {
                 val n = Core.broadcast(JSONObject().put("t", "clipboard").put("content", text))
-                if (n > 0) "Presse-papiers envoyé au PC" else "Aucun PC connecté"
+                if (n > 0) tr("Presse-papiers envoyé au PC") else tr("Aucun PC connecté")
             }
         }
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
@@ -49,7 +51,7 @@ class ClipboardTile : TileService() {
     override fun onStartListening() {
         qsTile?.apply {
             state = if (Core.connected.value.isNotEmpty()) Tile.STATE_INACTIVE else Tile.STATE_UNAVAILABLE
-            label = "Presse-papiers → PC"
+            label = tr("Presse-papiers → PC")
             updateTile()
         }
     }

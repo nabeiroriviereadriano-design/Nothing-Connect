@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.stream
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -500,7 +502,7 @@ class DisplayActivity : ComponentActivity(), SurfaceHolder.Callback {
             textSize = 14f
             alpha = 0.55f
             background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(Color.argb(200, 20, 20, 20)); setStroke(dp(1f).toInt(), Color.argb(120, 255, 255, 255)) }
-            contentDescription = "Menu de l'écran étendu"
+            contentDescription = tr("Menu de l'écran étendu")
         }
         val size = dp(48f).toInt()
         root.addView(fab, FrameLayout.LayoutParams(size, size, Gravity.END or Gravity.CENTER_VERTICAL).apply { marginEnd = dp(10f).toInt() })
@@ -531,7 +533,7 @@ class DisplayActivity : ComponentActivity(), SurfaceHolder.Callback {
                 imeHeight = ime
                 fab.text = if (visible) "✕" else "•••"
                 fab.alpha = if (visible) 0.9f else 0.55f
-                fab.contentDescription = if (visible) "Masquer le clavier" else "Menu de l'écran étendu"
+                fab.contentDescription = if (visible) tr("Masquer le clavier") else tr("Menu de l'écran étendu")
                 if (visible) {
                     val limit = root.height / 2f - ime - fab.height / 2f - dp(16f)
                     if (fab.translationY > limit) fab.translationY = limit
@@ -552,9 +554,9 @@ class DisplayActivity : ComponentActivity(), SurfaceHolder.Callback {
             orientation = LinearLayout.VERTICAL
             val gap = dp(8f).toInt()
             fun add(v: View) = addView(v, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = gap; gravity = Gravity.END })
-            add(pill("Clavier du téléphone") { closeMenu(); showKeyboard() })
-            add(pill("Clavier de Windows") { closeMenu(); sendKey("touch_keyboard") })
-            add(pill("Débrancher l'écran") { closeMenu(); finish() })
+            add(pill(tr("Clavier du téléphone")) { closeMenu(); showKeyboard() })
+            add(pill(tr("Clavier de Windows")) { closeMenu(); sendKey("touch_keyboard") })
+            add(pill(tr("Débrancher l'écran")) { closeMenu(); finish() })
             translationY = fab.translationY
         }
         root.addView(m, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.END or Gravity.CENTER_VERTICAL).apply { marginEnd = dp(68f).toInt() })
@@ -615,12 +617,12 @@ class DisplayActivity : ComponentActivity(), SurfaceHolder.Callback {
         )
         val n = androidx.core.app.NotificationCompat.Builder(this, io.github.nabeiroriviereadriano.nothingconnect.core.Notifs.CH_STREAM)
             .setSmallIcon(io.github.nabeiroriviereadriano.nothingconnect.R.drawable.ic_stat)
-            .setContentTitle("Écran étendu de $name")
-            .setContentText("Touchez pour revenir à l'écran étendu.")
+            .setContentTitle(tr("Écran étendu de {nom}", "nom" to name))
+            .setContentText(tr("Touchez pour revenir à l'écran étendu."))
             .setOngoing(true)
             .setContentIntent(open)
-            .addAction(0, "Revenir", open)
-            .addAction(0, "Débrancher", stop)
+            .addAction(0, tr("Revenir"), open)
+            .addAction(0, tr("Débrancher"), stop)
             .build()
         runCatching {
             getSystemService(android.app.NotificationManager::class.java)
@@ -699,8 +701,8 @@ class DisplayActivity : ComponentActivity(), SurfaceHolder.Callback {
 
         fun request(ctx: Context, peer: String, params: JSONObject) {
             val i = Intent(ctx, DisplayActivity::class.java).putExtra(EXTRA_PEER, peer).putExtra(EXTRA_PARAMS, params.toString())
-            val name = Core.devices.value.firstOrNull { it.id == peer }?.name ?: "Le PC"
-            Streams.openOrNotify(ctx, i, "$name veut utiliser ce téléphone comme écran", "Touchez pour afficher l'écran étendu.")
+            val name = Core.devices.value.firstOrNull { it.id == peer }?.name ?: tr("Le PC")
+            Streams.openOrNotify(ctx, i, tr("{nom} veut utiliser ce téléphone comme écran", "nom" to name), tr("Touchez pour afficher l'écran étendu."))
         }
 
         /** Appelé sur le fil réseau. */

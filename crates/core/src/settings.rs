@@ -29,6 +29,8 @@ pub struct Settings {
     pub link_action: LinkAction,
     /// Raccourci clavier global du PC qui envoie le presse-papiers au téléphone (vide = aucun).
     pub hotkey: String,
+    /// Langue de l'interface (`fr`, `en`, `es`, `de`, `it` ; vide = langue du système).
+    pub language: String,
 }
 
 /// Lien reçu du téléphone (menu Partager).
@@ -59,6 +61,7 @@ impl Default for Settings {
             ble_advertise: true,
             link_action: LinkAction::Open,
             hotkey: "Ctrl+Alt+P".into(),
+            language: String::new(),
         }
     }
 }

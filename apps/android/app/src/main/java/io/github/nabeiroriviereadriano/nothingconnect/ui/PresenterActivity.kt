@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.ui
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.os.Bundle
 import android.os.SystemClock
 import android.os.VibrationEffect
@@ -134,9 +136,9 @@ private fun Presenter(onTarget: (String?) -> Unit, send: (String) -> Unit) {
             StatusDot(pc != null)
             Text(
                 when {
-                    pc != null -> "Présentation sur ${pc.name}"
-                    online.isNotEmpty() -> "Mettez NOTHING CONNECT à jour sur le PC (0.7 ou plus)"
-                    else -> "Aucun PC connecté"
+                    pc != null -> tr("Présentation sur {nom}", "nom" to pc.name)
+                    online.isNotEmpty() -> tr("Mettez NOTHING CONNECT à jour sur le PC (0.7 ou plus)")
+                    else -> tr("Aucun PC connecté")
                 },
                 style = MaterialTheme.typography.titleMedium,
             )
@@ -153,29 +155,29 @@ private fun Presenter(onTarget: (String?) -> Unit, send: (String) -> Unit) {
             val s = elapsed / 1000 % 60
             DotText("%02d %02d".format(m, s), dot = 6.dp, color = if (over) Nc.Red else Nc.White)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Chip(if (since == 0L) "Démarrer" else "Pause", since != 0L) {
+                Chip(if (since == 0L) tr("Démarrer") else tr("Pause"), since != 0L) {
                     if (since == 0L) startTimer() else { acc += SystemClock.elapsedRealtime() - since; since = 0L }
                 }
-                Chip("Remettre à zéro", false) { acc = 0L; since = 0L; alerted = false; now = SystemClock.elapsedRealtime() }
+                Chip(tr("Remettre à zéro"), false) { acc = 0L; since = 0L; alerted = false; now = SystemClock.elapsedRealtime() }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Durée", color = Nc.Muted, modifier = Modifier.padding(end = 4.dp))
+            Text(tr("Durée"), color = Nc.Muted, modifier = Modifier.padding(end = 4.dp))
             GOALS.forEach { g -> Chip(if (g == 0) "—" else "$g", g == goal) { goal = g; alerted = false } }
         }
 
         // Grandes touches.
-        Pad("Suivante", Modifier.weight(1f), big = true, enabled = pc != null) { startTimer(); send("next") }
-        Pad("Précédente", Modifier.height(96.dp), enabled = pc != null) { send("prev") }
+        Pad(tr("Suivante"), Modifier.weight(1f), big = true, enabled = pc != null) { startTimer(); send("next") }
+        Pad(tr("Précédente"), Modifier.height(96.dp), enabled = pc != null) { send("prev") }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Pad("Lancer", Modifier.weight(1f).height(64.dp), small = true, enabled = pc != null) { startTimer(); send("start") }
-            Pad("Depuis ici", Modifier.weight(1f).height(64.dp), small = true, enabled = pc != null) { startTimer(); send("start_here") }
+            Pad(tr("Lancer"), Modifier.weight(1f).height(64.dp), small = true, enabled = pc != null) { startTimer(); send("start") }
+            Pad(tr("Depuis ici"), Modifier.weight(1f).height(64.dp), small = true, enabled = pc != null) { startTimer(); send("start_here") }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Pad("Écran noir", Modifier.weight(1f).height(64.dp), small = true, enabled = pc != null) { send("black") }
-            Pad("Terminer", Modifier.weight(1f).height(64.dp), small = true, enabled = pc != null) { send("end") }
+            Pad(tr("Écran noir"), Modifier.weight(1f).height(64.dp), small = true, enabled = pc != null) { send("black") }
+            Pad(tr("Terminer"), Modifier.weight(1f).height(64.dp), small = true, enabled = pc != null) { send("end") }
         }
-        Text("Volume + : suivante · Volume − : précédente", color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
+        Text(tr("Volume + : suivante · Volume − : précédente"), color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(4.dp))
     }
 }

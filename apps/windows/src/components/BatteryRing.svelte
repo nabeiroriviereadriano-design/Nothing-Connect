@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n.svelte";
   // Anneau de 48 points qui se remplit avec la charge ; chiffre en matrice de points.
   let { percent, charging = false }: { percent: number | null; charging?: boolean | null } = $props();
   const N = 48;
@@ -10,7 +11,7 @@
   let low = $derived(percent != null && percent <= 15 && !charging);
 </script>
 
-<div class="ring" role="img" aria-label={percent == null ? "Batterie inconnue" : `Batterie ${percent} %${charging ? ", en charge" : ""}`}>
+<div class="ring" role="img" aria-label={percent == null ? t("Batterie inconnue") : `Batterie ${percent} %${charging ? t(", en charge") : ""}`}>
   <svg viewBox="0 0 240 240" aria-hidden="true">
     {#each dots as d, i}
       <circle cx={d.x} cy={d.y} r={i < lit ? 4.2 : 2.4} class:on={i < lit} class:low />
@@ -18,7 +19,7 @@
   </svg>
   <div class="value">
     <span class="dot num">{percent ?? "--"}</span>
-    <span class="unit">{charging ? "% en charge" : "%"}</span>
+    <span class="unit">{charging ? t("% en charge") : "%"}</span>
   </div>
 </div>
 

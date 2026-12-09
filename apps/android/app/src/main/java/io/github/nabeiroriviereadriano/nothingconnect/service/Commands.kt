@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.service
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.trPc
+
 import android.app.NotificationManager
 import android.content.Context
 import android.media.AudioAttributes
@@ -65,13 +67,13 @@ class Commands(private val ctx: Context) {
             }
             "set_do_not_disturb" -> {
                 val nm = ctx.getSystemService(NotificationManager::class.java)
-                if (!nm.isNotificationPolicyAccessGranted) error("Accès « Ne pas déranger » non autorisé sur le téléphone")
+                if (!nm.isNotificationPolicyAccessGranted) error(trPc("Accès « Ne pas déranger » non autorisé sur le téléphone"))
                 nm.setInterruptionFilter(
                     if (c.getBoolean("enabled")) NotificationManager.INTERRUPTION_FILTER_PRIORITY else NotificationManager.INTERRUPTION_FILTER_ALL
                 )
             }
             "refresh_status" -> {}
-            else -> error("Commande non prise en charge")
+            else -> error(trPc("Commande non prise en charge"))
         }
     }
 

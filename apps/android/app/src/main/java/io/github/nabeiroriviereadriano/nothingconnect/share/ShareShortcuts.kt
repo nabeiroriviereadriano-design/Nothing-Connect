@@ -7,6 +7,7 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import io.github.nabeiroriviereadriano.nothingconnect.R
 import io.github.nabeiroriviereadriano.nothingconnect.core.PcDevice
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
 import io.github.nabeiroriviereadriano.nothingconnect.ui.MainActivity
 
 /**
@@ -31,7 +32,7 @@ object ShareShortcuts {
             val list = pcs.take(max).mapIndexed { i, pc ->
                 ShortcutInfoCompat.Builder(ctx, PREFIX + pc.id)
                     .setShortLabel(pc.name)
-                    .setLongLabel("Envoyer à ${pc.name}")
+                    .setLongLabel(tr("Envoyer à {nom}", "nom" to pc.name))
                     .setIcon(icon)
                     .setLongLived(true)
                     .setRank(i)

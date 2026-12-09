@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.ui
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.content.Context
 import android.net.wifi.WifiManager
 import androidx.compose.foundation.clickable
@@ -60,7 +62,7 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
         r.contents?.let { uri ->
             Core.pairing.value = PairingUi.Waiting
             Core.start()
-            Core.call { Core.node.pairWithQr(uri) } ?: run { Core.pairing.value = PairingUi.Failed("QR code non reconnu") }
+            Core.call { Core.node.pairWithQr(uri) } ?: run { Core.pairing.value = PairingUi.Failed(tr("QR code non reconnu")) }
         }
     }
 
@@ -81,7 +83,7 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
             val ble = async { BleScan.scan(ctx, 3000) }
             val viaWifi = wifi.await()
             val extra = ble.await().filter { b -> viaWifi.none { it.fingerprint == b.fingerprint } }
-                .map { DiscoveredPc("PC trouvé en Bluetooth", it.fingerprint, 0u, listOf(it.addr)) }
+                .map { DiscoveredPc(tr("PC trouvé en Bluetooth"), it.fingerprint, 0u, listOf(it.addr)) }
             viaWifi + extra
         }
         searching = false
@@ -98,70 +100,70 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Spacer(Modifier.height(12.dp))
-        Text("Associer un PC", style = MaterialTheme.typography.headlineMedium)
-        Text("Sur le PC, ouvrez NOTHING CONNECT et choisissez « Associer un téléphone ». Un code s'affiche.", color = Nc.Muted)
+        Text(tr("Associer un PC"), style = MaterialTheme.typography.headlineMedium)
+        Text(tr("Sur le PC, ouvrez NOTHING CONNECT et choisissez « Associer un téléphone ». Un code s'affiche."), color = Nc.Muted)
 
         when (val s = state) {
             PairingUi.Waiting -> Panel {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     CircularProgressIndicator(color = Nc.White, strokeWidth = 2.dp, modifier = Modifier.padding(4.dp))
-                    Text("Confirmez l'association sur le PC.")
+                    Text(tr("Confirmez l'association sur le PC."))
                 }
             }
             is PairingUi.Failed -> Panel {
-                Text("Association impossible", style = MaterialTheme.typography.titleMedium, color = Nc.Red)
-                Text(s.reason, color = Nc.Muted)
-                TextButton({ Core.pairing.value = PairingUi.Idle }) { Text("Réessayer") }
+                Text(tr("Association impossible"), style = MaterialTheme.typography.titleMedium, color = Nc.Red)
+                Text(io.github.nabeiroriviereadriano.nothingconnect.core.trx(s.reason), color = Nc.Muted)
+                TextButton({ Core.pairing.value = PairingUi.Idle }) { Text(tr("Réessayer")) }
             }
             else -> {}
         }
 
         if (state !is PairingUi.Waiting) {
-            Primary("Scanner le QR code", modifier = Modifier.fillMaxWidth()) {
-                scan.launch(ScanOptions().setPrompt("Scannez le QR code affiché sur le PC").setBeepEnabled(false).setOrientationLocked(false))
+            Primary(tr("Scanner le QR code"), modifier = Modifier.fillMaxWidth()) {
+                scan.launch(ScanOptions().setPrompt(tr("Scannez le QR code affiché sur le PC")).setBeepEnabled(false).setOrientationLocked(false))
             }
 
-            Text("PC trouvés sur ce Wi-Fi", style = MaterialTheme.typography.titleMedium)
-            if (searching) Text("Recherche…", color = Nc.Muted)
-            else if (found.isEmpty()) Text("Aucun PC trouvé. Vérifiez que NOTHING CONNECT est ouvert sur le PC et que les deux appareils sont sur le même réseau.", color = Nc.Muted)
+            Text(tr("PC trouvés sur ce Wi-Fi"), style = MaterialTheme.typography.titleMedium)
+            if (searching) Text(tr("Recherche…"), color = Nc.Muted)
+            else if (found.isEmpty()) Text(tr("Aucun PC trouvé. Vérifiez que NOTHING CONNECT est ouvert sur le PC et que les deux appareils sont sur le même réseau."), color = Nc.Muted)
             found.forEach { pc ->
                 Panel(Modifier.clickable { chosen = pc; manualAddr = pc.addrs.firstOrNull() ?: "" }) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         StatusDot(chosen == pc)
                         Text(pc.name, style = MaterialTheme.typography.titleMedium)
                     }
-                    Text("Empreinte ${pc.fingerprint}", color = Nc.Muted)
+                    Text(tr("Empreinte {empreinte}", "empreinte" to pc.fingerprint), color = Nc.Muted)
                 }
             }
-            if (!searching) TextButton({ round++ }) { Text("Rechercher à nouveau") }
+            if (!searching) TextButton({ round++ }) { Text(tr("Rechercher à nouveau")) }
             if (android.os.Build.VERSION.SDK_INT >= 31 && !blePerm) {
-                TextButton({ bleAsk.launch(android.Manifest.permission.BLUETOOTH_SCAN) }) { Text("Chercher aussi en Bluetooth") }
+                TextButton({ bleAsk.launch(android.Manifest.permission.BLUETOOTH_SCAN) }) { Text(tr("Chercher aussi en Bluetooth")) }
             }
 
             OutlinedTextField(
                 value = manualAddr, onValueChange = { manualAddr = it.trim(); chosen = null },
-                label = { Text("Adresse du PC (affichée sur le PC)") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                label = { Text(tr("Adresse du PC (affichée sur le PC)")) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
             )
             OutlinedTextField(
                 value = code, onValueChange = { v -> code = v.filter { it.isDigit() }.take(6) },
-                label = { Text("Code à 6 chiffres") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                label = { Text(tr("Code à 6 chiffres")) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
             )
             if (code.isNotEmpty()) DotText(code.padEnd(6, '-').chunked(3).joinToString(" "), dot = 6.dp)
             if (manualAddr.isEmpty() && chosen == null) {
-                Text("Sans adresse, l'association passe par le câble USB (débogage USB activé).", color = Nc.Muted)
+                Text(tr("Sans adresse, l'association passe par le câble USB (débogage USB activé)."), color = Nc.Muted)
             }
-            Primary("Associer", enabled = code.length == 6 && (manualAddr.isEmpty() || manualAddr.contains(':')), modifier = Modifier.fillMaxWidth()) {
+            Primary(tr("Associer"), enabled = code.length == 6 && (manualAddr.isEmpty() || manualAddr.contains(':')), modifier = Modifier.fillMaxWidth()) {
                 Core.pairing.value = PairingUi.Waiting
                 Core.start()
                 // Toutes les adresses du PC trouvé (plusieurs cartes réseau), sinon l'adresse
                 // saisie ; le câble USB est essayé en dernier recours.
                 val addrs = chosen?.addrs?.takeIf { it.isNotEmpty() } ?: listOf(manualAddr).filter { it.isNotEmpty() }
                 Core.call { Core.node.pairWithAddrs(addrs, code, chosen?.fingerprint) }
-                    ?: run { Core.pairing.value = PairingUi.Failed("Adresse ou code invalide") }
+                    ?: run { Core.pairing.value = PairingUi.Failed(tr("Adresse ou code invalide")) }
             }
         }
-        onCancel?.let { TextButton(it) { Text("Annuler") } }
+        onCancel?.let { TextButton(it) { Text(tr("Annuler")) } }
     }
 }

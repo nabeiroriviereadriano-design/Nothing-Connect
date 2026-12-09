@@ -1,13 +1,32 @@
 //! Zone de notification : ouvrir, envoyer des fichiers, suspendre, quitter complètement.
 
-use crate::AppState;
+use crate::{i18n, AppState};
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::OnceLock;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_notification::NotificationExt;
 
 static HINT_SHOWN: AtomicBool = AtomicBool::new(false);
+/// Entrées du menu, pour les retraduire quand la langue change.
+type Items = (
+    MenuItem<tauri::Wry>,
+    MenuItem<tauri::Wry>,
+    CheckMenuItem<tauri::Wry>,
+    MenuItem<tauri::Wry>,
+);
+static ITEMS: OnceLock<Items> = OnceLock::new();
+
+/// Retraduit le menu de la zone de notification (langue changée).
+pub fn relabel() {
+    if let Some((open, send, pause, quit)) = ITEMS.get() {
+        let _ = open.set_text(i18n::t("Ouvrir NOTHING CONNECT"));
+        let _ = send.set_text(i18n::t("Envoyer des fichiers…"));
+        let _ = pause.set_text(i18n::t("Suspendre les connexions"));
+        let _ = quit.set_text(i18n::t("Quitter complètement"));
+    }
+}
 
 pub fn show_main(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
@@ -23,26 +42,45 @@ pub fn first_hide_hint(app: &AppHandle) {
         let _ = app
             .notification()
             .builder()
-            .title("NOTHING CONNECT reste actif")
-            .body("Il continue de recevoir fichiers et notifications. Pour l'arrêter : clic droit sur l'icône, puis Quitter complètement.")
+            .title(i18n::t("NOTHING CONNECT reste actif"))
+            .body(i18n::t("Il continue de recevoir fichiers et notifications. Pour l'arrêter : clic droit sur l'icône, puis Quitter complètement."))
             .show();
     }
 }
 
 pub fn create(app: &AppHandle) -> tauri::Result<()> {
-    let open = MenuItem::with_id(app, "open", "Ouvrir NOTHING CONNECT", true, None::<&str>)?;
-    let send = MenuItem::with_id(app, "send", "Envoyer des fichiers…", true, None::<&str>)?;
+    let open = MenuItem::with_id(
+        app,
+        "open",
+        i18n::t("Ouvrir NOTHING CONNECT"),
+        true,
+        None::<&str>,
+    )?;
+    let send = MenuItem::with_id(
+        app,
+        "send",
+        i18n::t("Envoyer des fichiers…"),
+        true,
+        None::<&str>,
+    )?;
     let suspended = app.state::<AppState>().settings.read().unwrap().suspended;
     let pause = CheckMenuItem::with_id(
         app,
         "suspend",
-        "Suspendre les connexions",
+        i18n::t("Suspendre les connexions"),
         true,
         suspended,
         None::<&str>,
     )?;
-    let quit = MenuItem::with_id(app, "quit", "Quitter complètement", true, None::<&str>)?;
+    let quit = MenuItem::with_id(
+        app,
+        "quit",
+        i18n::t("Quitter complètement"),
+        true,
+        None::<&str>,
+    )?;
     let sep = PredefinedMenuItem::separator(app)?;
+    let _ = ITEMS.set((open.clone(), send.clone(), pause.clone(), quit.clone()));
     let menu = Menu::with_items(app, &[&open, &send, &pause, &sep, &quit])?;
     let pause_item = pause.clone();
 

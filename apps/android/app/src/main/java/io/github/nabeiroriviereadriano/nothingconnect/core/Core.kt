@@ -147,7 +147,7 @@ object Core : EventListener, StreamListener {
         }
     }
 
-    fun errorText(e: Throwable): String = (e as? NcException.Failed)?.msg ?: e.message ?: "Erreur inconnue"
+    fun errorText(e: Throwable): String = ((e as? NcException.Failed)?.msg ?: e.message)?.let { trx(it) } ?: tr("Erreur inconnue")
 
     /** Exécute un appel au cœur et signale l'erreur éventuelle à l'interface. */
     inline fun <T> call(block: () -> T): T? = try {
@@ -209,8 +209,8 @@ object Core : EventListener, StreamListener {
                 refreshDevices()
             }
             "incompatible_version" -> messages.tryEmit(
-                if (e.optInt("remote") > e.optInt("local")) "Le PC utilise une version plus récente : mettez à jour l'application."
-                else "Le PC utilise une ancienne version : mettez à jour NOTHING CONNECT sur Windows."
+                if (e.optInt("remote") > e.optInt("local")) tr("Le PC utilise une version plus récente : mettez à jour l'application.")
+                else tr("Le PC utilise une ancienne version : mettez à jour NOTHING CONNECT sur Windows.")
             )
             "transfer_incoming" -> {
                 val files = e.getJSONArray("files")
@@ -242,7 +242,7 @@ object Core : EventListener, StreamListener {
                 incoming.update { l -> l.filter { it.id != id } }
             }
             "device_updated" -> refreshDevices()
-            "error" -> messages.tryEmit(e.getString("message"))
+            "error" -> messages.tryEmit(trx(e.getString("message")))
         }
     }
 }

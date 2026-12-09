@@ -6,6 +6,11 @@ import android.content.Context
 class Prefs(context: Context) {
     private val p = context.getSharedPreferences("nc_prefs", Context.MODE_PRIVATE)
 
+    /** Langue de l'appli (`fr`, `en`, `es`, `de`, `it` ; vide = langue du téléphone). */
+    var language: String
+        get() = p.getString("language", "") ?: ""
+        set(v) = p.edit().putString("language", v).apply()
+
     var serviceEnabled: Boolean
         get() = p.getBoolean("service_enabled", true)
         set(v) = p.edit().putBoolean("service_enabled", v).apply()

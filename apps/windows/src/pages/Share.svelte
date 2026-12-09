@@ -1,17 +1,18 @@
 <script lang="ts">
+  import { t } from "../lib/i18n.svelte";
   import { app } from "../lib/state.svelte";
   import { api } from "../lib/api";
-  import { bytes, speed, duration, STATE_LABEL, ago } from "../lib/format";
+  import { bytes, speed, duration, stateLabel, ago } from "../lib/format";
   import { pickAndSend } from "../lib/send";
   import Progress from "../components/Progress.svelte";
   import { revealItemInDir } from "@tauri-apps/plugin-opener";
 
   let text = $state("");
-  let active = $derived(Object.values(app.transfers).filter((t) => !["completed", "cancelled", "rejected", "failed"].includes(t.state)));
+  let active = $derived(Object.values(app.transfers).filter((tr) => !["completed", "cancelled", "rejected", "failed"].includes(tr.state)));
 
   async function sendText() {
     if (!app.selected) return;
-    const ok = await app.run(api.sendText(app.selected, text), "Envoyé au téléphone");
+    const ok = await app.run(api.sendText(app.selected, text), t("Envoyé au téléphone"));
     if (ok !== undefined) text = "";
   }
   function reveal(p: string | null) {
@@ -20,63 +21,63 @@
 </script>
 
 <div class="stack page">
-  <h1>Partage</h1>
+  <h1>{t("Partage")}</h1>
 
   <section class="send panel">
     <div class="drop">
-      <p class="dot big">Glissez ici</p>
-      <p class="muted">Déposez des fichiers ou des dossiers n'importe où dans la fenêtre pour les envoyer{app.device ? ` à ${app.device.custom_name || app.device.name}` : ""}.</p>
+      <p class="dot big">{t("Glissez ici")}</p>
+      <p class="muted">{app.device ? t("Déposez des fichiers ou des dossiers n'importe où dans la fenêtre pour les envoyer à {nom}.", { nom: app.device.custom_name || app.device.name }) : t("Déposez des fichiers ou des dossiers n'importe où dans la fenêtre pour les envoyer.")}</p>
       <div class="row">
-        <button class="primary" disabled={!app.online} onclick={() => pickAndSend(false)}>Choisir des fichiers</button>
-        <button disabled={!app.online} onclick={() => pickAndSend(true)}>Choisir un dossier</button>
+        <button class="primary" disabled={!app.online} onclick={() => pickAndSend(false)}>{t("Choisir des fichiers")}</button>
+        <button disabled={!app.online} onclick={() => pickAndSend(true)}>{t("Choisir un dossier")}</button>
       </div>
     </div>
     <div class="textbox stack">
-      <label for="share-text">Texte ou lien</label>
-      <textarea id="share-text" rows="3" bind:value={text} placeholder="Collez un lien ou un texte à ouvrir sur le téléphone"></textarea>
-      <div><button disabled={!app.online || !text.trim()} onclick={sendText}>Envoyer le texte</button></div>
+      <label for="share-text">{t("Texte ou lien")}</label>
+      <textarea id="share-text" rows="3" bind:value={text} placeholder={t("Collez un lien ou un texte à ouvrir sur le téléphone")}></textarea>
+      <div><button disabled={!app.online || !text.trim()} onclick={sendText}>{t("Envoyer le texte")}</button></div>
     </div>
   </section>
 
   {#each app.incoming as i (i.id)}
     <section class="incoming panel">
-      <div class="row"><span class="live"></span><h2 class="grow">{app.name(i.peer_id)} veut vous envoyer {i.files.length === 1 ? "un fichier" : `${i.files.length} fichiers`}</h2></div>
+      <div class="row"><span class="live"></span><h2 class="grow">{i.files.length === 1 ? t("{nom} veut vous envoyer un fichier", { nom: app.name(i.peer_id) }) : t("{nom} veut vous envoyer {n} fichiers", { nom: app.name(i.peer_id), n: i.files.length })}</h2></div>
       <ul class="files small">
         {#each i.files.slice(0, 6) as f}<li><span class="ellipsis">{f.rel_path}</span><span class="muted">{bytes(f.size)}</span></li>{/each}
-        {#if i.files.length > 6}<li class="muted">et {i.files.length - 6} autres</li>{/if}
+        {#if i.files.length > 6}<li class="muted">{t("et {n} autres", { n: i.files.length - 6 })}</li>{/if}
       </ul>
-      <p class="muted small">Total : {bytes(i.total_bytes)}. Destination : {app.settings?.download_dir || "Téléchargements\\NOTHING CONNECT"}</p>
+      <p class="muted small">{t("Total : {taille}. Destination : {dossier}", { taille: bytes(i.total_bytes), dossier: app.settings?.download_dir || t("Téléchargements\\NOTHING CONNECT") })}</p>
       <div class="row">
-        <button class="primary" onclick={() => app.run(api.acceptTransfer(i.id, true))}>Accepter</button>
-        <button onclick={() => app.run(api.acceptTransfer(i.id, false))}>Refuser</button>
+        <button class="primary" onclick={() => app.run(api.acceptTransfer(i.id, true))}>{t("Accepter")}</button>
+        <button onclick={() => app.run(api.acceptTransfer(i.id, false))}>{t("Refuser")}</button>
       </div>
     </section>
   {/each}
 
   {#if active.length}
     <section class="stack">
-      <h2>En cours</h2>
-      {#each active as t (t.id)}
+      <h2>{t("En cours")}</h2>
+      {#each active as tr (tr.id)}
         <div class="transfer panel">
           <div class="row">
-            <span class="dir small">{t.outgoing ? "Envoi" : "Réception"}</span>
-            <span class="grow ellipsis">{t.label}</span>
-            <span class="muted small">{STATE_LABEL[t.state]}</span>
+            <span class="dir small">{tr.outgoing ? t("Envoi") : t("Réception")}</span>
+            <span class="grow ellipsis">{tr.label}</span>
+            <span class="muted small">{stateLabel(tr.state)}</span>
           </div>
-          <Progress value={t.bytes_done} total={t.total_bytes} tone={t.state === "interrupted" ? "red" : "white"} />
+          <Progress value={tr.bytes_done} total={tr.total_bytes} tone={tr.state === "interrupted" ? "red" : "white"} />
           <div class="row small">
-            <span class="dot metric">{bytes(t.bytes_done)}</span>
-            <span class="muted">sur {bytes(t.total_bytes)}</span>
+            <span class="dot metric">{bytes(tr.bytes_done)}</span>
+            <span class="muted">{t("sur {total}", { total: bytes(tr.total_bytes) })}</span>
             <span class="grow"></span>
-            {#if t.state === "running"}
-              <span class="dot metric">{speed(t.speed_bps)}</span>
-              <span class="muted">reste {duration(t.eta_s)}</span>
+            {#if tr.state === "running"}
+              <span class="dot metric">{speed(tr.speed_bps)}</span>
+              <span class="muted">{t("reste {duree}", { duree: duration(tr.eta_s) })}</span>
             {/if}
           </div>
           <div class="row">
-            {#if t.state === "running"}<button onclick={() => app.run(api.pauseTransfer(t.id))}>Pause</button>{/if}
-            {#if t.state === "paused" || (t.state === "interrupted" && t.outgoing)}<button onclick={() => app.run(api.resumeTransfer(t.id))}>Reprendre</button>{/if}
-            <button class="danger" onclick={() => app.run(api.cancelTransfer(t.id))}>Annuler</button>
+            {#if tr.state === "running"}<button onclick={() => app.run(api.pauseTransfer(tr.id))}>{t("Pause")}</button>{/if}
+            {#if tr.state === "paused" || (tr.state === "interrupted" && tr.outgoing)}<button onclick={() => app.run(api.resumeTransfer(tr.id))}>{t("Reprendre")}</button>{/if}
+            <button class="danger" onclick={() => app.run(api.cancelTransfer(tr.id))}>{t("Annuler")}</button>
           </div>
         </div>
       {/each}
@@ -85,22 +86,22 @@
 
   <section class="stack">
     <div class="row">
-      <h2 class="grow">Historique</h2>
-      {#if app.past.length}<button class="ghost small" onclick={async () => { await app.run(api.clearTransferHistory()); app.refreshHistory(); }}>Effacer l'historique</button>{/if}
+      <h2 class="grow">{t("Historique")}</h2>
+      {#if app.past.length}<button class="ghost small" onclick={async () => { await app.run(api.clearTransferHistory()); app.refreshHistory(); }}>{t("Effacer l'historique")}</button>{/if}
     </div>
     {#if !app.past.length}
-      <p class="muted">Aucun transfert pour l'instant. Les fichiers envoyés et reçus apparaîtront ici.</p>
+      <p class="muted">{t("Aucun transfert pour l'instant. Les fichiers envoyés et reçus apparaîtront ici.")}</p>
     {/if}
-    {#each app.past as t (t.id)}
+    {#each app.past as tr (tr.id)}
       <div class="hist row">
-        <span class="dir small">{t.outgoing ? "Envoyé" : "Reçu"}</span>
+        <span class="dir small">{tr.outgoing ? t("Envoyé") : t("Reçu")}</span>
         <div class="grow stack tight">
-          <span class="ellipsis">{t.files.length === 1 ? t.files[0].rel_path : `${t.files.length} fichiers`}</span>
-          <span class="muted small">{app.name(t.device_id)}, {bytes(t.total_bytes)}, {ago(t.created_at)}</span>
+          <span class="ellipsis">{tr.files.length === 1 ? tr.files[0].rel_path : t("{n} fichiers", { n: tr.files.length })}</span>
+          <span class="muted small">{app.name(tr.device_id)}, {bytes(tr.total_bytes)}, {ago(tr.created_at)}</span>
         </div>
-        <span class="small" class:muted={t.state === "completed"} class:err={t.state === "failed"}>{STATE_LABEL[t.state] ?? t.state}</span>
-        {#if !t.outgoing && t.files[0]?.final_path}
-          <button class="ghost small" onclick={() => reveal(t.files[0].final_path)}>Afficher</button>
+        <span class="small" class:muted={tr.state === "completed"} class:err={tr.state === "failed"}>{stateLabel(tr.state)}</span>
+        {#if !tr.outgoing && tr.files[0]?.final_path}
+          <button class="ghost small" onclick={() => reveal(tr.files[0].final_path)}>{t("Afficher")}</button>
         {/if}
       </div>
     {/each}

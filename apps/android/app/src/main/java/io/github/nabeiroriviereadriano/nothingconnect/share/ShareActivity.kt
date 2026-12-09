@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.share
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -50,7 +52,7 @@ class ShareActivity : ComponentActivity() {
         if (!ready && System.currentTimeMillis() < deadline) {
             if (!waitingShown) {
                 waitingShown = true
-                Toast.makeText(this, "Connexion au PC…", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, tr("Connexion au PC…"), Toast.LENGTH_SHORT).show()
             }
             main.postDelayed({ pick() }, 250)
             return
@@ -58,14 +60,16 @@ class ShareActivity : ComponentActivity() {
         when {
             target != null -> { share(target); finish() }
             pcs.isEmpty() || wanted != null -> finishWith(
-                "${wanted?.let { id -> Core.devices.value.firstOrNull { it.id == id }?.name } ?: "Aucun PC"} n'est pas connecté. Ouvrez NOTHING CONNECT sur le PC, sur le même Wi-Fi ou par câble.",
+                wanted?.let { id -> Core.devices.value.firstOrNull { it.id == id }?.name }
+                    ?.let { tr("{nom} n'est pas connecté. Ouvrez NOTHING CONNECT sur le PC, sur le même Wi-Fi ou par câble.", "nom" to it) }
+                    ?: tr("Aucun PC n'est connecté. Ouvrez NOTHING CONNECT sur le PC, sur le même Wi-Fi ou par câble."),
             )
             pcs.size == 1 -> { share(pcs[0]); finish() }
             else -> setContent {
                 NcTheme {
                     AlertDialog(
                         onDismissRequest = { finish() },
-                        title = { Text("Envoyer à") },
+                        title = { Text(tr("Envoyer à")) },
                         text = {
                             Column {
                                 pcs.forEach { pc ->
@@ -74,7 +78,7 @@ class ShareActivity : ComponentActivity() {
                             }
                         },
                         confirmButton = {},
-                        dismissButton = { TextButton(onClick = { finish() }) { Text("Annuler") } },
+                        dismissButton = { TextButton(onClick = { finish() }) { Text(tr("Annuler")) } },
                     )
                 }
             }
@@ -103,13 +107,13 @@ class ShareActivity : ComponentActivity() {
         }
         val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.trim()
         if (text.isNullOrEmpty()) {
-            Toast.makeText(this, "Rien à envoyer.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, tr("Rien à envoyer."), Toast.LENGTH_SHORT).show()
             return
         }
         // « Titre de la vidéo https://youtu.be/… » (YouTube, navigateurs…) compte comme un lien.
         val isLink = Regex("(?i)\\bhttps?://\\S+").containsMatchIn(text)
         Core.send(pc.id, JSONObject().put("t", "share").put("kind", if (isLink) "link" else "text").put("content", text))
-        Toast.makeText(this, "Envoyé à ${pc.name}", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, tr("Envoyé à {nom}", "nom" to pc.name), Toast.LENGTH_SHORT).show()
     }
 
     /**
@@ -125,7 +129,7 @@ class ShareActivity : ComponentActivity() {
             NamedInput(path = "/proc/self/fd/${pfd.fd}", name = displayName(uri))
         }
         if (inputs.isEmpty()) {
-            Toast.makeText(this, "Impossible de lire ces fichiers.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, tr("Impossible de lire ces fichiers."), Toast.LENGTH_LONG).show()
             return
         }
         val id = Core.sendFiles(pc.id, inputs)
@@ -133,7 +137,7 @@ class ShareActivity : ComponentActivity() {
             pfds.forEach { runCatching { it.close() } }
         } else {
             OpenFiles.hold(id, pfds)
-            Toast.makeText(this, "Envoi vers ${pc.name}…", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, tr("Envoi vers {nom}…", "nom" to pc.name), Toast.LENGTH_SHORT).show()
         }
     }
 

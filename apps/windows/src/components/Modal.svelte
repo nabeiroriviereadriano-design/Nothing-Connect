@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n.svelte";
   import type { Snippet } from "svelte";
   let { title, onclose, children }: { title: string; onclose?: () => void; children: Snippet } = $props();
   let dlg: HTMLDialogElement;

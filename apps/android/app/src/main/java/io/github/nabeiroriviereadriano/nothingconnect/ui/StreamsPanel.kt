@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.ui
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
@@ -36,30 +38,30 @@ fun StreamsPanel(online: List<PcDevice>) {
     val control = remember(tick) { ControlService.instance != null }
 
     Panel {
-        Text("Écran, son et presse-papiers", style = MaterialTheme.typography.titleMedium)
+        Text(tr("Écran, son et presse-papiers"), style = MaterialTheme.typography.titleMedium)
         Text(
-            "Depuis le PC : page Miroir pour voir ce téléphone (et l'entendre), page Écran étendu pour en faire un second écran. Le téléphone demande votre accord à chaque diffusion.",
+            tr("Depuis le PC : page Miroir pour voir ce téléphone (et l'entendre), page Écran étendu pour en faire un second écran. Le téléphone demande votre accord à chaque diffusion."),
             color = Nc.Muted,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatusDot(control)
-            Text(if (control) "Contrôle depuis le PC activé" else "Contrôle depuis le PC désactivé")
+            Text(if (control) tr("Contrôle depuis le PC activé") else tr("Contrôle depuis le PC désactivé"))
         }
         if (!control) {
             Text(
-                "Pour toucher et taper sur le téléphone depuis le PC, activez « NOTHING CONNECT : contrôle depuis le PC » dans Accessibilité. " +
-                    "Si l'option est grisée : Paramètres › Applications › NOTHING CONNECT › menu ⋮ › Autoriser les paramètres restreints.",
+                tr("Pour toucher et taper sur le téléphone depuis le PC, activez « NOTHING CONNECT : contrôle depuis le PC » dans Accessibilité. ") +
+                    tr("Si l'option est grisée : Paramètres › Applications › NOTHING CONNECT › menu ⋮ › Autoriser les paramètres restreints."),
                 color = Nc.Muted,
             )
-            Secondary("Ouvrir Accessibilité") { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+            Secondary(tr("Ouvrir Accessibilité")) { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         }
-        SwitchRow("Son du PC sur ce téléphone", "Le son de Windows sort par le téléphone (écouteurs, enceinte).", pcAudio) { on ->
+        SwitchRow(tr("Son du PC sur ce téléphone"), tr("Le son de Windows sort par le téléphone (écouteurs, enceinte)."), pcAudio) { on ->
             val pc = online.firstOrNull()
             if (on && pc != null) Streams.requestPcAudio(pc.id) else Streams.stopPcAudio()
         }
-        Secondary("Envoyer le presse-papiers au PC", enabled = online.isNotEmpty()) {
+        Secondary(tr("Envoyer le presse-papiers au PC"), enabled = online.isNotEmpty()) {
             ctx.startActivity(Intent(ctx, ClipboardSendActivity::class.java))
         }
-        Text("Astuce : ajoutez la tuile « Presse-papiers → PC » aux réglages rapides.", color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
+        Text(tr("Astuce : ajoutez la tuile « Presse-papiers → PC » aux réglages rapides."), color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
     }
 }

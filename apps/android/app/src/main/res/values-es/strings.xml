@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOTHING CONNECT</string>
+    <string name="share_label">Enviar al PC</string>
+    <string name="control_label">NOTHING CONNECT: control desde el PC</string>
+    <string name="control_description">Permite tocar, deslizar, volver atrás y escribir texto en este teléfono desde el PC vinculado mientras su pantalla se muestra en el PC. El servicio solo actúa por orden de sus PC vinculados, mediante una conexión cifrada de extremo a extremo, y no graba ni transmite el contenido de las aplicaciones. Desactívelo aquí en cualquier momento.</string>
+    <string name="clipboard_tile">Portapapeles → PC</string>
+    <string name="shortcut_presenter">Presentación</string>
+</resources>

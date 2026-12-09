@@ -63,6 +63,8 @@ android {
         buildConfig = true
     }
     packaging { jniLibs { useLegacyPackaging = false } }
+    // Traductions partagées avec l'application PC (i18n/strings.json à la racine du dépôt).
+    sourceSets { getByName("main") { assets.srcDir("../../../i18n") } }
     lint {
         // Les erreurs de lint sont publiées dans le rapport CI sans bloquer la livraison.
         abortOnError = false

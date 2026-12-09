@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.service
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.app.NotificationManager
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -53,7 +55,7 @@ class ConnectionService : LifecycleService() {
     override fun onCreate() {
         super.onCreate()
         ServiceCompat.startForeground(
-            this, Notifs.ID_SERVICE, Notifs.service(this, "Recherche du PC…"),
+            this, Notifs.ID_SERVICE, Notifs.service(this, tr("Recherche du PC…")),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE,
         )
         // Nécessaire à la découverte mDNS du PC sur le Wi-Fi.
@@ -100,8 +102,8 @@ class ConnectionService : LifecycleService() {
     private fun updateText() {
         val c = Core.connected.value
         val text = when {
-            c.isEmpty() -> "En attente d'un PC associé sur le Wi-Fi"
-            else -> "Connecté à " + Core.devices.value.filter { it.id in c.keys }.joinToString { it.name }
+            c.isEmpty() -> tr("En attente d'un PC associé sur le Wi-Fi")
+            else -> tr("Connecté à {noms}", "noms" to Core.devices.value.filter { it.id in c.keys }.joinToString { it.name })
         }
         getSystemService(NotificationManager::class.java).notify(Notifs.ID_SERVICE, Notifs.service(this, text))
     }
@@ -150,11 +152,11 @@ class ConnectionService : LifecycleService() {
                 this, content.hashCode(), Intent(Intent.ACTION_VIEW, Uri.parse(content)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_IMMUTABLE,
             )
-            Notifs.simple(this, "Lien reçu du PC", content, pi)
+            Notifs.simple(this, tr("Lien reçu du PC"), content, pi)
         } else {
             // Écrire dans le presse-papiers est autorisé en arrière-plan (seule la lecture est restreinte).
             getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("NOTHING CONNECT", content))
-            Notifs.simple(this, "Texte reçu du PC (copié)", content)
+            Notifs.simple(this, tr("Texte reçu du PC (copié)"), content)
         }
     }
 

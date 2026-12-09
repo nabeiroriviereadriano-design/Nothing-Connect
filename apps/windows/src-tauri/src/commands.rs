@@ -91,7 +91,16 @@ fn qr(text: &str) -> Option<String> {
 
 #[tauri::command]
 fn qr_svg(text: String) -> R<String> {
-    qr(&text).ok_or_else(|| "QR code impossible".into())
+    qr(&text).ok_or_else(|| crate::i18n::t("QR code impossible"))
+}
+
+/// Langue de l'interface (déjà résolue : réglage ou langue de Windows) pour les textes affichés
+/// par Windows : notifications, menu de la zone de notification.
+#[tauri::command]
+fn i18n_set(lang: String) {
+    if crate::i18n::set_lang(&lang) {
+        crate::tray::relabel();
+    }
 }
 
 /// Taille de l'interface (zoom de la fenêtre, 1 = normale).
@@ -121,7 +130,7 @@ fn shares_clear() {
 #[tauri::command]
 fn shares_open(app: tauri::AppHandle, url: String) -> R<()> {
     use tauri_plugin_opener::OpenerExt;
-    let url = crate::links::extract_url(&url).ok_or("lien invalide")?;
+    let url = crate::links::extract_url(&url).ok_or_else(|| crate::i18n::t("Lien invalide"))?;
     app.opener().open_url(url, None::<&str>).map_err(e)
 }
 
@@ -625,7 +634,7 @@ fn ui_prefs_get(s: State<AppState>) -> serde_json::Value {
 #[tauri::command]
 fn ui_prefs_set(s: State<AppState>, prefs: serde_json::Value) -> R<()> {
     if !prefs.is_object() {
-        return Err("réglages invalides".into());
+        return Err(crate::i18n::t("Réglages invalides"));
     }
     // Écriture atomique : fichier temporaire puis renommage.
     let path = s.data_dir.join("ui-prefs.json");
@@ -782,5 +791,6 @@ pub fn handler() -> impl Fn(tauri::ipc::Invoke) -> bool + Send + Sync + 'static 
         hotkey_presets,
         ui_zoom,
         qr_svg,
+        i18n_set,
     ]
 }

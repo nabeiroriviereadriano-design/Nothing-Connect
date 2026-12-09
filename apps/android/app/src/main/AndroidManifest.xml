@@ -103,7 +103,7 @@
         <activity
             android:name=".ui.PresenterActivity"
             android:exported="false"
-            android:label="Présentation"
+            android:label="@string/shortcut_presenter"
             android:theme="@style/Theme.NothingConnect" />
 
         <!-- Envoi du presse-papiers (lecture permise uniquement au premier plan). -->

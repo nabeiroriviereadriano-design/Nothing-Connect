@@ -1,5 +1,15 @@
 # Notes de version
 
+## 0.7.0
+
+- **Télécommande de présentation** (téléphone : écran « Télécommande de présentation », aussi en raccourci de l'icône) : diapositive suivante et précédente, lancer, lancer depuis la diapositive actuelle, écran noir, terminer. Les **touches de volume + et −** changent de diapositive tant que la télécommande est ouverte. Chronomètre avec objectif de durée et vibration. Fonctionne avec PowerPoint, Google Slides, les lecteurs PDF…
+- **Clic droit › Envoyer au téléphone** sur les fichiers et dossiers dans l'Explorateur (sous Windows 11 : « Afficher plus d'options »).
+- **Raccourci clavier global** (Ctrl+Alt+P par défaut, modifiable) : envoie au téléphone ce qui est copié — texte, lien, fichiers copiés dans l'Explorateur ou image (capture Win+Maj+S) — même fenêtre fermée.
+- **Mode économie de batterie** pour l'écran étendu : sous 20 % hors charge, 30 images/s et qualité réduite ; retour normal à 25 % ou dès que le téléphone charge. Réglage « Batterie faible ».
+- **Assistant de premier lancement** sur le PC : pare-feu, appli Android (QR code de téléchargement ou installation par câble), association, options (outils USB, pilote d'écran). Relançable depuis les Paramètres.
+- **Thème clair** (ou celui de Windows) et **taille du texte** (normale, grande, très grande).
+- **5 langues** : français, anglais, espagnol, allemand, italien, sur le PC et sur le téléphone (Paramètres › Langue ; par défaut celle du système). Les notifications Windows et les messages envoyés par le téléphone suivent la langue du PC.
+
 ## 0.6.0
 
 - **Liens partagés ouverts sur le PC** : sur le téléphone, Partager › NOTHING CONNECT depuis YouTube, le navigateur, Maps… et le lien s'ouvre dans le navigateur du PC. Réglage « Quand un lien arrive » : l'ouvrir ou le copier. Les partages « titre + lien » sont reconnus. Seuls les liens http et https sont ouverts.

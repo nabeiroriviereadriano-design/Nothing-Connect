@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.ui
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.content.ComponentName
@@ -13,6 +15,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -76,10 +81,10 @@ fun Permissions() {
     }
     if (notifAccess && dnd && battery) return
     Panel {
-        Text("Autorisations", style = MaterialTheme.typography.titleMedium)
+        Text(tr("Autorisations"), style = MaterialTheme.typography.titleMedium)
         if (!notifAccess) {
-            Text("Accès aux notifications : pour afficher vos notifications et contrôler la musique depuis le PC.", color = Nc.Muted)
-            Secondary("Autoriser l'accès") {
+            Text(tr("Accès aux notifications : pour afficher vos notifications et contrôler la musique depuis le PC."), color = Nc.Muted)
+            Secondary(tr("Autoriser l'accès")) {
                 val intent = if (Build.VERSION.SDK_INT >= 30) {
                     Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
                         Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, ComponentName(ctx, NotifListener::class.java).flattenToString())
@@ -90,14 +95,14 @@ fun Permissions() {
             }
         }
         if (!battery) {
-            Text("Sans restriction de batterie : pour que la connexion tienne quand le téléphone est en veille. Android peut sinon couper l'application.", color = Nc.Muted)
-            Secondary("Ne pas restreindre") {
+            Text(tr("Sans restriction de batterie : pour que la connexion tienne quand le téléphone est en veille. Android peut sinon couper l'application."), color = Nc.Muted)
+            Secondary(tr("Ne pas restreindre")) {
                 ctx.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${ctx.packageName}")))
             }
         }
         if (!dnd) {
-            Text("Accès « Ne pas déranger » (facultatif) : pour l'activer depuis le PC.", color = Nc.Muted)
-            Secondary("Autoriser") { ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
+            Text(tr("Accès « Ne pas déranger » (facultatif) : pour l'activer depuis le PC."), color = Nc.Muted)
+            Secondary(tr("Autoriser")) { ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
         }
     }
 }
@@ -115,59 +120,84 @@ fun SettingsScreen() {
     var progress by remember { mutableFloatStateOf(-1f) }
     var removing by remember { mutableStateOf<String?>(null) }
 
-    Text("Réglages", style = MaterialTheme.typography.headlineMedium)
+    Text(tr("Réglages"), style = MaterialTheme.typography.headlineMedium)
     Panel {
-        SwitchRow("Rester connecté en arrière-plan", "Notification permanente discrète tant que c'est activé.", service) {
+        Text(tr("Langue"))
+        var language by remember { mutableStateOf(Core.prefs.language) }
+        androidx.compose.foundation.layout.Row(
+            Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+        ) {
+            io.github.nabeiroriviereadriano.nothingconnect.core.I18n.LANGUAGES.forEach { (code, label) ->
+                val on = code == language
+                androidx.compose.foundation.layout.Box(
+                    Modifier
+                        .background(if (on) Nc.White else Nc.Surface2, androidx.compose.foundation.shape.RoundedCornerShape(50))
+                        .clickable {
+                            language = code
+                            Core.prefs.language = code
+                            io.github.nabeiroriviereadriano.nothingconnect.core.I18n.apply(code)
+                            io.github.nabeiroriviereadriano.nothingconnect.core.Notifs.createChannels(ctx)
+                        }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                ) {
+                    Text(label.ifEmpty { tr("Langue du téléphone") }, color = if (on) Nc.Black else Nc.White)
+                }
+            }
+        }
+    }
+    Panel {
+        SwitchRow(tr("Rester connecté en arrière-plan"), tr("Notification permanente discrète tant que c'est activé."), service) {
             service = it
             Core.prefs.serviceEnabled = it
             if (it) ConnectionService.start(ctx) else ConnectionService.stop(ctx)
         }
-        SwitchRow("Envoyer les notifications au PC", "Le choix des applications se fait depuis le PC.", shareNotifs) {
+        SwitchRow(tr("Envoyer les notifications au PC"), tr("Le choix des applications se fait depuis le PC."), shareNotifs) {
             shareNotifs = it
             Core.prefs.shareNotifications = it
         }
-        SwitchRow("Recevoir le presse-papiers du PC", "Quand le partage du presse-papiers est activé sur le PC, le texte copié sur le PC est copié ici.", clip) {
+        SwitchRow(tr("Recevoir le presse-papiers du PC"), tr("Quand le partage du presse-papiers est activé sur le PC, le texte copié sur le PC est copié ici."), clip) {
             clip = it
             Core.prefs.receiveClipboard = it
         }
     }
     Panel {
-        Text("PC associés", style = MaterialTheme.typography.titleMedium)
+        Text(tr("PC associés"), style = MaterialTheme.typography.titleMedium)
         devices.forEach { pc ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(pc.name)
-                    Text("Version ${pc.appVersion ?: "inconnue"}", color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
+                    Text(tr("Version {version}", "version" to (pc.appVersion ?: tr("inconnue"))), color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
                 }
-                TextButton({ removing = pc.id }) { Text("Supprimer", color = Nc.Red) }
+                TextButton({ removing = pc.id }) { Text(tr("Supprimer"), color = Nc.Red) }
             }
         }
-        Text("Empreinte de ce téléphone : ${Core.node.fingerprint()}", color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
+        Text(tr("Empreinte de ce téléphone : {empreinte}", "empreinte" to Core.node.fingerprint()), color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
     }
     Panel {
-        Text("Mises à jour", style = MaterialTheme.typography.titleMedium)
+        Text(tr("Mises à jour"), style = MaterialTheme.typography.titleMedium)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Version installée", color = Nc.Muted)
+            Text(tr("Version installée"), color = Nc.Muted)
             DotText(BuildConfig.VERSION_NAME.replace('.', ' '), dot = 3.dp)
         }
         updateText?.let { Text(it, color = Nc.Muted) }
         if (progress >= 0f) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(), color = Nc.White, trackColor = Nc.Line)
         val rel = release
         if (rel == null) {
-            Secondary("Rechercher une mise à jour") {
-                updateText = "Recherche…"
+            Secondary(tr("Rechercher une mise à jour")) {
+                updateText = tr("Recherche…")
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { Updater.check() } }
                     release = r.getOrNull()
                     updateText = when {
-                        r.isFailure -> "Vérification impossible : ${r.exceptionOrNull()?.message}"
-                        release == null -> "Vous avez la dernière version."
-                        else -> "Version ${release!!.version} disponible. Vos PC associés et réglages sont conservés."
+                        r.isFailure -> tr("Vérification impossible : {erreur}", "erreur" to r.exceptionOrNull()?.message)
+                        release == null -> tr("Vous avez la dernière version.")
+                        else -> tr("Version {version} disponible. Vos PC associés et réglages sont conservés.", "version" to release!!.version)
                     }
                 }
             }
         } else {
-            Primary("Installer la version ${rel.version}", enabled = progress < 0f) {
+            Primary(tr("Installer la version {version}", "version" to rel.version), enabled = progress < 0f) {
                 progress = 0f
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { Updater.downloadAndInstall(ctx, rel) { p -> progress = p } } }
@@ -180,10 +210,10 @@ fun SettingsScreen() {
     removing?.let { id ->
         AlertDialog(
             onDismissRequest = { removing = null },
-            title = { Text("Supprimer ce PC ?") },
-            text = { Text("Les clés sont révoquées des deux côtés. Il faudra l'associer à nouveau.") },
-            confirmButton = { TextButton({ Core.call { Core.node.removeDevice(id) }; removing = null }) { Text("Supprimer", color = Nc.Red) } },
-            dismissButton = { TextButton({ removing = null }) { Text("Annuler") } },
+            title = { Text(tr("Supprimer ce PC ?")) },
+            text = { Text(tr("Les clés sont révoquées des deux côtés. Il faudra l'associer à nouveau.")) },
+            confirmButton = { TextButton({ Core.call { Core.node.removeDevice(id) }; removing = null }) { Text(tr("Supprimer"), color = Nc.Red) } },
+            dismissButton = { TextButton({ removing = null }) { Text(tr("Annuler")) } },
         )
     }
 }

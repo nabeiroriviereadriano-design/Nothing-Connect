@@ -1,4 +1,5 @@
 <script lang="ts" generics="T extends string | number | boolean">
+  import { t } from "../lib/i18n.svelte";
   // Choix exclusif compact (groupe radio accessible au clavier : flèches gauche/droite).
   let { label, options, value, onchange, disabled = false }: {
     label: string;

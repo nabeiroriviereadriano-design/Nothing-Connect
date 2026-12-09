@@ -98,16 +98,16 @@ impl EventSink for TauriSink {
                 let body = if files.len() == 1 {
                     files[0].rel_path.clone()
                 } else {
-                    format!("{} fichiers", files.len())
+                    crate::i18n::tf("{n} fichiers", &[("n", &files.len().to_string())])
                 };
                 self.toast(
-                    "Fichiers entrants — ouvrez NOTHING CONNECT pour accepter",
+                    &crate::i18n::t("Fichiers entrants — ouvrez NOTHING CONNECT pour accepter"),
                     Some(&body),
                 );
                 crate::tray::show_main(&self.app);
             }
             Event::PairingRequest { device, .. } => {
-                self.toast("Demande d'association", Some(&device.name));
+                self.toast(&crate::i18n::t("Demande d'association"), Some(&device.name));
                 crate::tray::show_main(&self.app);
             }
             Event::TransferFinished {
@@ -115,7 +115,7 @@ impl EventSink for TauriSink {
                 state: TransferState::Completed,
                 ..
             } => {
-                self.toast("Réception terminée", None);
+                self.toast(&crate::i18n::t("Réception terminée"), None);
             }
             Event::Clipboard { content, .. } if s.clipboard_sync => {
                 crate::clipboard::apply_remote(content)
@@ -201,10 +201,10 @@ impl EventSink for TauriSink {
                 if !opened {
                     crate::clipboard::apply_remote(url.as_deref().unwrap_or(content));
                     self.toast(
-                        if url.is_some() {
-                            "Lien reçu du téléphone (copié)"
+                        &if url.is_some() {
+                            crate::i18n::t("Lien reçu du téléphone (copié)")
                         } else {
-                            "Texte reçu du téléphone (copié)"
+                            crate::i18n::t("Texte reçu du téléphone (copié)")
                         },
                         Some(&content.chars().take(120).collect::<String>()),
                     );

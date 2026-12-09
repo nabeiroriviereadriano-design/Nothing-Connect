@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOTHING CONNECT</string>
+    <string name="share_label">An PC senden</string>
+    <string name="control_label">NOTHING CONNECT: Steuerung vom PC</string>
+    <string name="control_description">Ermöglicht es, dieses Telefon vom gekoppelten PC aus zu berühren, zu wischen, zurückzugehen und Text einzugeben, während sein Bildschirm auf dem PC angezeigt wird. Der Dienst handelt nur auf Befehl Ihrer gekoppelten PCs über eine Ende-zu-Ende-verschlüsselte Verbindung und zeichnet keine App-Inhalte auf und überträgt sie nicht. Hier jederzeit deaktivierbar.</string>
+    <string name="clipboard_tile">Zwischenablage → PC</string>
+    <string name="shortcut_presenter">Präsentation</string>
+</resources>

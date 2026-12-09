@@ -22,18 +22,18 @@ object Notifs {
 
     fun createChannels(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CH_SERVICE, "Connexion au PC", NotificationManager.IMPORTANCE_MIN).apply {
-            description = "Indique que NOTHING CONNECT maintient la connexion en arrière-plan."
+        nm.createNotificationChannel(NotificationChannel(CH_SERVICE, tr("Connexion au PC"), NotificationManager.IMPORTANCE_MIN).apply {
+            description = tr("Indique que NOTHING CONNECT maintient la connexion en arrière-plan.")
             setShowBadge(false)
         })
-        nm.createNotificationChannel(NotificationChannel(CH_TRANSFER, "Transferts", NotificationManager.IMPORTANCE_LOW).apply {
-            description = "Progression des envois et réceptions de fichiers."
+        nm.createNotificationChannel(NotificationChannel(CH_TRANSFER, tr("Transferts"), NotificationManager.IMPORTANCE_LOW).apply {
+            description = tr("Progression des envois et réceptions de fichiers.")
         })
-        nm.createNotificationChannel(NotificationChannel(CH_INCOMING, "Demandes et réceptions", NotificationManager.IMPORTANCE_HIGH).apply {
-            description = "Fichiers à accepter, liens et textes reçus du PC."
+        nm.createNotificationChannel(NotificationChannel(CH_INCOMING, tr("Demandes et réceptions"), NotificationManager.IMPORTANCE_HIGH).apply {
+            description = tr("Fichiers à accepter, liens et textes reçus du PC.")
         })
-        nm.createNotificationChannel(NotificationChannel(CH_STREAM, "Écran et son partagés", NotificationManager.IMPORTANCE_LOW).apply {
-            description = "Indique que l'écran ou le son du téléphone est diffusé vers le PC."
+        nm.createNotificationChannel(NotificationChannel(CH_STREAM, tr("Écran et son partagés"), NotificationManager.IMPORTANCE_LOW).apply {
+            description = tr("Indique que l'écran ou le son du téléphone est diffusé vers le PC.")
         })
     }
 
@@ -54,7 +54,7 @@ object Notifs {
             .setContentText(text)
             .setOngoing(true)
             .setContentIntent(openApp(ctx))
-            .addAction(0, "Arrêter", action(ctx, ActionReceiver.STOP_SERVICE, "", 1))
+            .addAction(0, tr("Arrêter"), action(ctx, ActionReceiver.STOP_SERVICE, "", 1))
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
 
@@ -63,12 +63,12 @@ object Notifs {
         val id = 1000 + (t.id.hashCode() and 0xffff)
         val finished = t.state in setOf("completed", "failed", "cancelled", "rejected")
         val title = when {
-            t.state == "completed" -> if (t.outgoing) "Envoi terminé" else "Fichier reçu"
-            t.state == "failed" -> "Transfert échoué"
-            t.state == "cancelled" || t.state == "rejected" -> "Transfert annulé"
-            t.state == "paused" -> "Transfert en pause"
-            t.state == "interrupted" -> "Transfert interrompu, reprise à la reconnexion"
-            else -> if (t.outgoing) "Envoi vers le PC" else "Réception depuis le PC"
+            t.state == "completed" -> if (t.outgoing) tr("Envoi terminé") else tr("Fichier reçu")
+            t.state == "failed" -> tr("Transfert échoué")
+            t.state == "cancelled" || t.state == "rejected" -> tr("Transfert annulé")
+            t.state == "paused" -> tr("Transfert en pause")
+            t.state == "interrupted" -> tr("Transfert interrompu, reprise à la reconnexion")
+            else -> if (t.outgoing) tr("Envoi vers le PC") else tr("Réception depuis le PC")
         }
         val pct = if (t.total > 0) ((t.done * 100) / t.total).toInt() else 0
         val b = NotificationCompat.Builder(ctx, CH_TRANSFER)
@@ -80,9 +80,9 @@ object Notifs {
             .setOngoing(!finished)
         if (!finished) {
             b.setProgress(100, pct, false)
-            if (t.state == "running") b.addAction(0, "Pause", action(ctx, ActionReceiver.PAUSE, t.id, id))
-            if (t.state == "paused") b.addAction(0, "Reprendre", action(ctx, ActionReceiver.RESUME, t.id, id))
-            b.addAction(0, "Annuler", action(ctx, ActionReceiver.CANCEL, t.id, id + 1))
+            if (t.state == "running") b.addAction(0, tr("Pause"), action(ctx, ActionReceiver.PAUSE, t.id, id))
+            if (t.state == "paused") b.addAction(0, tr("Reprendre"), action(ctx, ActionReceiver.RESUME, t.id, id))
+            b.addAction(0, tr("Annuler"), action(ctx, ActionReceiver.CANCEL, t.id, id + 1))
         } else {
             b.setAutoCancel(true)
         }
@@ -91,15 +91,14 @@ object Notifs {
 
     fun incoming(ctx: Context, i: IncomingUi, pcName: String) {
         val id = 2000 + (i.id.hashCode() and 0xffff)
-        val what = if (i.files.size == 1) i.files[0] else "${i.files.size} fichiers"
         val n = NotificationCompat.Builder(ctx, CH_INCOMING)
             .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle("$pcName veut vous envoyer $what")
-            .setContentText("Appuyez sur Accepter pour recevoir.")
+            .setContentTitle(if (i.files.size == 1) tr("{nom} veut vous envoyer {fichier}", "nom" to pcName, "fichier" to i.files[0]) else tr("{nom} veut vous envoyer {n} fichiers", "nom" to pcName, "n" to i.files.size))
+            .setContentText(tr("Appuyez sur Accepter pour recevoir."))
             .setContentIntent(openApp(ctx))
             .setAutoCancel(true)
-            .addAction(0, "Accepter", action(ctx, ActionReceiver.ACCEPT, i.id, id))
-            .addAction(0, "Refuser", action(ctx, ActionReceiver.REJECT, i.id, id + 1))
+            .addAction(0, tr("Accepter"), action(ctx, ActionReceiver.ACCEPT, i.id, id))
+            .addAction(0, tr("Refuser"), action(ctx, ActionReceiver.REJECT, i.id, id + 1))
             .build()
         runCatching { ctx.getSystemService(NotificationManager::class.java).notify(id, n) }
     }

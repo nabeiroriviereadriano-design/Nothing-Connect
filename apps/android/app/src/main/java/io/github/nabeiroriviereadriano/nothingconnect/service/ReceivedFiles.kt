@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.service
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.tr
+
 import android.content.ContentValues
 import android.content.Context
 import android.provider.MediaStore
@@ -38,7 +40,7 @@ class ReceivedFiles(private val ctx: Context) {
             file.delete()
         } catch (ex: Exception) {
             resolver.delete(uri, null, null)
-            Core.messages.tryEmit("Impossible d'enregistrer ${file.name} dans Téléchargements : ${ex.message}. Le fichier reste dans le dossier de l'application.")
+            Core.messages.tryEmit(tr("Impossible d'enregistrer {fichier} dans Téléchargements : {erreur}. Le fichier reste dans le dossier de l'application.", "fichier" to file.name, "erreur" to ex.message))
         }
     }
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n.svelte";
   import { onDestroy } from "svelte";
   import Modal from "./Modal.svelte";
   import { app } from "../lib/state.svelte";
@@ -11,7 +12,7 @@
 
   async function allowFirewall() {
     fixing = true;
-    const ok = await app.run(api.firewallAllow(), "NOTHING CONNECT est autorisé dans le pare-feu");
+    const ok = await app.run(api.firewallAllow(), t("NOTHING CONNECT est autorisé dans le pare-feu"));
     fixing = false;
     if (ok !== undefined) fw = await api.firewallStatus().catch(() => fw);
   }
@@ -33,44 +34,44 @@
   onDestroy(() => clearInterval(timer));
 </script>
 
-<Modal title="Associer un téléphone" onclose={close}>
+<Modal title={t("Associer un téléphone")} onclose={close}>
   {#if view}
     {#if left > 0}
-      <p class="muted">Dans l'application Android, touchez « Associer un PC », puis scannez ce QR code ou saisissez le code.</p>
+      <p class="muted">{t("Dans l'application Android, touchez « Associer un PC », puis scannez ce QR code ou saisissez le code.")}</p>
       <div class="pair">
-        {#if view.qr_svg}<div class="qr" aria-label="QR code d'association">{@html view.qr_svg}</div>{/if}
+        {#if view.qr_svg}<div class="qr" aria-label={t("QR code d'association")}>{@html view.qr_svg}</div>{/if}
         <div class="stack">
           <span class="dot code" aria-label={`Code ${view.code.split("").join(" ")}`}>{view.code.slice(0, 3)} {view.code.slice(3)}</span>
-          <span class="muted small">Expire dans {left} s</span>
-          {#if view.address}<span class="muted small">Adresse du PC : {view.address}</span>{/if}
-          <span class="muted small">Empreinte : {view.fingerprint}</span>
+          <span class="muted small">{t("Expire dans {n} s", { n: left })}</span>
+          {#if view.address}<span class="muted small">{t("Adresse du PC : {adresse}", { adresse: view.address })}</span>{/if}
+          <span class="muted small">{t("Empreinte : {empreinte}", { empreinte: view.fingerprint })}</span>
         </div>
       </div>
       {#if fw?.needs_fix}
         <div class="fw">
-          <p><b>Le pare-feu Windows peut bloquer le téléphone.</b></p>
+          <p><b>{t("Le pare-feu Windows peut bloquer le téléphone.")}</b></p>
           <p class="muted small">
-            {fw.blocked ? "Une règle du pare-feu bloque NOTHING CONNECT (souvent créée en refusant la fenêtre de Windows)." : "Ce réseau est classé « Public » (partage de connexion, Wi-Fi public) : Windows y bloque les connexions entrantes."}
+            {fw.blocked ? t("Une règle du pare-feu bloque NOTHING CONNECT (souvent créée en refusant la fenêtre de Windows).") : t("Ce réseau est classé « Public » (partage de connexion, Wi-Fi public) : Windows y bloque les connexions entrantes.")}
             Autorisez NOTHING CONNECT pour que le téléphone puisse se connecter ; Windows demande une confirmation.
           </p>
-          <div><button class="primary" disabled={fixing} onclick={allowFirewall}>{fixing ? "Autorisation…" : "Autoriser dans le pare-feu"}</button></div>
+          <div><button class="primary" disabled={fixing} onclick={allowFirewall}>{fixing ? t("Autorisation…") : t("Autoriser dans le pare-feu")}</button></div>
         </div>
       {:else}
         <details class="help">
-          <summary class="small">Le téléphone ne trouve pas le PC ?</summary>
+          <summary class="small">{t("Le téléphone ne trouve pas le PC ?")}</summary>
           <ul class="small muted">
-            <li>Les deux appareils doivent être sur le même réseau (Wi-Fi, ou partage de connexion du téléphone).</li>
-            <li>Ou branchez le câble USB avec le débogage USB activé : l'association passe alors par le câble.</li>
-            <li><button class="link" disabled={fixing} onclick={allowFirewall}>Autoriser NOTHING CONNECT dans le pare-feu Windows</button></li>
+            <li>{t("Les deux appareils doivent être sur le même réseau (Wi-Fi, ou partage de connexion du téléphone).")}</li>
+            <li>{t("Ou branchez le câble USB avec le débogage USB activé : l'association passe alors par le câble.")}</li>
+            <li><button class="link" disabled={fixing} onclick={allowFirewall}>{t("Autoriser NOTHING CONNECT dans le pare-feu Windows")}</button></li>
           </ul>
         </details>
       {/if}
     {:else}
-      <p>Le code a expiré.</p>
-      <div><button class="primary" onclick={openWindow}>Nouveau code</button></div>
+      <p>{t("Le code a expiré.")}</p>
+      <div><button class="primary" onclick={openWindow}>{t("Nouveau code")}</button></div>
     {/if}
   {/if}
-  <div class="row end"><button onclick={close}>Fermer</button></div>
+  <div class="row end"><button onclick={close}>{t("Fermer")}</button></div>
 </Modal>
 
 <style>

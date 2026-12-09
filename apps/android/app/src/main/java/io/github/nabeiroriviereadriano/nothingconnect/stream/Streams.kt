@@ -1,5 +1,7 @@
 package io.github.nabeiroriviereadriano.nothingconnect.stream
 
+import io.github.nabeiroriviereadriano.nothingconnect.core.trPc
+
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -63,7 +65,7 @@ object Streams {
                     "mirror", "phone_audio" -> ProjectionActivity.request(app, peer, kind, params)
                     "display" -> DisplayActivity.request(app, peer, params)
                     // Son du PC : c'est le PC qui le capture ; demande lancée depuis le téléphone.
-                    else -> Core.send(peer, stopMessage(kind, "Flux non pris en charge par le téléphone"))
+                    else -> Core.send(peer, stopMessage(kind, trPc("Flux non pris en charge par le téléphone")))
                 }
             }
             "stream_stop" -> when (kind) {
@@ -113,7 +115,7 @@ object Streams {
         pcAudio?.stop()
         pcAudio = runCatching { PcAudioPlayer() }.getOrNull()
         pcAudioPeer = if (pcAudio != null) peer else null
-        if (pcAudio == null) Core.send(peer, stopMessage("pc_audio", "Lecture du son impossible sur le téléphone"))
+        if (pcAudio == null) Core.send(peer, stopMessage("pc_audio", trPc("Lecture du son impossible sur le téléphone")))
         Core.pcAudioOn.value = pcAudio != null
     }
 

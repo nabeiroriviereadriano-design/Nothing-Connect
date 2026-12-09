@@ -8,6 +8,7 @@
     "noEmit": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
+    "resolveJsonModule": true,
     "types": ["svelte"]
   },
   "include": ["src/**/*.ts", "src/**/*.svelte"]
