@@ -221,6 +221,8 @@ export const api = {
   sharesOpen: (url: string) => invoke<void>("shares_open", { url }),
   diagnosticExport: () => invoke<string>("diagnostic_export"),
   hotkeyPresets: () => invoke<string[]>("hotkey_presets"),
+  uiZoom: (scale: number) => invoke<void>("ui_zoom", { scale }),
+  qrSvg: (text: string) => invoke<string>("qr_svg", { text }),
   usbToolsInstall: () => invoke<string>("usb_tools_install"),
   uiPrefsSet: (prefs: object) => invoke<void>("ui_prefs_set", { prefs }),
 };

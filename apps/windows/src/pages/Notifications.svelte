@@ -100,7 +100,7 @@
   .tabs button.on { background: var(--white); color: var(--black); }
   .notif { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; }
   .notif img { border-radius: 6px; }
-  .body { color: #d6d6d6; white-space: pre-line; }
+  .body { color: var(--soft); white-space: pre-line; }
   .wrap { flex-wrap: wrap; margin-top: 6px; }
   .hist { padding: 10px 4px; border-bottom: 1px solid var(--line); }
   .appname { width: 130px; flex: none; }

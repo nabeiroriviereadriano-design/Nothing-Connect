@@ -53,6 +53,8 @@ class AppStore {
   incoming = $state<Incoming[]>([]);
   pairingRequest = $state<PairingRequest | null>(null);
   pairingOpen = $state(false);
+  /** Assistant de premier lancement rouvert depuis les Paramètres. */
+  welcomeOpen = $state(false);
   settings = $state<Settings | null>(null);
   refused = $state<Record<string, boolean>>({});
   toasts = $state<Toast[]>([]);

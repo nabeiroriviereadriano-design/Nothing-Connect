@@ -15,8 +15,9 @@
   import Mirror from "./pages/Mirror.svelte";
   import Icon, { type IconName } from "./components/Icon.svelte";
   import Logo from "./components/Logo.svelte";
-  import { loadPrefs } from "./lib/prefs.svelte";
+  import { loadPrefs, prefs } from "./lib/prefs.svelte";
   import PairingDialog from "./components/PairingDialog.svelte";
+  import Welcome from "./components/Welcome.svelte";
   import PairingRequest from "./components/PairingRequest.svelte";
   import { pickAndSend } from "./lib/send";
 
@@ -49,7 +50,11 @@
 
   onMount(() => {
     const un: (() => void)[] = [];
-    Promise.all([app.init(), loadPrefs()]).then(() => (ready = true));
+    Promise.all([app.init(), loadPrefs()]).then(() => {
+      ready = true;
+      // Premier lancement : assistant (une seule fois, ou jusqu'à ce qu'il soit passé).
+      if (!prefs.ui.welcomed && app.devices.length === 0) app.welcomeOpen = true;
+    });
     getCurrentWebview()
       .onDragDropEvent((e) => {
         if (e.payload.type === "over" || e.payload.type === "enter") dragging = true;
@@ -149,6 +154,7 @@
   </div>
 {/if}
 
+{#if app.welcomeOpen}<Welcome onclose={() => (app.welcomeOpen = false)} />{/if}
 {#if app.pairingOpen}<PairingDialog />{/if}
 {#if app.pairingRequest}<PairingRequest />{/if}
 
@@ -160,7 +166,7 @@
 
 <style>
   .shell { display: grid; grid-template-columns: 240px 1fr; height: 100%; }
-  aside { background: #080808; border-right: 1px solid var(--line); padding: 24px 14px 18px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; }
+  aside { background: var(--sidebar); border-right: 1px solid var(--line); padding: 24px 14px 18px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; }
   .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; }
   .word { font-size: 13px; line-height: 1.05; letter-spacing: 0.06em; }
   .device { display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--surface); border-radius: var(--r-mid); }
@@ -180,7 +186,7 @@
   main { overflow-y: auto; padding: 36px 44px 60px; }
   main > :global(*) { max-width: 960px; }
   .update { background: var(--surface); border-radius: var(--r-mid); padding: 12px 12px 12px 18px; margin-bottom: 24px; }
-  .drop { position: fixed; inset: 14px; border: 2px dashed var(--white); border-radius: var(--r-big); background: rgb(0 0 0 / 0.86); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; pointer-events: none; }
+  .drop { position: fixed; inset: 14px; border: 2px dashed var(--white); border-radius: var(--r-big); background: var(--overlay); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; pointer-events: none; }
   .drop .dot { font-size: 64px; }
   .toasts { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 10; }
   .toast { background: var(--white); color: var(--black); padding: 12px 16px; border-radius: var(--r-mid); max-width: 380px; font-size: 14px; }

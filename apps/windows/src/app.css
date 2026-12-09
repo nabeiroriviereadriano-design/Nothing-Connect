@@ -6,12 +6,28 @@
   --line: #2e2e2e;
   --muted: #8e8e8e;
   --red: #d71921;
+  --sidebar: #080808;
+  --overlay: rgb(0 0 0 / 0.86);
+  --soft: #d6d6d6;
   --dot: "Doto", "Space Grotesk", monospace;
   --ui: "Space Grotesk", system-ui, sans-serif;
   --r-big: 28px;
   --r-mid: 16px;
   --r-pill: 999px;
   color-scheme: dark;
+}
+/* Thème clair : mêmes rôles (--black = fond, --white = texte), couleurs inversées. */
+:root[data-theme="light"] {
+  --black: #f4f4f1;
+  --white: #111111;
+  --surface: #ffffff;
+  --surface-2: #e9e9e5;
+  --line: #d3d3ce;
+  --muted: #66665f;
+  --sidebar: #eaeae6;
+  --overlay: rgb(244 244 241 / 0.92);
+  --soft: #2c2c2a;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--black); color: var(--white); }

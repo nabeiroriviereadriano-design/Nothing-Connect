@@ -4,6 +4,7 @@
   import { api, type Settings } from "../lib/api";
   import Toggle from "../components/Toggle.svelte";
   import Segmented from "../components/Segmented.svelte";
+  import { prefs, savePrefs, applyAppearance, type Theme } from "../lib/prefs.svelte";
   import { open, confirm } from "@tauri-apps/plugin-dialog";
   import { enable, disable, isEnabled } from "@tauri-apps/plugin-autostart";
   import { check, type Update } from "@tauri-apps/plugin-updater";
@@ -66,6 +67,13 @@
   api.hotkeyPresets().then((p) => (presets = p)).catch(() => {});
   const keyLabel = (k: string) => k.replace("Space", "Espace");
 
+  function setUi(theme?: Theme, zoom?: number) {
+    if (theme) prefs.ui.theme = theme;
+    if (zoom) prefs.ui.zoom = zoom;
+    savePrefs();
+    applyAppearance();
+  }
+
   let diagBusy = $state(false);
   async function exportDiagnostic() {
     diagBusy = true;
@@ -81,6 +89,20 @@
 
 <div class="stack page">
   <h1>Paramètres</h1>
+
+  <section class="panel">
+    <h2>Apparence</h2>
+    <Segmented label="Thème" value={prefs.ui.theme} onchange={(v) => setUi(v)} options={[
+      { value: "dark", label: "Sombre" },
+      { value: "light", label: "Clair" },
+      { value: "system", label: "Comme Windows" },
+    ]} />
+    <Segmented label="Taille du texte" value={prefs.ui.zoom} onchange={(v) => setUi(undefined, v)} options={[
+      { value: 1, label: "Normale" },
+      { value: 1.15, label: "Grande" },
+      { value: 1.3, label: "Très grande" },
+    ]} />
+  </section>
 
   <section class="panel">
     <h2>Connexion</h2>
@@ -124,12 +146,12 @@
 
   <section class="panel">
     <h2>Raccourci clavier</h2>
-    <div class="row">
-      <div class="grow">
-        <div>Envoyer au téléphone ce qui est copié</div>
-        <div class="small muted">Texte, lien, fichiers copiés dans l'Explorateur ou image (capture Win+Maj+S), même fenêtre fermée.</div>
+    <div class="row line">
+      <div class="grow stack tight">
+        <label for="hotkey">Envoyer au téléphone ce qui est copié</label>
+        <span class="small muted">Texte, lien, fichiers copiés dans l'Explorateur ou image (capture Win+Maj+S), même fenêtre fermée.</span>
       </div>
-      <select value={s.hotkey} onchange={(e) => patch({ hotkey: e.currentTarget.value })}>
+      <select id="hotkey" class="sel" value={s.hotkey} onchange={(e) => patch({ hotkey: e.currentTarget.value })}>
         {#each presets as k (k)}<option value={k}>{keyLabel(k)}</option>{/each}
         <option value="">Désactivé</option>
       </select>
@@ -178,6 +200,7 @@
     <p class="small muted">Empreinte de ce PC : {app.info?.fingerprint}. Protocole v{app.info?.protocol}. Aucune donnée n'est envoyée sur Internet ; les journaux ne contiennent ni clés ni contenus.</p>
     <p class="small muted">Le diagnostic (.zip) réunit l'état du PC, la latence mesurée avec chaque téléphone connecté, l'écran étendu, l'USB, le pare-feu, les journaux du PC et le rapport du téléphone. Il contient les noms des appareils et les adresses du réseau local, mais aucune clé : à joindre quand vous signalez un problème.</p>
     <div class="row wrap">
+      <button onclick={() => (app.welcomeOpen = true)}>Relancer l'assistant</button>
       <button class="primary" disabled={diagBusy} onclick={exportDiagnostic}>{diagBusy ? "Préparation (≈ 15 s)…" : "Exporter un diagnostic"}</button>
       <button onclick={() => app.info && revealItemInDir(app.info.logs_dir)}>Ouvrir les journaux</button>
       <button class="danger" onclick={wipe}>Effacer toutes les données</button>

@@ -77,6 +77,29 @@ async fn usb_tools_install() -> R<String> {
         .map_err(|e| e.to_string())?
 }
 
+/// QR code SVG (noir sur blanc) d'un texte : lien de téléchargement, association…
+fn qr(text: &str) -> Option<String> {
+    qrcode::QrCode::new(text.as_bytes()).ok().map(|q| {
+        q.render::<qrcode::render::svg::Color>()
+            .min_dimensions(220, 220)
+            .quiet_zone(true)
+            .dark_color(qrcode::render::svg::Color("#000000"))
+            .light_color(qrcode::render::svg::Color("#ffffff"))
+            .build()
+    })
+}
+
+#[tauri::command]
+fn qr_svg(text: String) -> R<String> {
+    qr(&text).ok_or_else(|| "QR code impossible".into())
+}
+
+/// Taille de l'interface (zoom de la fenêtre, 1 = normale).
+#[tauri::command]
+fn ui_zoom(window: tauri::WebviewWindow, scale: f64) -> R<()> {
+    window.set_zoom(scale.clamp(0.8, 1.6)).map_err(e)
+}
+
 /// Raccourcis clavier globaux proposés (le premier est celui par défaut).
 #[tauri::command]
 fn hotkey_presets() -> Vec<&'static str> {
@@ -171,16 +194,7 @@ fn open_pairing(s: State<AppState>) -> R<PairingView> {
     let ips = lan_ips();
     let node = s.node.lock().unwrap();
     let info = node.open_pairing(&ips).map_err(e)?;
-    let qr_svg = info.qr_uri.as_deref().and_then(|uri| {
-        qrcode::QrCode::new(uri.as_bytes()).ok().map(|q| {
-            q.render::<qrcode::render::svg::Color>()
-                .min_dimensions(220, 220)
-                .quiet_zone(true)
-                .dark_color(qrcode::render::svg::Color("#000000"))
-                .light_color(qrcode::render::svg::Color("#ffffff"))
-                .build()
-        })
-    });
+    let qr_svg = info.qr_uri.as_deref().and_then(qr);
     let address = node.listen_addr().filter(|_| !ips.is_empty()).map(|a| {
         ips.iter()
             .map(|ip| format!("{ip}:{}", a.port()))
@@ -766,5 +780,7 @@ pub fn handler() -> impl Fn(tauri::ipc::Invoke) -> bool + Send + Sync + 'static 
         shares_open,
         diagnostic_export,
         hotkey_presets,
+        ui_zoom,
+        qr_svg,
     ]
 }

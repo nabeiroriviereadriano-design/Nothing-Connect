@@ -17,11 +17,20 @@ export interface DisplayPrefs {
   eco: boolean;
 }
 export interface MirrorPrefs { maxSize: number; bitrate: number; withAudio: boolean }
-export interface Prefs { display: DisplayPrefs; mirror: MirrorPrefs }
+export type Theme = "dark" | "light" | "system";
+export interface UiPrefs {
+  theme: Theme;
+  /** Taille de l'interface (1 = normale). */
+  zoom: number;
+  /** Assistant de premier lancement terminé ou passé. */
+  welcomed: boolean;
+}
+export interface Prefs { display: DisplayPrefs; mirror: MirrorPrefs; ui: UiPrefs }
 
 const DEFAULTS: Prefs = {
   display: { scale: 0.75, quality: 70, fps: 0, portrait: false, touch: true, gpu: true, eco: true },
   mirror: { maxSize: 1280, bitrate: 8_000_000, withAudio: true },
+  ui: { theme: "dark", zoom: 1, welcomed: false },
 };
 
 export const prefs = $state<Prefs>(structuredClone(DEFAULTS));
@@ -34,10 +43,24 @@ export async function loadPrefs() {
     const saved = (await api.uiPrefsGet()) as Partial<Prefs>;
     prefs.display = { ...DEFAULTS.display, ...(saved.display ?? {}) };
     prefs.mirror = { ...DEFAULTS.mirror, ...(saved.mirror ?? {}) };
+    prefs.ui = { ...DEFAULTS.ui, ...(saved.ui ?? {}) };
   } catch {
     // Premier lancement ou fichier illisible : valeurs par défaut.
   }
   loaded = true;
+  applyAppearance();
+}
+
+// ------------------------------------------------------------------ apparence
+
+const lightQuery = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: light)") : null;
+lightQuery?.addEventListener("change", () => applyAppearance());
+
+/** Thème (sombre, clair ou celui de Windows) et taille de l'interface. */
+export function applyAppearance() {
+  const t = prefs.ui.theme === "system" ? (lightQuery?.matches ? "light" : "dark") : prefs.ui.theme;
+  document.documentElement.dataset.theme = t;
+  api.uiZoom(prefs.ui.zoom).catch(() => {});
 }
 
 /** À appeler après une modification : écrit sur le disque 300 ms plus tard (regroupe les changements). */
