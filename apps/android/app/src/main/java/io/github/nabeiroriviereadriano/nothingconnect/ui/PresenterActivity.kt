@@ -14,6 +14,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,7 +39,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -144,7 +146,7 @@ private fun Presenter(onTarget: (String?) -> Unit, send: (String) -> Unit) {
             )
         }
         if (usable.size > 1) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 usable.forEach { d -> Chip(d.name, d.id == pc?.id) { chosen = d.id } }
             }
         }
@@ -161,7 +163,7 @@ private fun Presenter(onTarget: (String?) -> Unit, send: (String) -> Unit) {
                 Chip(tr("Remettre à zéro"), false) { acc = 0L; since = 0L; alerted = false; now = SystemClock.elapsedRealtime() }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Durée"), color = Nc.Muted, modifier = Modifier.padding(end = 4.dp))
             GOALS.forEach { g -> Chip(if (g == 0) "—" else "$g", g == goal) { goal = g; alerted = false } }
         }
@@ -194,7 +196,8 @@ private fun Pad(
     Box(
         modifier
             .fillMaxWidth()
-            .background(if (big) Nc.White else Nc.Surface, RoundedCornerShape(if (big) 32.dp else 22.dp))
+            .clip(RoundedCornerShape(if (big) 32.dp else 22.dp))
+            .background(if (big) Nc.White else Nc.Surface)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -204,17 +207,5 @@ private fun Pad(
             fontSize = when { big -> 34.sp; small -> 16.sp; else -> 22.sp },
             fontWeight = FontWeight.Medium,
         )
-    }
-}
-
-@Composable
-private fun Chip(label: String, on: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier
-            .background(if (on) Nc.White else Nc.Surface2, RoundedCornerShape(50))
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
-    ) {
-        Text(label, color = if (on) Nc.Black else Color.White, style = MaterialTheme.typography.bodyMedium)
     }
 }

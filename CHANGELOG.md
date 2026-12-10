@@ -1,5 +1,18 @@
 # Notes de version
 
+## 0.7.1
+
+Appli Android plus pratique à une main :
+- **Accueil repensé** : le PC et sa liaison en haut, puis quatre grandes tuiles à portée de pouce — Envoyer des fichiers, Presse-papiers, Télécommande, Son du PC (allumée quand le son du PC sort sur le téléphone). Avec plusieurs PC connectés, des puces permettent de choisir le PC visé.
+- **Les demandes d'envoi du PC s'affichent sur l'accueil** avec Accepter / Refuser, sans changer d'onglet.
+- **Barre du bas** avec de vraies icônes en points et un compteur sur Transferts (demandes en attente et envois en cours). Retoucher l'onglet ouvert remonte en haut ; chaque onglet garde sa position.
+- **Bouton retour** : depuis Transferts ou Réglages, il revient à l'accueil au lieu de quitter l'appli.
+- **Transferts** : boutons Pause / Reprendre / Annuler plus grands, « Voir les fichiers reçus » et « Effacer les terminés ».
+- **Réglages** : toute la ligne d'un réglage se touche (plus seulement l'interrupteur), puces de langue plus grandes.
+- **Association** : le clavier ne cache plus le bouton « Associer », la touche OK du clavier lance l'association, et si un seul PC est trouvé il est choisi d'office.
+- **Télécommande** : puces du chronomètre plus grandes, défilement si l'écran est étroit.
+- Zones à toucher d'au moins 48 dp partout, libellés de la barre du bas qui suivent le changement de langue.
+
 ## 0.7.0
 
 - **Télécommande de présentation** (téléphone : écran « Télécommande de présentation », aussi en raccourci de l'icône) : diapositive suivante et précédente, lancer, lancer depuis la diapositive actuelle, écran noir, terminer. Les **touches de volume + et −** changent de diapositive tant que la télécommande est ouverte. Chronomètre avec objectif de durée et vibration. Fonctionne avec PowerPoint, Google Slides, les lecteurs PDF…

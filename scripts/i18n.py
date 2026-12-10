@@ -106,8 +106,22 @@ def check() -> int:
         print(e)
     unused = [k for k in d if k not in code]
     print(f"{len(code)} textes dans le code, {len(d)} dans le dictionnaire "
-          f"({len(unused)} utilisés à l'exécution seulement : messages du cœur), {len(errors)} erreur(s).")
+          f"({len(unused)} inutilisés : python3 scripts/i18n.py prune), {len(errors)} erreur(s).")
     return 1 if errors else 0
+
+
+def prune() -> int:
+    """Retire du dictionnaire les textes qui ne sont plus dans le code."""
+    code = extract()
+    for k in RUNTIME:
+        code.setdefault(k, ["crates/ (exécution)"])
+    d = load()
+    gone = [k for k in d if k not in code]
+    for k in gone:
+        print("retiré :", k)
+        del d[k]
+    DICT.write_text(json.dumps(dict(sorted(d.items())), ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
 
 
 def missing() -> int:
@@ -122,4 +136,4 @@ def missing() -> int:
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
-    sys.exit({"check": check, "missing": missing}[cmd]())
+    sys.exit({"check": check, "missing": missing, "prune": prune}[cmd]())

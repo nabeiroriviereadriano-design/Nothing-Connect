@@ -329,6 +329,12 @@
   "de": "PC koppeln",
   "it": "Associa un PC"
  },
+ "Associer un autre PC": {
+  "en": "Pair another PC",
+  "es": "Vincular otro PC",
+  "de": "Weiteren PC koppeln",
+  "it": "Associa un altro PC"
+ },
  "Associer un téléphone": {
   "en": "Pair a phone",
   "es": "Vincular un teléfono",
@@ -905,6 +911,12 @@
   "de": "Diagnose und Datenschutz",
   "it": "Diagnostica e privacy"
  },
+ "Diapositives avec les touches volume": {
+  "en": "Slides with the volume keys",
+  "es": "Diapositivas con las teclas de volumen",
+  "de": "Folien mit den Lautstärketasten",
+  "it": "Diapositive con i tasti del volume"
+ },
  "Diffusion arrêtée sur le téléphone": {
   "en": "Streaming stopped on the phone",
   "es": "Transmisión detenida en el teléfono",
@@ -1042,6 +1054,12 @@
   "es": "Borrar los datos",
   "de": "Daten löschen",
   "it": "Cancella i dati"
+ },
+ "Effacer les terminés": {
+  "en": "Clear finished",
+  "es": "Borrar los terminados",
+  "de": "Abgeschlossene löschen",
+  "it": "Cancella i completati"
  },
  "Effacer toutes les données": {
   "en": "Clear all data",
@@ -1217,17 +1235,17 @@
   "de": "Dateien senden…",
   "it": "Invia file…"
  },
- "Envoyer le presse-papiers au PC": {
-  "en": "Send the clipboard to the PC",
-  "es": "Enviar el portapapeles al PC",
-  "de": "Zwischenablage an den PC senden",
-  "it": "Invia gli appunti al PC"
- },
  "Envoyer le texte": {
   "en": "Send text",
   "es": "Enviar el texto",
   "de": "Text senden",
   "it": "Invia il testo"
+ },
+ "Envoyer le texte copié": {
+  "en": "Send copied text",
+  "es": "Enviar el texto copiado",
+  "de": "Kopierten Text senden",
+  "it": "Invia il testo copiato"
  },
  "Envoyer les notifications au PC": {
   "en": "Send notifications to the PC",
@@ -1799,12 +1817,6 @@
   "de": "Die Zwischenablage ist leer oder enthält keinen Text.",
   "it": "Gli appunti sono vuoti o non contengono testo."
  },
- "Le son de Windows sort par le téléphone (écouteurs, enceinte).": {
-  "en": "Windows sound plays on the phone (headphones, speaker).",
-  "es": "El sonido de Windows sale por el teléfono (auriculares, altavoz).",
-  "de": "Der Windows-Ton wird über das Telefon ausgegeben (Kopfhörer, Lautsprecher).",
-  "it": "L'audio di Windows esce dal telefono (cuffie, altoparlante)."
- },
  "Le texte copié sur le PC est envoyé au téléphone, et inversement depuis l'appli Android. Désactivé par défaut.": {
   "en": "Text copied on the PC is sent to the phone, and the other way round from the Android app. Off by default.",
   "es": "El texto copiado en el PC se envía al teléfono, y al revés desde la aplicación de Android. Desactivado por defecto.",
@@ -1906,12 +1918,6 @@
   "es": "Las actualizaciones están firmadas y se verifican antes de instalarse.",
   "de": "Updates sind signiert und werden vor der Installation geprüft.",
   "it": "Gli aggiornamenti sono firmati e verificati prima dell'installazione."
- },
- "Les notifications, fichiers et commandes passent par votre Wi-Fi local.": {
-  "en": "Notifications, files and commands go through your local Wi-Fi.",
-  "es": "Las notificaciones, los archivos y los comandos pasan por su Wi-Fi local.",
-  "de": "Benachrichtigungen, Dateien und Befehle laufen über Ihr lokales WLAN.",
-  "it": "Notifiche, file e comandi passano dalla tua rete Wi-Fi locale."
  },
  "Liaison": {
   "en": "Connection",
@@ -2207,12 +2213,6 @@
   "de": "NOTHING CONNECT öffnen",
   "it": "Apri NOTHING CONNECT"
  },
- "Ouvrir la télécommande": {
-  "en": "Open the remote",
-  "es": "Abrir el mando",
-  "de": "Fernbedienung öffnen",
-  "it": "Apri il telecomando"
- },
  "Ouvrir les journaux": {
   "en": "Open logs",
   "es": "Abrir los registros",
@@ -2230,12 +2230,6 @@
   "es": "PC vinculados",
   "de": "Gekoppelte PCs",
   "it": "PC associati"
- },
- "PC connecté": {
-  "en": "PC connected",
-  "es": "PC conectado",
-  "de": "PC verbunden",
-  "it": "PC connesso"
  },
  "PC trouvé en Bluetooth": {
   "en": "PC found over Bluetooth",
@@ -2296,6 +2290,12 @@
   "es": "Horizontal",
   "de": "Querformat",
   "it": "Orizzontale"
+ },
+ "Photos, vidéos, documents": {
+  "en": "Photos, videos, documents",
+  "es": "Fotos, vídeos, documentos",
+  "de": "Fotos, Videos, Dokumente",
+  "it": "Foto, video, documenti"
  },
  "Pilote absent.": {
   "en": "Driver missing.",
@@ -2375,11 +2375,11 @@
   "de": "Um das Telefon vom PC aus zu berühren und darauf zu tippen, aktivieren Sie „NOTHING CONNECT: Steuerung vom PC“ in den Bedienungshilfen. ",
   "it": "Per toccare e digitare sul telefono dal PC, attiva «NOTHING CONNECT: controllo dal PC» in Accessibilità. "
  },
- "PowerPoint, Google Slides ou un PDF en plein écran sur le PC : diapositives avec les touches volume, chronomètre.": {
-  "en": "PowerPoint, Google Slides or a full-screen PDF on the PC: slides with the volume keys, timer.",
-  "es": "PowerPoint, Google Slides o un PDF a pantalla completa en el PC: diapositivas con las teclas de volumen, cronómetro.",
-  "de": "PowerPoint, Google Slides oder ein PDF im Vollbild auf dem PC: Folien mit den Lautstärketasten, Stoppuhr.",
-  "it": "PowerPoint, Google Slides o un PDF a schermo intero sul PC: diapositive con i tasti del volume, cronometro."
+ "Presse-papiers": {
+  "en": "Clipboard",
+  "es": "Portapapeles",
+  "de": "Zwischenablage",
+  "it": "Appunti"
  },
  "Presse-papiers envoyé au PC": {
   "en": "Clipboard sent to the PC",
@@ -2825,11 +2825,11 @@
   "de": "Ton",
   "it": "Audio"
  },
- "Son du PC sur ce téléphone": {
-  "en": "PC sound on this phone",
-  "es": "Sonido del PC en este teléfono",
-  "de": "PC-Ton auf diesem Telefon",
-  "it": "Audio del PC su questo telefono"
+ "Son du PC": {
+  "en": "PC sound",
+  "es": "Sonido del PC",
+  "de": "PC-Ton",
+  "it": "Audio del PC"
  },
  "Son du PC sur le téléphone": {
   "en": "PC sound on the phone",
@@ -2926,6 +2926,12 @@
   "es": "En este PC: instale «SDK Platform-Tools» de Google (incluye adb).",
   "de": "Auf diesem PC: Installieren Sie Googles „SDK Platform-Tools“ (enthält adb).",
   "it": "Su questo PC: installa «SDK Platform-Tools» di Google (contiene adb)."
+ },
+ "Sur ce téléphone": {
+  "en": "On this phone",
+  "es": "En este teléfono",
+  "de": "Auf diesem Telefon",
+  "it": "Su questo telefono"
  },
  "Sur le PC, ouvrez NOTHING CONNECT et choisissez « Associer un téléphone ». Un code s'affiche.": {
   "en": "On the PC, open NOTHING CONNECT and choose \"Pair a phone\". A code appears.",
@@ -3203,11 +3209,11 @@
   "de": "Wird heruntergeladen…",
   "it": "Download…"
  },
- "Télécommande de présentation": {
-  "en": "Presentation remote",
-  "es": "Mando de presentación",
-  "de": "Präsentationsfernbedienung",
-  "it": "Telecomando per presentazioni"
+ "Télécommande": {
+  "en": "Remote",
+  "es": "Mando",
+  "de": "Fernbedienung",
+  "it": "Telecomando"
  },
  "Téléphone": {
   "en": "Phone",
@@ -3316,6 +3322,12 @@
   "es": "Ver la actualización",
   "de": "Update ansehen",
   "it": "Vedi l'aggiornamento"
+ },
+ "Voir les fichiers reçus": {
+  "en": "View received files",
+  "es": "Ver los archivos recibidos",
+  "de": "Empfangene Dateien anzeigen",
+  "it": "Vedi i file ricevuti"
  },
  "Volume + : suivante · Volume − : précédente": {
   "en": "Volume +: next · Volume −: previous",
@@ -3791,6 +3803,12 @@
   "de": "Telefonbildschirm",
   "it": "Schermo del telefono"
  },
+ "Écran et contrôle depuis le PC": {
+  "en": "Screen and control from the PC",
+  "es": "Pantalla y control desde el PC",
+  "de": "Bildschirm und Steuerung vom PC",
+  "it": "Schermo e controllo dal PC"
+ },
  "Écran et son partagés": {
   "en": "Screen and sound shared",
   "es": "Pantalla y sonido compartidos",
@@ -3826,12 +3844,6 @@
   "es": "Pantalla extendida de {nom} abierta",
   "de": "Erweiterter Bildschirm von {nom} geöffnet",
   "it": "Schermo esteso di {nom} aperto"
- },
- "Écran, son et presse-papiers": {
-  "en": "Screen, sound and clipboard",
-  "es": "Pantalla, sonido y portapapeles",
-  "de": "Bildschirm, Ton und Zwischenablage",
-  "it": "Schermo, audio e appunti"
  },
  "Écrivez une réponse d'abord.": {
   "en": "Write a reply first.",

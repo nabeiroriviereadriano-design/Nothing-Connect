@@ -11,13 +11,17 @@ import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +49,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.nabeiroriviereadriano.nothingconnect.BuildConfig
 import io.github.nabeiroriviereadriano.nothingconnect.core.Core
+import io.github.nabeiroriviereadriano.nothingconnect.core.I18n
+import io.github.nabeiroriviereadriano.nothingconnect.core.Notifs
 import io.github.nabeiroriviereadriano.nothingconnect.core.Updater
 import io.github.nabeiroriviereadriano.nothingconnect.notif.NotifListener
 import io.github.nabeiroriviereadriano.nothingconnect.service.ConnectionService
@@ -54,12 +60,18 @@ import kotlinx.coroutines.withContext
 
 @Composable
 fun SwitchRow(title: String, hint: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    // Toute la ligne se touche, pas seulement l'interrupteur.
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = TOUCH).clip(RoundedCornerShape(12.dp))
+            .toggleable(checked, role = Role.Switch, onValueChange = onChange).padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         Column(Modifier.weight(1f)) {
             Text(title)
             hint?.let { Text(it, color = Nc.Muted, style = MaterialTheme.typography.bodyMedium) }
         }
-        Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = Nc.White, checkedThumbColor = Nc.Black, uncheckedTrackColor = Nc.Black, uncheckedBorderColor = Nc.Line))
+        Switch(checked, null, colors = SwitchDefaults.colors(checkedTrackColor = Nc.White, checkedThumbColor = Nc.Black, uncheckedTrackColor = Nc.Black, uncheckedBorderColor = Nc.Line))
     }
 }
 
@@ -84,7 +96,7 @@ fun Permissions() {
         Text(tr("Autorisations"), style = MaterialTheme.typography.titleMedium)
         if (!notifAccess) {
             Text(tr("Accès aux notifications : pour afficher vos notifications et contrôler la musique depuis le PC."), color = Nc.Muted)
-            Secondary(tr("Autoriser l'accès")) {
+            Secondary(tr("Autoriser l'accès"), modifier = Modifier.fillMaxWidth()) {
                 val intent = if (Build.VERSION.SDK_INT >= 30) {
                     Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
                         Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, ComponentName(ctx, NotifListener::class.java).flattenToString())
@@ -96,19 +108,20 @@ fun Permissions() {
         }
         if (!battery) {
             Text(tr("Sans restriction de batterie : pour que la connexion tienne quand le téléphone est en veille. Android peut sinon couper l'application."), color = Nc.Muted)
-            Secondary(tr("Ne pas restreindre")) {
+            Secondary(tr("Ne pas restreindre"), modifier = Modifier.fillMaxWidth()) {
                 ctx.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${ctx.packageName}")))
             }
         }
         if (!dnd) {
             Text(tr("Accès « Ne pas déranger » (facultatif) : pour l'activer depuis le PC."), color = Nc.Muted)
-            Secondary(tr("Autoriser")) { ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
+            Secondary(tr("Autoriser"), modifier = Modifier.fillMaxWidth()) { ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(onPair: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val devices by Core.devices.collectAsStateWithLifecycle()
@@ -122,26 +135,15 @@ fun SettingsScreen() {
 
     Text(tr("Réglages"), style = MaterialTheme.typography.headlineMedium)
     Panel {
-        Text(tr("Langue"))
+        Text(tr("Langue"), style = MaterialTheme.typography.titleMedium)
         var language by remember { mutableStateOf(Core.prefs.language) }
-        androidx.compose.foundation.layout.Row(
-            Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
-        ) {
-            io.github.nabeiroriviereadriano.nothingconnect.core.I18n.LANGUAGES.forEach { (code, label) ->
-                val on = code == language
-                androidx.compose.foundation.layout.Box(
-                    Modifier
-                        .background(if (on) Nc.White else Nc.Surface2, androidx.compose.foundation.shape.RoundedCornerShape(50))
-                        .clickable {
-                            language = code
-                            Core.prefs.language = code
-                            io.github.nabeiroriviereadriano.nothingconnect.core.I18n.apply(code)
-                            io.github.nabeiroriviereadriano.nothingconnect.core.Notifs.createChannels(ctx)
-                        }
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                ) {
-                    Text(label.ifEmpty { tr("Langue du téléphone") }, color = if (on) Nc.Black else Nc.White)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            I18n.LANGUAGES.forEach { (code, label) ->
+                Chip(label.ifEmpty { tr("Langue du téléphone") }, code == language) {
+                    language = code
+                    Core.prefs.language = code
+                    I18n.apply(code)
+                    Notifs.createChannels(ctx)
                 }
             }
         }
@@ -164,7 +166,7 @@ fun SettingsScreen() {
     Panel {
         Text(tr("PC associés"), style = MaterialTheme.typography.titleMedium)
         devices.forEach { pc ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.heightIn(min = TOUCH), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(pc.name)
                     Text(tr("Version {version}", "version" to (pc.appVersion ?: tr("inconnue"))), color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
@@ -172,6 +174,7 @@ fun SettingsScreen() {
                 TextButton({ removing = pc.id }) { Text(tr("Supprimer"), color = Nc.Red) }
             }
         }
+        Secondary(tr("Associer un autre PC"), modifier = Modifier.fillMaxWidth()) { onPair() }
         Text(tr("Empreinte de ce téléphone : {empreinte}", "empreinte" to Core.node.fingerprint()), color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
     }
     Panel {
@@ -184,7 +187,7 @@ fun SettingsScreen() {
         if (progress >= 0f) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(), color = Nc.White, trackColor = Nc.Line)
         val rel = release
         if (rel == null) {
-            Secondary(tr("Rechercher une mise à jour")) {
+            Secondary(tr("Rechercher une mise à jour"), modifier = Modifier.fillMaxWidth()) {
                 updateText = tr("Recherche…")
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { Updater.check() } }
@@ -197,7 +200,7 @@ fun SettingsScreen() {
                 }
             }
         } else {
-            Primary(tr("Installer la version {version}", "version" to rel.version), enabled = progress < 0f) {
+            Primary(tr("Installer la version {version}", "version" to rel.version), enabled = progress < 0f, modifier = Modifier.fillMaxWidth()) {
                 progress = 0f
                 scope.launch {
                     val r = withContext(Dispatchers.IO) { runCatching { Updater.downloadAndInstall(ctx, rel) { p -> progress = p } } }

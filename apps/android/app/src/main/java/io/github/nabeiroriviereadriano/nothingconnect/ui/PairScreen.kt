@@ -15,7 +15,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -57,6 +66,20 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
     var manualAddr by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
     var round by remember { mutableStateOf(0) }
+    val codeFocus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val canPair = code.length == 6 && (manualAddr.isEmpty() || manualAddr.contains(':'))
+    fun pair() {
+        if (!canPair) return
+        keyboard?.hide()
+        Core.pairing.value = PairingUi.Waiting
+        Core.start()
+        // Toutes les adresses du PC trouvé (plusieurs cartes réseau), sinon l'adresse
+        // saisie ; le câble USB est essayé en dernier recours.
+        val addrs = chosen?.addrs?.takeIf { it.isNotEmpty() } ?: listOf(manualAddr).filter { it.isNotEmpty() }
+        Core.call { Core.node.pairWithAddrs(addrs, code, chosen?.fingerprint) }
+            ?: run { Core.pairing.value = PairingUi.Failed(tr("Adresse ou code invalide")) }
+    }
 
     val scan = androidx.activity.compose.rememberLauncherForActivityResult(ScanContract()) { r ->
         r.contents?.let { uri ->
@@ -87,6 +110,11 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
             viaWifi + extra
         }
         searching = false
+        // Un seul PC trouvé : il est choisi d'office, il ne reste que le code à taper.
+        if (found.size == 1 && chosen == null && manualAddr.isEmpty()) {
+            chosen = found[0]
+            manualAddr = found[0].addrs.firstOrNull() ?: ""
+        }
     }
     LaunchedEffect(state) {
         if (state is PairingUi.Done) {
@@ -96,7 +124,7 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
     }
 
     Column(
-        Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+        Modifier.fillMaxSize().systemBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Spacer(Modifier.height(12.dp))
@@ -127,7 +155,11 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
             if (searching) Text(tr("Recherche…"), color = Nc.Muted)
             else if (found.isEmpty()) Text(tr("Aucun PC trouvé. Vérifiez que NOTHING CONNECT est ouvert sur le PC et que les deux appareils sont sur le même réseau."), color = Nc.Muted)
             found.forEach { pc ->
-                Panel(Modifier.clickable { chosen = pc; manualAddr = pc.addrs.firstOrNull() ?: "" }) {
+                Panel(Modifier.clip(RoundedCornerShape(24.dp)).clickable {
+                    chosen = pc
+                    manualAddr = pc.addrs.firstOrNull() ?: ""
+                    runCatching { codeFocus.requestFocus() }
+                }) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         StatusDot(chosen == pc)
                         Text(pc.name, style = MaterialTheme.typography.titleMedium)
@@ -135,7 +167,7 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
                     Text(tr("Empreinte {empreinte}", "empreinte" to pc.fingerprint), color = Nc.Muted)
                 }
             }
-            if (!searching) TextButton({ round++ }) { Text(tr("Rechercher à nouveau")) }
+            if (!searching) TextButton({ chosen = null; manualAddr = ""; round++ }, Modifier.heightIn(min = TOUCH)) { Text(tr("Rechercher à nouveau")) }
             if (android.os.Build.VERSION.SDK_INT >= 31 && !blePerm) {
                 TextButton({ bleAsk.launch(android.Manifest.permission.BLUETOOTH_SCAN) }) { Text(tr("Chercher aussi en Bluetooth")) }
             }
@@ -147,23 +179,16 @@ fun PairScreen(onDone: () -> Unit, onCancel: (() -> Unit)?) {
             )
             OutlinedTextField(
                 value = code, onValueChange = { v -> code = v.filter { it.isDigit() }.take(6) },
-                label = { Text(tr("Code à 6 chiffres")) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                label = { Text(tr("Code à 6 chiffres")) }, singleLine = true, modifier = Modifier.fillMaxWidth().focusRequester(codeFocus),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { pair() }),
             )
             if (code.isNotEmpty()) DotText(code.padEnd(6, '-').chunked(3).joinToString(" "), dot = 6.dp)
             if (manualAddr.isEmpty() && chosen == null) {
                 Text(tr("Sans adresse, l'association passe par le câble USB (débogage USB activé)."), color = Nc.Muted)
             }
-            Primary(tr("Associer"), enabled = code.length == 6 && (manualAddr.isEmpty() || manualAddr.contains(':')), modifier = Modifier.fillMaxWidth()) {
-                Core.pairing.value = PairingUi.Waiting
-                Core.start()
-                // Toutes les adresses du PC trouvé (plusieurs cartes réseau), sinon l'adresse
-                // saisie ; le câble USB est essayé en dernier recours.
-                val addrs = chosen?.addrs?.takeIf { it.isNotEmpty() } ?: listOf(manualAddr).filter { it.isNotEmpty() }
-                Core.call { Core.node.pairWithAddrs(addrs, code, chosen?.fingerprint) }
-                    ?: run { Core.pairing.value = PairingUi.Failed(tr("Adresse ou code invalide")) }
-            }
+            Primary(tr("Associer"), enabled = canPair, modifier = Modifier.fillMaxWidth()) { pair() }
         }
-        onCancel?.let { TextButton(it) { Text(tr("Annuler")) } }
+        onCancel?.let { Secondary(tr("Annuler"), modifier = Modifier.fillMaxWidth()) { it() } }
     }
 }
