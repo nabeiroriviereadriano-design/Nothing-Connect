@@ -9,7 +9,7 @@
   import Modal from "../components/Modal.svelte";
   import Segmented from "../components/Segmented.svelte";
   import {
-    gallery, load, refreshLock, wantThumb, wantPreview, download, panic, lockNow, toggle, wipe, type Kind,
+    gallery, load, refreshLock, wantThumb, wantPreview, download, lockNow, toggle, wipe, type Kind,
   } from "../lib/gallery.svelte";
 
   // ---- verrou ----
@@ -221,9 +221,6 @@
         </form>
         <button class="link small" onclick={forgot}>{t("Mot de passe oublié ?")}</button>
       {/if}
-      <p class="muted small hint">
-        {t("Bouton panique : {raccourci}, même quand la fenêtre est au second plan. Il cache tout et reverrouille.", { raccourci: gallery.lock.panic_shortcut })}
-      </p>
     </div>
   </div>
 {:else}
@@ -235,7 +232,6 @@
       </div>
       <button class="ghost" onclick={() => (optionsOpen = true)}>{t("Options")}</button>
       <button onclick={lockNow}><Icon name="lock" size={14} /> {t("Verrouiller")}</button>
-      <button class="panic" onclick={panic} title={gallery.lock.panic_shortcut}>{t("Panique")}</button>
     </header>
 
     {#if !app.online}
@@ -329,7 +325,6 @@
         </span>
       </div>
       <button onclick={() => download([current!])}>{t("Télécharger l'original")}</button>
-      <button class="panic" onclick={panic}>{t("Panique")}</button>
       <button class="ghost" onclick={() => (gallery.viewer = null)} aria-label={t("Fermer")}>✕</button>
     </header>
     <div class="stage">
@@ -358,7 +353,7 @@
         {#each gallery.lock.auto_lock_choices as m}<option value={m}>{t("{n} min", { n: m })}</option>{/each}
       </select>
     </label>
-    <p class="muted small">{t("La page se verrouille aussi quand vous fermez la fenêtre, et le bouton panique ({raccourci}) la vide et la cache.", { raccourci: gallery.lock.panic_shortcut })}</p>
+    <p class="muted small">{t("La page se verrouille aussi quand vous fermez la fenêtre.")}</p>
     <form class="stack" onsubmit={(e) => { e.preventDefault(); changePassword(); }}>
       <h3>{t("Changer le mot de passe")}</h3>
       <input type="password" autocomplete="current-password" placeholder={t("Mot de passe actuel")} bind:value={oldPw} aria-label={t("Mot de passe actuel")} />
@@ -377,8 +372,6 @@
   .tight { gap: 4px; }
   .head { align-items: flex-end; gap: 10px; }
   .head button { display: inline-flex; align-items: center; gap: 8px; }
-  button.panic { background: var(--red); border-color: var(--red); color: #fff; }
-  button.panic:hover:not(:disabled) { border-color: #fff; }
   .error { color: var(--red); }
   .link { background: none; border: none; padding: 0; color: var(--muted); text-decoration: underline; align-self: center; }
   .link:hover:not(:disabled) { color: var(--white); }
@@ -387,7 +380,6 @@
   .lockbox { width: min(400px, 100%); text-align: center; }
   .lockbox form { text-align: left; }
   .badge { align-self: center; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--surface); color: var(--red); }
-  .hint { margin-top: 12px; }
 
   .tools { flex-wrap: wrap; align-items: flex-end; gap: 16px; }
   .album { width: 260px; }

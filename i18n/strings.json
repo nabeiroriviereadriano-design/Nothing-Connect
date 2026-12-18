@@ -587,12 +587,6 @@
   "de": "Bluetooth",
   "it": "Bluetooth"
  },
- "Bouton panique : {raccourci}, même quand la fenêtre est au second plan. Il cache tout et reverrouille.": {
-  "en": "Panic button: {raccourci}, even when the window is in the background. It hides everything and locks again.",
-  "es": "Botón de pánico: {raccourci}, incluso con la ventana en segundo plano. Oculta todo y vuelve a bloquear.",
-  "de": "Panikknopf: {raccourci}, auch wenn das Fenster im Hintergrund ist. Er blendet alles aus und sperrt wieder.",
-  "it": "Pulsante antipanico: {raccourci}, anche con la finestra in secondo piano. Nasconde tutto e blocca di nuovo."
- },
  "Brancher l'écran": {
   "en": "Connect the screen",
   "es": "Conectar la pantalla",
@@ -1799,11 +1793,11 @@
   "de": "Die Seite Fotos ist gesperrt.",
   "it": "La pagina Foto è bloccata."
  },
- "La page se verrouille aussi quand vous fermez la fenêtre, et le bouton panique ({raccourci}) la vide et la cache.": {
-  "en": "The page also locks when you close the window, and the panic button ({raccourci}) clears and hides it.",
-  "es": "La página también se bloquea al cerrar la ventana, y el botón de pánico ({raccourci}) la vacía y la oculta.",
-  "de": "Die Seite sperrt sich auch, wenn Sie das Fenster schließen, und der Panikknopf ({raccourci}) leert und verbirgt sie.",
-  "it": "La pagina si blocca anche quando chiudi la finestra, e il pulsante antipanico ({raccourci}) la svuota e la nasconde."
+ "La page se verrouille aussi quand vous fermez la fenêtre.": {
+  "en": "The page also locks when you close the window.",
+  "es": "La página también se bloquea al cerrar la ventana.",
+  "de": "Die Seite sperrt sich auch, wenn Sie das Fenster schließen.",
+  "it": "La pagina si blocca anche quando chiudi la finestra."
  },
  "La réception des notifications est désactivée. Réactivez-la dans Paramètres.": {
   "en": "Receiving notifications is turned off. Turn it back on in Settings.",
@@ -1859,11 +1853,11 @@
   "de": "Der PC antwortet nicht. Prüfen Sie, ob NOTHING CONNECT auf dem PC geöffnet ist und beide Geräte im selben Netzwerk sind. Bei einem Hotspot oder öffentlichen WLAN blockiert Windows oft Verbindungen: Wählen Sie auf dem PC im Kopplungsfenster „In der Firewall zulassen“. Alternativ verbinden Sie das Telefon per USB-Kabel mit dem PC (USB-Debugging aktiviert).",
   "it": "Il PC non risponde. Verifica che NOTHING CONNECT sia aperto sul PC e che i due dispositivi siano sulla stessa rete. Su un hotspot o un Wi-Fi pubblico, Windows blocca spesso le connessioni: sul PC, scegli «Consenti nel firewall» nella finestra di associazione. In alternativa, collega il telefono al PC con un cavo USB (debug USB attivo)."
  },
- "Le PC pourra afficher vos photos et vidéos et télécharger celles que vous choisirez. Sur le PC, la page Photos est protégée par un mot de passe et un bouton panique. Vous pourrez retirer cet accès dans Réglages.": {
-  "en": "The PC will be able to show your photos and videos and download the ones you choose. On the PC, the Photos page is protected by a password and a panic button. You can remove this access in Settings.",
-  "es": "El PC podrá mostrar sus fotos y vídeos y descargar los que elija. En el PC, la página Fotos está protegida por una contraseña y un botón de pánico. Podrá retirar este acceso en Ajustes.",
-  "de": "Der PC kann Ihre Fotos und Videos anzeigen und die ausgewählten herunterladen. Auf dem PC ist die Seite Fotos durch ein Passwort und einen Panikknopf geschützt. Sie können diesen Zugriff in den Einstellungen entziehen.",
-  "it": "Il PC potrà mostrare le tue foto e i tuoi video e scaricare quelli che sceglierai. Sul PC, la pagina Foto è protetta da una password e da un pulsante antipanico. Potrai revocare questo accesso nelle Impostazioni."
+ "Le PC pourra afficher vos photos et vidéos et télécharger celles que vous choisirez. Sur le PC, la page Photos est protégée par un mot de passe. Vous pourrez retirer cet accès dans Réglages.": {
+  "en": "The PC will be able to show your photos and videos and download the ones you choose. On the PC, the Photos page is protected by a password. You can remove this access in Settings.",
+  "es": "El PC podrá mostrar sus fotos y vídeos y descargar los que elija. En el PC, la página Fotos está protegida por una contraseña. Podrá retirar este acceso en Ajustes.",
+  "de": "Der PC kann Ihre Fotos und Videos anzeigen und die ausgewählten herunterladen. Auf dem PC ist die Seite Fotos durch ein Passwort geschützt. Sie können diesen Zugriff in den Einstellungen entziehen.",
+  "it": "Il PC potrà mostrare le tue foto e i tuoi video e scaricare quelli che sceglierai. Sul PC, la pagina Foto è protetta da una password. Potrai revocare questo accesso nelle Impostazioni."
  },
  "Le PC utilise une ancienne version : mettez à jour NOTHING CONNECT sur Windows.": {
   "en": "The PC is running an older version: update NOTHING CONNECT on Windows.",
@@ -2512,12 +2506,6 @@
   "es": "PC encontrados en esta red Wi-Fi",
   "de": "In diesem WLAN gefundene PCs",
   "it": "PC trovati su questa rete Wi-Fi"
- },
- "Panique": {
-  "en": "Panic",
-  "es": "Pánico",
-  "de": "Panik",
-  "it": "Panico"
  },
  "Par défaut": {
   "en": "Default",

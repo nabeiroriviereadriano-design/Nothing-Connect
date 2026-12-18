@@ -1,5 +1,5 @@
 // Photos du téléphone : état de la page (verrou, galerie, miniatures, visionneuse).
-// Tout reste en mémoire ; le verrouillage et la panique effacent tout.
+// Tout reste en mémoire ; le verrouillage efface tout.
 
 import { listen } from "@tauri-apps/api/event";
 import { api, type GalleryAlbum, type GalleryItem, type GalleryLock, type GalleryStatus } from "./api";
@@ -39,7 +39,7 @@ const previewOrder: string[] = [];
 let queue: string[] = [];
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 
-/** Efface tout ce qui vient du téléphone (verrouillage, panique, changement de téléphone). */
+/** Efface tout ce qui vient du téléphone (verrouillage, changement de téléphone). */
 export function wipe() {
   gallery.items = [];
   gallery.albums = [];
@@ -125,12 +125,6 @@ export async function download(items: GalleryItem[]) {
   if (ok !== undefined) gallery.selected = {};
 }
 
-export async function panic() {
-  wipe();
-  app.page = "home";
-  await api.galleryPanic().catch(() => {});
-}
-
 export async function lockNow() {
   wipe();
   await api.galleryLock().catch(() => {});
@@ -178,11 +172,6 @@ export function startGallery() {
   });
   listen("nc-gallery-locked", () => {
     wipe();
-    refreshLock();
-  });
-  listen("nc-gallery-panic", () => {
-    wipe();
-    app.page = "home";
     refreshLock();
   });
 }

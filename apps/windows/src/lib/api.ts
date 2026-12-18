@@ -11,7 +11,7 @@ export type Capability =
 // ---- Photos du téléphone ----
 export interface GalleryLock {
   has_password: boolean; unlocked: boolean; wait_s: number;
-  auto_lock_min: number; auto_lock_choices: number[]; panic_shortcut: string;
+  auto_lock_min: number; auto_lock_choices: number[];
 }
 export interface GalleryItem {
   mid: string; name: string; mime: string; width: number; height: number; size: number;
@@ -242,7 +242,6 @@ export const api = {
   gallerySetPassword: (old: string | null, password: string) => invoke<void>("gallery_set_password", { old, new: password }),
   galleryUnlock: (password: string) => invoke<void>("gallery_unlock", { password }),
   galleryLock: () => invoke<void>("gallery_lock"),
-  galleryPanic: () => invoke<void>("gallery_panic"),
   galleryReset: () => invoke<void>("gallery_reset"),
   galleryAutoLock: (minutes: number) => invoke<void>("gallery_auto_lock", { minutes }),
   galleryList: (peerId: string, offset: number, limit: number, album: string | null, videos: boolean | null) =>

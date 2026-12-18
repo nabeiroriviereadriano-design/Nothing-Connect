@@ -1,4 +1,4 @@
-//! Photos du téléphone sur le PC : page protégée par un mot de passe, avec bouton panique.
+//! Photos du téléphone sur le PC : page protégée par un mot de passe.
 //!
 //! - Le mot de passe n'est jamais stocké : seul son empreinte Argon2id l'est
 //!   (`photos-lock.json` dans le dossier de données).
@@ -8,8 +8,6 @@
 //! - Après 5 essais faux, attente croissante (30 s, 1 min… 15 min), conservée au redémarrage.
 //! - Verrouillage automatique après quelques minutes sans activité, et quand la fenêtre est
 //!   fermée dans la zone de notification.
-//! - Panique (bouton rouge ou Ctrl+Alt+H, même fenêtre au second plan) : verrouille, efface
-//!   les images reçues de la mémoire, vide l'écran et cache la fenêtre.
 //! - Aucune image n'est écrite sur le disque, sauf les originaux téléchargés à la demande.
 
 use crate::i18n;
@@ -23,10 +21,8 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, Mutex, MutexGuard};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use tauri::{AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter};
 
-/// Raccourci global du bouton panique.
-pub const PANIC_SHORTCUT: &str = "Ctrl+Alt+H";
 const FILE: &str = "photos-lock.json";
 const MIN_LEN: usize = 4;
 /// Essais faux tolérés avant d'imposer une attente.
@@ -231,7 +227,6 @@ pub struct LockState {
     wait_s: u64,
     auto_lock_min: u32,
     auto_lock_choices: [u32; 4],
-    panic_shortcut: &'static str,
 }
 
 pub fn state() -> LockState {
@@ -243,7 +238,6 @@ pub fn state() -> LockState {
         wait_s: g.wait_s(),
         auto_lock_min: g.stored.auto_lock_min,
         auto_lock_choices: AUTO_LOCK_CHOICES,
-        panic_shortcut: PANIC_SHORTCUT,
     }
 }
 
@@ -355,15 +349,6 @@ pub fn require() -> Result<(u32, String), String> {
     let id = g.next_id;
     g.next_id = g.next_id.wrapping_add(1).max(1);
     Ok((id, key))
-}
-
-/// Panique : verrouille, efface, vide l'écran et cache la fenêtre.
-pub fn panic(app: &AppHandle) {
-    lock();
-    let _ = app.emit("nc-gallery-panic", ());
-    if let Some(w) = app.get_webview_window("main") {
-        let _ = w.hide();
-    }
 }
 
 /// Verrouille quand la fenêtre est fermée dans la zone de notification.

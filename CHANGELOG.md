@@ -1,5 +1,9 @@
 # Notes de version
 
+## 0.8.1
+
+- **Bouton panique retiré** de la page Photos, avec son raccourci Ctrl+Alt+H. La page reste protégée par le mot de passe, le bouton « Verrouiller », le verrouillage automatique et le verrouillage à la fermeture de la fenêtre.
+
 ## 0.8.0
 
 - **Photos du téléphone sur le PC** (nouvelle page « Photos ») : toute la galerie en miniatures, classée par mois, avec filtres Tout / Photos / Vidéos et par album. Un clic ouvre la photo en grand (flèches ← → pour passer à la suivante). « Télécharger l'original » ou Ctrl + clic pour en choisir plusieurs : les originaux arrivent dans le dossier de réception sans question.

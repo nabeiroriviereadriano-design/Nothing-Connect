@@ -485,11 +485,6 @@ fn gallery_lock() {
     crate::gallery::lock()
 }
 
-#[tauri::command]
-fn gallery_panic(app: tauri::AppHandle) {
-    crate::gallery::panic(&app)
-}
-
 /// Mot de passe oublié : tout est effacé, le téléphone redemandera son accord.
 #[tauri::command]
 fn gallery_reset() -> R<()> {
@@ -902,7 +897,6 @@ pub fn handler() -> impl Fn(tauri::ipc::Invoke) -> bool + Send + Sync + 'static 
         gallery_set_password,
         gallery_unlock,
         gallery_lock,
-        gallery_panic,
         gallery_reset,
         gallery_auto_lock,
         gallery_list,

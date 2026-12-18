@@ -62,7 +62,7 @@ class GalleryConsentActivity : ComponentActivity() {
                     DotIcon("image", 40.dp, color = Nc.Red)
                     Text(tr("Autoriser {pc} à voir vos photos ?", "pc" to name), style = MaterialTheme.typography.headlineMedium)
                     Text(
-                        tr("Le PC pourra afficher vos photos et vidéos et télécharger celles que vous choisirez. Sur le PC, la page Photos est protégée par un mot de passe et un bouton panique. Vous pourrez retirer cet accès dans Réglages."),
+                        tr("Le PC pourra afficher vos photos et vidéos et télécharger celles que vous choisirez. Sur le PC, la page Photos est protégée par un mot de passe. Vous pourrez retirer cet accès dans Réglages."),
                         color = Nc.Muted,
                     )
                     if (blocked) {

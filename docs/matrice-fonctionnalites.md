@@ -4,7 +4,7 @@ Légende : **Testé** = tests automatisés reproductibles qui passent en CI ; **
 écrit et compilé, validation sur appareils réels à faire ; **Non commencé** = rien n'est
 annoncé dans l'interface.
 
-Dernière mise à jour : version 0.8.0. Les fonctions temps réel (miroir, son, écran étendu)
+Dernière mise à jour : version 0.8.1. Les fonctions temps réel (miroir, son, écran étendu)
 compilent en CI mais n'ont pas encore été validées sur un PC et un téléphone réels : elles sont
 marquées « Implémenté » tant que ce n'est pas fait.
 
@@ -27,7 +27,7 @@ marquées « Implémenté » tant que ce n'est pas fait.
 | 11 | Centre de contrôle : batterie, température, stockage, Wi-Fi, Bluetooth, réseau mobile, sonner, vibrer, volume, NPD | Implémenté | Commandes testées de bout en bout dans le cœur ; nom du Wi-Fi non affiché (exigerait la localisation) |
 | 12.1 | Contrôle multimédia | Implémenté | Uniquement les applis publiant une MediaSession |
 | 12.2–12.3 | Son dans les deux sens | Implémenté | Téléphone → PC : AudioPlaybackCapture (Android 10+, applis qui l'autorisent) ; PC → téléphone : capture WASAPI loopback. PCM 48 kHz stéréo, tampon anti-gigue, latence plafonnée |
-| 6.5 | Photos du téléphone sur le PC : galerie, albums, aperçu, téléchargement des originaux ; mot de passe, verrouillage automatique, bouton panique (Ctrl+Alt+H) ; accord sur le téléphone | **Testé** (cœur, verrou) / Implémenté (Android, interface) | `gallery_json_shape`, `messages_commands_and_notifications`, `gallery::tests::password_lock_key_and_images` (Argon2id, attente après 5 essais, clé chiffrée par le mot de passe, rejet des images une fois verrouillé, acceptation seulement des originaux demandés). Interface PC vérifiée en aperçu ; lecture MediaStore à valider sur le téléphone |
+| 6.5 | Photos du téléphone sur le PC : galerie, albums, aperçu, téléchargement des originaux ; mot de passe, verrouillage automatique et à la fermeture ; accord sur le téléphone | **Testé** (cœur, verrou) / Implémenté (Android, interface) | `gallery_json_shape`, `messages_commands_and_notifications`, `gallery::tests::password_lock_key_and_images` (Argon2id, attente après 5 essais, clé chiffrée par le mot de passe, rejet des images une fois verrouillé, acceptation seulement des originaux demandés). Interface PC vérifiée en aperçu ; lecture MediaStore à valider sur le téléphone |
 | 12.4 | Télécommande de présentation | Implémenté | Diapositive suivante/précédente (aussi par les touches de volume, écran de la télécommande ouvert), lancer, depuis ici, écran noir, terminer ; chronomètre avec vibration. Envoie au PC les touches de PowerPoint, Google Slides, Keynote web, lecteurs PDF |
 | 13 | Presse-papiers | **Testé** (cœur) / Implémenté | `clipboard_is_delivered`. PC → téléphone automatique (réglage) ; téléphone → PC d'un toucher (tuile des réglages rapides, bouton) car Android interdit la lecture en arrière-plan |
 | 14.1 | Arrière-plan Windows : zone de notification, fermer sans quitter, quitter complètement, démarrage automatique | Implémenté | Validé à l'écran sous Linux (Xvfb) ; à valider sous Windows |
