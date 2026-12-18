@@ -91,7 +91,7 @@ object Core : EventListener, StreamListener {
             "file_transfer", "share_text", "device_status", "notifications", "notification_actions",
             "media_control", "ring", "vibrate", "media_volume", "do_not_disturb",
             "clipboard", "screen_mirror", "phone_audio", "audio_playback", "extended_display",
-            "diagnostic",
+            "diagnostic", "gallery",
         )
         if (io.github.nabeiroriviereadriano.nothingconnect.stream.ControlService.instance != null) caps += "mirror_control"
         return JSONArray(caps)

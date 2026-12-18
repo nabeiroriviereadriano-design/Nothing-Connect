@@ -5,7 +5,7 @@ function units(): string[] {
   return i18n.lang === "fr" ? ["o", "Ko", "Mo", "Go", "To"] : ["B", "KB", "MB", "GB", "TB"];
 }
 
-function locale(): string {
+export function locale(): string {
   return i18n.lang === "en" ? "en-GB" : i18n.lang;
 }
 

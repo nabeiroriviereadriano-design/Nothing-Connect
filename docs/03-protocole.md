@@ -55,6 +55,12 @@ Prologue Noise : `nothing-connect/1`.
 | `display_power_save` | tél. → PC | `{"save":true}` quand la batterie passe sous 20 % hors charge pendant l'écran étendu, `false` à 25 % ou en charge : le PC plafonne à 30 im/s et baisse la qualité (si l'utilisateur l'autorise) |
 | `diag_request` | PC → tél. | `{"id":7}` : demande un rapport de diagnostic (si le téléphone annonce `diagnostic`) |
 | `diag_report` | tél. → PC | `{"id":7,"seq":0,"last":false,"text":"…"}` : rapport en morceaux de 8 000 caractères (un message de contrôle fait au plus 64 Ko) |
+| `gallery_list` | PC → tél. | `{"id":1,"key":"…","offset":0,"limit":120,"album":null,"videos":null}` : une page de la galerie (plus récent d'abord) ; `videos` `false` = photos seules, `true` = vidéos seules. `key` : clé aléatoire que le PC ne peut lire qu'avec le mot de passe de sa page Photos ; le téléphone ne répond qu'à une clé acceptée sur le téléphone (sinon `gallery_status`) |
+| `gallery_page` | tél. → PC | `{"id":1,"offset":0,"total":2480,"items":[{"mid":"i42","name":"IMG.jpg","mime":"image/jpeg","width":4080,"height":3072,"size":2400000,"taken_ms":…,"video":false}],"albums":[{"id":"…","name":"Camera","count":1900}]}` ; découpée en plusieurs messages de même `id` si besoin (albums dans le premier) |
+| `gallery_get` | PC → tél. | `{"id":2,"key":"…","mids":["i42"],"size":320}` : JPEG réduits (côté le plus long ≤ `size`, 64–2048) — miniatures ou aperçu plein écran |
+| `gallery_data` | tél. → PC | `{"id":2,"mid":"i42","seq":0,"last":true,"data":"<base64>"}` : JPEG en morceaux de 48 000 caractères ; `data` vide et `last` = introuvable. Jeté par le PC si sa page Photos est verrouillée |
+| `gallery_fetch` | PC → tél. | `{"key":"…","mids":["i42","v7"]}` : le téléphone envoie les originaux par un transfert de fichiers habituel, que le PC accepte sans question pendant 5 min |
+| `gallery_status` | tél. → PC | `{"state":"pending"}` (`ready`, `denied`, `no_permission`) : accord demandé sur le téléphone, accordé, refusé, ou autorisation Android « Photos et vidéos » manquante |
 | `display_pause` | tél. → PC | `{"paused":true}` quand l'écran étendu passe en arrière-plan sur le téléphone, `false` au retour (le PC suspend l'encodage) ; envoyé seulement si le PC annonce `display_pause` |
 | `display_input` | tél. → PC | Écran étendu : `{"a":"key","key":…}` (`back`, `task_view`, `show_desktop`, `next_app`, `prev_app`, `next_desktop`, `prev_desktop`, `touch_keyboard`, `backspace`, `enter`…) ou `{"a":"text","text":…}` ; envoyé seulement si le PC annonce `display_touch` |
 

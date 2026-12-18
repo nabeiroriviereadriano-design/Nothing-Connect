@@ -1,5 +1,13 @@
 # Notes de version
 
+## 0.8.0
+
+- **Photos du téléphone sur le PC** (nouvelle page « Photos ») : toute la galerie en miniatures, classée par mois, avec filtres Tout / Photos / Vidéos et par album. Un clic ouvre la photo en grand (flèches ← → pour passer à la suivante). « Télécharger l'original » ou Ctrl + clic pour en choisir plusieurs : les originaux arrivent dans le dossier de réception sans question.
+- **Protégée par un mot de passe** : demandé pour ouvrir la page, jamais enregistré en clair (Argon2id). Après 5 essais faux, attente croissante (jusqu'à 15 min, même après redémarrage). La page se reverrouille seule après 5 min sans activité (réglable : 1, 5, 15 ou 30 min) et dès que la fenêtre est fermée.
+- **Bouton panique** : le bouton rouge « Panique », ou **Ctrl+Alt+H** même quand la fenêtre est au second plan. Il efface les images de la mémoire, reverrouille, revient à l'accueil et cache la fenêtre.
+- **Accord sur le téléphone** : la première fois, une notification « … veut voir vos photos » demande d'autoriser ce PC (et l'autorisation Android « Photos et vidéos », accès partiel possible). L'accès se retire dans Réglages › Photos sur le PC. La clé d'accès du PC est chiffrée avec le mot de passe : mot de passe oublié → réinitialisation → le téléphone redemande son accord.
+- Aucune image n'est écrite sur le disque du PC, sauf les originaux téléchargés.
+
 ## 0.7.1
 
 Appli Android plus pratique à une main :

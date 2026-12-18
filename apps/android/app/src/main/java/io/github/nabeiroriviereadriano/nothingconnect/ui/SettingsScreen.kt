@@ -178,6 +178,20 @@ fun SettingsScreen(onPair: () -> Unit) {
         Text(tr("Empreinte de ce téléphone : {empreinte}", "empreinte" to Core.node.fingerprint()), color = Nc.Muted, style = MaterialTheme.typography.bodyMedium)
     }
     Panel {
+        Text(tr("Photos sur le PC"), style = MaterialTheme.typography.titleMedium)
+        var galleryTick by remember { mutableIntStateOf(0) }
+        val withAccess = remember(devices, galleryTick) { devices.filter { Core.prefs.galleryKey(it.id) != null } }
+        if (withAccess.isEmpty()) {
+            Text(tr("Aucun PC ne peut voir vos photos. Depuis la page Photos du PC, le téléphone vous demandera votre accord."), color = Nc.Muted)
+        }
+        withAccess.forEach { pc ->
+            Row(Modifier.heightIn(min = TOUCH), verticalAlignment = Alignment.CenterVertically) {
+                Text(pc.name, modifier = Modifier.weight(1f))
+                TextButton({ Core.prefs.setGalleryKey(pc.id, null); galleryTick++ }) { Text(tr("Retirer l'accès"), color = Nc.Red) }
+            }
+        }
+    }
+    Panel {
         Text(tr("Mises à jour"), style = MaterialTheme.typography.titleMedium)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(tr("Version installée"), color = Nc.Muted)

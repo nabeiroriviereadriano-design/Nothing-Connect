@@ -16,6 +16,7 @@ pub const PRESETS: [&str; 3] = ["Ctrl+Alt+P", "Ctrl+Alt+N", "Ctrl+Alt+Space"];
 pub fn apply(app: &AppHandle, accel: &str) -> Result<(), String> {
     let gs = app.global_shortcut();
     let _ = gs.unregister_all();
+    register_panic(app);
     if accel.is_empty() {
         return Ok(());
     }
@@ -38,6 +39,20 @@ pub fn apply(app: &AppHandle, accel: &str) -> Result<(), String> {
             &[("raccourci", accel)],
         )
     })
+}
+
+/// Bouton panique de la page Photos (Ctrl+Alt+H), actif même fenêtre au second plan.
+fn register_panic(app: &AppHandle) {
+    let Ok(sc) = crate::gallery::PANIC_SHORTCUT.parse::<Shortcut>() else {
+        return;
+    };
+    if let Err(e) = app.global_shortcut().on_shortcut(sc, |app, _, ev| {
+        if ev.state == ShortcutState::Pressed {
+            crate::gallery::panic(app);
+        }
+    }) {
+        tracing::warn!("raccourci panique {} : {e}", crate::gallery::PANIC_SHORTCUT);
+    }
 }
 
 /// Ce que contient le presse-papiers, dans l'ordre de priorité.

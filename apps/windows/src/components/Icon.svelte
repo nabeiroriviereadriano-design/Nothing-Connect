@@ -1,5 +1,5 @@
 <script module lang="ts">
-  export type IconName = "home" | "share" | "bell" | "sliders" | "play" | "phone" | "monitor" | "link" | "gear" | "clipboard";
+  export type IconName = "home" | "share" | "bell" | "sliders" | "play" | "phone" | "monitor" | "link" | "gear" | "clipboard" | "image" | "lock";
 </script>
 
 <script lang="ts">
@@ -16,6 +16,8 @@
     link: ["11...11", "11...11", "..111..", "..1.1..", "..111..", "11...11", "11...11"],
     gear: ["..1.1..", ".11111.", "11...11", ".1...1.", "11...11", ".11111.", "..1.1.."],
     clipboard: ["..111..", "1111111", "1.....1", "1.111.1", "1.....1", "1.111.1", "1111111"],
+    image: ["1111111", "1.....1", "1....11", "1..1..1", "1.111.1", "1111111", "1111111"],
+    lock: ["..111..", ".1...1.", ".1...1.", "1111111", "111.111", "111.111", "1111111"],
   };
   let dots = $derived(
     GRIDS[name].flatMap((row, y) => [...row].map((c, x) => (c === "1" ? { x, y } : null)).filter((d) => d !== null)),

@@ -427,6 +427,52 @@ fn messages_commands_and_notifications() {
     });
     assert!(!pc.node.notification_apps(&phone_id).unwrap()[0].enabled);
 
+    // Galerie : la demande du PC (avec sa clé) arrive au téléphone, la réponse JSON du
+    // téléphone (comme l'appli Android l'envoie) arrive au PC.
+    pc.node
+        .send(
+            &phone_id,
+            Message::GalleryList {
+                id: 7,
+                key: "k".into(),
+                offset: 0,
+                limit: 120,
+                album: None,
+                videos: Some(false),
+            },
+        )
+        .unwrap();
+    phone.ev.wait(T, |e| {
+        matches!(
+            e,
+            Event::Request {
+                message: Message::GalleryList {
+                    id: 7,
+                    videos: Some(false),
+                    ..
+                },
+                ..
+            }
+        )
+        .then_some(())
+    });
+    phone
+        .node
+        .send_json(
+            &pc_id,
+            r#"{"t":"gallery_data","id":7,"mid":"i1","seq":0,"last":true,"data":"QUJD"}"#,
+        )
+        .unwrap();
+    pc.ev.wait(T, |e| match e {
+        Event::Request {
+            message: Message::GalleryData {
+                mid, last: true, ..
+            },
+            ..
+        } if mid == "i1" => Some(()),
+        _ => None,
+    });
+
     // Un message JSON invalide est refusé avant envoi.
     assert!(phone.node.send_json(&pc_id, "{\"t\":\"nope\"}").is_err());
 }

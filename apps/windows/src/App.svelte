@@ -13,6 +13,8 @@
   import Devices from "./pages/Devices.svelte";
   import SettingsPage from "./pages/Settings.svelte";
   import Mirror from "./pages/Mirror.svelte";
+  import Photos from "./pages/Photos.svelte";
+  import { startGallery } from "./lib/gallery.svelte";
   import Icon, { type IconName } from "./components/Icon.svelte";
   import Logo from "./components/Logo.svelte";
   import { loadPrefs, prefs } from "./lib/prefs.svelte";
@@ -27,6 +29,7 @@
   const NAV: NavItem[] = [
     { id: "home", label: tk("Accueil"), icon: "home" },
     { id: "share", label: tk("Partage"), icon: "share" },
+    { id: "photos", label: tk("Photos"), icon: "image" },
     { id: "notifications", label: tk("Notifications"), icon: "bell" },
     { id: "mirror", label: tk("Écran du téléphone"), icon: "phone" },
     { id: "media", label: tk("Multimédia"), icon: "play" },
@@ -51,6 +54,7 @@
 
   onMount(() => {
     const un: (() => void)[] = [];
+    startGallery();
     Promise.all([app.init(), loadPrefs()]).then(() => {
       ready = true;
       // Premier lancement : assistant (une seule fois, ou jusqu'à ce qu'il soit passé).
@@ -138,6 +142,7 @@
     {#if ready}
       {#if app.page === "home"}<Home />
       {:else if app.page === "share"}<Share />
+      {:else if app.page === "photos"}<Photos />
       {:else if app.page === "notifications"}<Notifications />
       {:else if app.page === "control"}<Control />
       {:else if app.page === "media"}<Media />

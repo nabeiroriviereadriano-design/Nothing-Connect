@@ -167,6 +167,12 @@
   "de": "Hilft dem Telefon, den PC zu finden, wenn das Netzwerk die Erkennung blockiert. Wird beim nächsten Start übernommen.",
   "it": "Aiuta il telefono a trovare il PC se la rete blocca il rilevamento. Applicato al prossimo avvio."
  },
+ "Album": {
+  "en": "Album",
+  "es": "Álbum",
+  "de": "Album",
+  "it": "Album"
+ },
  "Android demande l'accord à chaque démarrage. Certaines applications (appels, contenus protégés) interdisent la capture de leur son.": {
   "en": "Android asks for consent each time. Some apps (calls, protected content) don't allow their sound to be captured.",
   "es": "Android pide permiso en cada inicio. Algunas aplicaciones (llamadas, contenido protegido) no permiten capturar su sonido.",
@@ -178,6 +184,18 @@
   "es": "Android pedirá su permiso en el teléfono en cada inicio. El contenido protegido (vídeos con DRM, aplicaciones bancarias) aparece en negro: es una protección del sistema.",
   "de": "Android fragt bei jedem Start auf dem Telefon nach Ihrer Zustimmung. Geschützte Inhalte (DRM-Videos, Banking-Apps) erscheinen schwarz: Das ist ein Schutz des Systems.",
   "it": "Android chiederà il tuo consenso sul telefono a ogni avvio. I contenuti protetti (video con DRM, app bancarie) appaiono neri: è una protezione del sistema."
+ },
+ "Android n'a pas donné l'accès aux photos. Ouvrez les réglages de l'appli › Autorisations › Photos et vidéos.": {
+  "en": "Android didn't grant access to photos. Open the app settings › Permissions › Photos and videos.",
+  "es": "Android no concedió acceso a las fotos. Abra los ajustes de la aplicación › Permisos › Fotos y vídeos.",
+  "de": "Android hat keinen Zugriff auf die Fotos gewährt. Öffnen Sie die App-Einstellungen › Berechtigungen › Fotos und Videos.",
+  "it": "Android non ha concesso l'accesso alle foto. Apri le impostazioni dell'app › Autorizzazioni › Foto e video."
+ },
+ "Android n'autorise pas l'appli à lire les photos. Touchez la notification sur le téléphone pour l'autoriser.": {
+  "en": "Android doesn't let the app read photos. Tap the notification on the phone to allow it.",
+  "es": "Android no permite que la aplicación lea las fotos. Toque la notificación en el teléfono para permitirlo.",
+  "de": "Android erlaubt der App nicht, Fotos zu lesen. Tippen Sie auf dem Telefon auf die Benachrichtigung, um es zu erlauben.",
+  "it": "Android non consente all'app di leggere le foto. Tocca la notifica sul telefono per consentirlo."
  },
  "Android peut demander d'autoriser l'installation depuis le navigateur, et Play Protect d'analyser l'appli : c'est normal pour une appli hors Play Store.": {
   "en": "Android may ask you to allow installing from the browser, and Play Protect to scan the app: that's normal for an app outside the Play Store.",
@@ -371,6 +389,12 @@
   "de": "Kein PC verbunden. Öffnen Sie NOTHING CONNECT auf dem PC, im selben WLAN oder per Kabel.",
   "it": "Nessun PC è connesso. Apri NOTHING CONNECT sul PC, sulla stessa rete Wi-Fi o via cavo."
  },
+ "Aucun PC ne peut voir vos photos. Depuis la page Photos du PC, le téléphone vous demandera votre accord.": {
+  "en": "No PC can see your photos. From the PC's Photos page, the phone will ask for your consent.",
+  "es": "Ningún PC puede ver sus fotos. Desde la página Fotos del PC, el teléfono le pedirá su autorización.",
+  "de": "Kein PC kann Ihre Fotos sehen. Von der Seite Fotos des PCs aus fragt das Telefon nach Ihrer Zustimmung.",
+  "it": "Nessun PC può vedere le tue foto. Dalla pagina Foto del PC, il telefono ti chiederà il consenso."
+ },
  "Aucun PC trouvé. Vérifiez que NOTHING CONNECT est ouvert sur le PC et que les deux appareils sont sur le même réseau.": {
   "en": "No PC found. Check that NOTHING CONNECT is open on the PC and that both devices are on the same network.",
   "es": "No se encontró ningún PC. Compruebe que NOTHING CONNECT está abierto en el PC y que ambos dispositivos están en la misma red.",
@@ -442,6 +466,12 @@
   "es": "Ninguna notificación en el teléfono.",
   "de": "Keine Benachrichtigungen auf dem Telefon.",
   "it": "Nessuna notifica sul telefono."
+ },
+ "Aucune photo ici.": {
+  "en": "No photos here.",
+  "es": "No hay fotos aquí.",
+  "de": "Keine Fotos hier.",
+  "it": "Nessuna foto qui."
  },
  "Autorisation d'enregistrer le son refusée": {
   "en": "Permission to record sound denied",
@@ -515,6 +545,18 @@
   "de": "Zugriff erlauben",
   "it": "Consenti l'accesso"
  },
+ "Autoriser {pc} à voir vos photos ?": {
+  "en": "Allow {pc} to see your photos?",
+  "es": "¿Permitir que {pc} vea sus fotos?",
+  "de": "{pc} erlauben, Ihre Fotos zu sehen?",
+  "it": "Consentire a {pc} di vedere le tue foto?"
+ },
+ "Autorisez ce PC sur le téléphone": {
+  "en": "Allow this PC on the phone",
+  "es": "Autorice este PC en el teléfono",
+  "de": "Erlauben Sie diesen PC auf dem Telefon",
+  "it": "Autorizza questo PC sul telefono"
+ },
  "Batterie": {
   "en": "Battery",
   "es": "Batería",
@@ -544,6 +586,12 @@
   "es": "Bluetooth",
   "de": "Bluetooth",
   "it": "Bluetooth"
+ },
+ "Bouton panique : {raccourci}, même quand la fenêtre est au second plan. Il cache tout et reverrouille.": {
+  "en": "Panic button: {raccourci}, even when the window is in the background. It hides everything and locks again.",
+  "es": "Botón de pánico: {raccourci}, incluso con la ventana en segundo plano. Oculta todo y vuelve a bloquear.",
+  "de": "Panikknopf: {raccourci}, auch wenn das Fenster im Hintergrund ist. Er blendet alles aus und sperrt wieder.",
+  "it": "Pulsante antipanico: {raccourci}, anche con la finestra in secondo piano. Nasconde tutto e blocca di nuovo."
  },
  "Brancher l'écran": {
   "en": "Connect the screen",
@@ -635,6 +683,24 @@
   "de": "Ändern",
   "it": "Cambia"
  },
+ "Changer le mot de passe": {
+  "en": "Change password",
+  "es": "Cambiar la contraseña",
+  "de": "Passwort ändern",
+  "it": "Cambia la password"
+ },
+ "Chargement de la galerie…": {
+  "en": "Loading the gallery…",
+  "es": "Cargando la galería…",
+  "de": "Galerie wird geladen…",
+  "it": "Caricamento della galleria…"
+ },
+ "Chargement…": {
+  "en": "Loading…",
+  "es": "Cargando…",
+  "de": "Wird geladen…",
+  "it": "Caricamento…"
+ },
  "Chercher aussi en Bluetooth": {
   "en": "Also search over Bluetooth",
   "es": "Buscar también por Bluetooth",
@@ -665,6 +731,18 @@
   "de": "Ordner auswählen",
   "it": "Scegli una cartella"
  },
+ "Choisissez entre 1 et 500 éléments.": {
+  "en": "Choose between 1 and 500 items.",
+  "es": "Elija entre 1 y 500 elementos.",
+  "de": "Wählen Sie zwischen 1 und 500 Elemente.",
+  "it": "Scegli tra 1 e 500 elementi."
+ },
+ "Choisissez le mot de passe qui ouvrira cette page. Il n'est jamais enregistré en clair. La première fois, le téléphone vous demandera aussi d'autoriser ce PC.": {
+  "en": "Choose the password that will open this page. It is never stored in plain text. The first time, the phone will also ask you to allow this PC.",
+  "es": "Elija la contraseña que abrirá esta página. Nunca se guarda en texto claro. La primera vez, el teléfono también le pedirá que autorice este PC.",
+  "de": "Wählen Sie das Passwort, das diese Seite öffnet. Es wird nie im Klartext gespeichert. Beim ersten Mal fragt das Telefon außerdem, ob Sie diesen PC zulassen.",
+  "it": "Scegli la password che aprirà questa pagina. Non viene mai salvata in chiaro. La prima volta, il telefono ti chiederà anche di autorizzare questo PC."
+ },
  "Choisissez les applications dont les notifications sont transmises. Le filtre est appliqué sur le téléphone : une application désactivée n'envoie rien au PC.": {
   "en": "Choose which apps' notifications are forwarded. The filter is applied on the phone: a turned-off app sends nothing to the PC.",
   "es": "Elija las aplicaciones cuyas notificaciones se transmiten. El filtro se aplica en el teléfono: una aplicación desactivada no envía nada al PC.",
@@ -689,11 +767,23 @@
   "de": "Telefontastatur",
   "it": "Tastiera del telefono"
  },
+ "Clic : ouvrir. Ctrl + clic : sélectionner plusieurs éléments à télécharger.": {
+  "en": "Click: open. Ctrl + click: select several items to download.",
+  "es": "Clic: abrir. Ctrl + clic: seleccionar varios elementos para descargar.",
+  "de": "Klick: öffnen. Strg + Klick: mehrere Elemente zum Herunterladen auswählen.",
+  "it": "Clic: apri. Ctrl + clic: seleziona più elementi da scaricare."
+ },
  "Clic : toucher. Clic long : appui long. Glisser : balayer. Molette : faire défiler.": {
   "en": "Click: tap. Long click: long press. Drag: swipe. Wheel: scroll.",
   "es": "Clic: tocar. Clic largo: pulsación larga. Arrastrar: deslizar. Rueda: desplazar.",
   "de": "Klick: tippen. Langer Klick: lange drücken. Ziehen: wischen. Mausrad: scrollen.",
   "it": "Clic: tocco. Clic lungo: pressione prolungata. Trascina: scorri. Rotella: scorrimento."
+ },
+ "Clé d'accès illisible : réinitialisez le mot de passe.": {
+  "en": "Unreadable access key: reset the password.",
+  "es": "Clave de acceso ilegible: restablezca la contraseña.",
+  "de": "Zugriffsschlüssel unlesbar: Setzen Sie das Passwort zurück.",
+  "it": "Chiave di accesso illeggibile: reimposta la password."
  },
  "Code invalide : saisissez les 6 chiffres affichés sur le PC.": {
   "en": "Invalid code: enter the 6 digits shown on the PC.",
@@ -749,6 +839,12 @@
   "de": "Loslegen",
   "it": "Inizia"
  },
+ "Confirmer le mot de passe": {
+  "en": "Confirm password",
+  "es": "Confirmar la contraseña",
+  "de": "Passwort bestätigen",
+  "it": "Conferma la password"
+ },
  "Confirmez l'association sur le PC.": {
   "en": "Confirm the pairing on the PC.",
   "es": "Confirme la vinculación en el PC.",
@@ -760,6 +856,12 @@
   "es": "Conecte primero un teléfono.",
   "de": "Verbinden Sie zuerst ein Telefon.",
   "it": "Collega prima un telefono."
+ },
+ "Connectez le téléphone pour voir ses photos.": {
+  "en": "Connect the phone to see its photos.",
+  "es": "Conecte el teléfono para ver sus fotos.",
+  "de": "Verbinden Sie das Telefon, um seine Fotos zu sehen.",
+  "it": "Collega il telefono per vederne le foto."
  },
  "Connecté": {
   "en": "Connected",
@@ -863,6 +965,18 @@
   "de": "Kopiert",
   "it": "Copiato"
  },
+ "Créer et ouvrir": {
+  "en": "Create and open",
+  "es": "Crear y abrir",
+  "de": "Erstellen und öffnen",
+  "it": "Crea e apri"
+ },
+ "Créez d'abord un mot de passe.": {
+  "en": "Create a password first.",
+  "es": "Cree primero una contraseña.",
+  "de": "Legen Sie zuerst ein Passwort fest.",
+  "it": "Crea prima una password."
+ },
  "Câble USB": {
   "en": "USB cable",
   "es": "Cable USB",
@@ -874,6 +988,12 @@
   "es": "En la aplicación de Android, toque «Vincular un PC» y escanee este código QR o introduzca el código.",
   "de": "Tippen Sie in der Android-App auf „PC koppeln“ und scannen Sie dann diesen QR-Code oder geben Sie den Code ein.",
   "it": "Nell'app Android, tocca «Associa un PC», poi scansiona questo codice QR o inserisci il codice."
+ },
+ "Date inconnue": {
+  "en": "Unknown date",
+  "es": "Fecha desconocida",
+  "de": "Unbekanntes Datum",
+  "it": "Data sconosciuta"
  },
  "Demande d'association": {
   "en": "Pairing request",
@@ -983,6 +1103,12 @@
   "de": "Native Auflösung des Telefons",
   "it": "Risoluzione nativa del telefono"
  },
+ "Délai non proposé.": {
+  "en": "Delay not available.",
+  "es": "Plazo no disponible.",
+  "de": "Zeitraum nicht verfügbar.",
+  "it": "Intervallo non disponibile."
+ },
  "Démarre réduit dans la zone de notification.": {
   "en": "Starts minimised in the notification area.",
   "es": "Se inicia minimizado en el área de notificación.",
@@ -1030,6 +1156,24 @@
   "es": "Desactivado: solo se conservan la aplicación y la hora.",
   "de": "Aus: Nur App und Uhrzeit werden gespeichert.",
   "it": "Disattivato: vengono conservati solo l'app e l'ora."
+ },
+ "Désélectionner": {
+  "en": "Deselect",
+  "es": "Deseleccionar",
+  "de": "Auswahl aufheben",
+  "it": "Deseleziona"
+ },
+ "Déverrouiller": {
+  "en": "Unlock",
+  "es": "Desbloquear",
+  "de": "Entsperren",
+  "it": "Sblocca"
+ },
+ "Déverrouillez d'abord la page Photos.": {
+  "en": "Unlock the Photos page first.",
+  "es": "Desbloquee primero la página Fotos.",
+  "de": "Entsperren Sie zuerst die Seite Fotos.",
+  "it": "Sblocca prima la pagina Foto."
  },
  "E/S : {erreur}": {
   "en": "I/O: {erreur}",
@@ -1168,6 +1312,12 @@
   "es": "No se pudo codificar",
   "de": "Kodierung nicht möglich",
   "it": "Codifica non riuscita"
+ },
+ "Enregistrement impossible : {erreur}": {
+  "en": "Could not save: {erreur}",
+  "es": "No se pudo guardar: {erreur}",
+  "de": "Speichern nicht möglich: {erreur}",
+  "it": "Salvataggio non riuscito: {erreur}"
  },
  "Enregistrer": {
   "en": "Save",
@@ -1517,6 +1667,12 @@
   "de": "Zeigt an, dass Bildschirm oder Ton des Telefons an den PC übertragen werden.",
   "it": "Indica che lo schermo o l'audio del telefono è trasmesso al PC."
  },
+ "Indisponible": {
+  "en": "Unavailable",
+  "es": "No disponible",
+  "de": "Nicht verfügbar",
+  "it": "Non disponibile"
+ },
  "Installation…": {
   "en": "Installing…",
   "es": "Instalando…",
@@ -1607,6 +1763,12 @@
   "de": "Unterbrochen, wird bei erneuter Verbindung fortgesetzt",
   "it": "Interrotto, riprenderà alla riconnessione"
  },
+ "L'accès aux photos a été refusé sur le téléphone.": {
+  "en": "Access to photos was declined on the phone.",
+  "es": "El acceso a las fotos se rechazó en el teléfono.",
+  "de": "Der Zugriff auf die Fotos wurde auf dem Telefon abgelehnt.",
+  "it": "L'accesso alle foto è stato rifiutato sul telefono."
+ },
  "L'installation a échoué (code {code}). Consultez les journaux.": {
   "en": "Installation failed (code {code}). Check the logs.",
   "es": "La instalación falló (código {code}). Consulte los registros.",
@@ -1630,6 +1792,18 @@
   "es": "La lista aparece tras la primera conexión del teléfono con el acceso a las notificaciones permitido.",
   "de": "Die Liste erscheint nach der ersten Verbindung des Telefons mit erlaubtem Zugriff auf Benachrichtigungen.",
   "it": "L'elenco compare dopo la prima connessione del telefono con l'accesso alle notifiche consentito."
+ },
+ "La page Photos est verrouillée.": {
+  "en": "The Photos page is locked.",
+  "es": "La página Fotos está bloqueada.",
+  "de": "Die Seite Fotos ist gesperrt.",
+  "it": "La pagina Foto è bloccata."
+ },
+ "La page se verrouille aussi quand vous fermez la fenêtre, et le bouton panique ({raccourci}) la vide et la cache.": {
+  "en": "The page also locks when you close the window, and the panic button ({raccourci}) clears and hides it.",
+  "es": "La página también se bloquea al cerrar la ventana, y el botón de pánico ({raccourci}) la vacía y la oculta.",
+  "de": "Die Seite sperrt sich auch, wenn Sie das Fenster schließen, und der Panikknopf ({raccourci}) leert und verbirgt sie.",
+  "it": "La pagina si blocca anche quando chiudi la finestra, e il pulsante antipanico ({raccourci}) la svuota e la nasconde."
  },
  "La réception des notifications est désactivée. Réactivez-la dans Paramètres.": {
   "en": "Receiving notifications is turned off. Turn it back on in Settings.",
@@ -1684,6 +1858,12 @@
   "es": "El PC no responde. Compruebe que NOTHING CONNECT está abierto en el PC y que ambos dispositivos están en la misma red. En una conexión compartida o Wi-Fi público, Windows suele bloquear las conexiones: en el PC, elija «Permitir en el cortafuegos» en la ventana de vinculación. Otra opción: conecte el teléfono al PC con un cable USB (depuración USB activada).",
   "de": "Der PC antwortet nicht. Prüfen Sie, ob NOTHING CONNECT auf dem PC geöffnet ist und beide Geräte im selben Netzwerk sind. Bei einem Hotspot oder öffentlichen WLAN blockiert Windows oft Verbindungen: Wählen Sie auf dem PC im Kopplungsfenster „In der Firewall zulassen“. Alternativ verbinden Sie das Telefon per USB-Kabel mit dem PC (USB-Debugging aktiviert).",
   "it": "Il PC non risponde. Verifica che NOTHING CONNECT sia aperto sul PC e che i due dispositivi siano sulla stessa rete. Su un hotspot o un Wi-Fi pubblico, Windows blocca spesso le connessioni: sul PC, scegli «Consenti nel firewall» nella finestra di associazione. In alternativa, collega il telefono al PC con un cavo USB (debug USB attivo)."
+ },
+ "Le PC pourra afficher vos photos et vidéos et télécharger celles que vous choisirez. Sur le PC, la page Photos est protégée par un mot de passe et un bouton panique. Vous pourrez retirer cet accès dans Réglages.": {
+  "en": "The PC will be able to show your photos and videos and download the ones you choose. On the PC, the Photos page is protected by a password and a panic button. You can remove this access in Settings.",
+  "es": "El PC podrá mostrar sus fotos y vídeos y descargar los que elija. En el PC, la página Fotos está protegida por una contraseña y un botón de pánico. Podrá retirar este acceso en Ajustes.",
+  "de": "Der PC kann Ihre Fotos und Videos anzeigen und die ausgewählten herunterladen. Auf dem PC ist die Seite Fotos durch ein Passwort und einen Panikknopf geschützt. Sie können diesen Zugriff in den Einstellungen entziehen.",
+  "it": "Il PC potrà mostrare le tue foto e i tuoi video e scaricare quelli che sceglierai. Sul PC, la pagina Foto è protetta da una password e da un pulsante antipanico. Potrai revocare questo accesso nelle Impostazioni."
  },
  "Le PC utilise une ancienne version : mettez à jour NOTHING CONNECT sur Windows.": {
   "en": "The PC is running an older version: update NOTHING CONNECT on Windows.",
@@ -1756,6 +1936,18 @@
   "es": "El modo «firma de prueba» permite a Windows cargar un controlador no firmado por Microsoft. Muestra «Modo de prueba» en la parte inferior de la pantalla y requiere reiniciar. Con el arranque seguro (Secure Boot), primero hay que desactivarlo en la BIOS. ¿Continuar?",
   "de": "Der Modus „Testsignatur“ erlaubt Windows, einen nicht von Microsoft signierten Treiber zu laden. Er zeigt „Testmodus“ unten auf dem Bildschirm an und erfordert einen Neustart. Bei aktiviertem Secure Boot muss dieser zuerst im BIOS deaktiviert werden. Fortfahren?",
   "it": "La modalità «firma di test» consente a Windows di caricare un driver non firmato da Microsoft. Mostra «Modalità test» in basso sullo schermo e richiede un riavvio. Con l'avvio protetto (Secure Boot) attivo, bisogna prima disattivarlo nel BIOS. Continuare?"
+ },
+ "Le mot de passe doit faire au moins 4 caractères.": {
+  "en": "The password must be at least 4 characters.",
+  "es": "La contraseña debe tener al menos 4 caracteres.",
+  "de": "Das Passwort muss mindestens 4 Zeichen lang sein.",
+  "it": "La password deve contenere almeno 4 caratteri."
+ },
+ "Le mot de passe est effacé et vous en créerez un nouveau. Par sécurité, le téléphone vous redemandera d'autoriser ce PC à voir vos photos.": {
+  "en": "The password is erased and you'll create a new one. For security, the phone will ask you again to allow this PC to see your photos.",
+  "es": "La contraseña se borra y creará una nueva. Por seguridad, el teléfono le volverá a pedir que permita a este PC ver sus fotos.",
+  "de": "Das Passwort wird gelöscht und Sie legen ein neues fest. Aus Sicherheitsgründen fragt das Telefon erneut, ob dieser PC Ihre Fotos sehen darf.",
+  "it": "La password viene cancellata e ne creerai una nuova. Per sicurezza, il telefono ti chiederà di nuovo di consentire a questo PC di vedere le tue foto."
  },
  "Le pare-feu Windows bloque les connexions du téléphone : votre réseau est classé « Public ».": {
   "en": "Windows Firewall is blocking connections from the phone: your network is set to \"Public\".",
@@ -1907,6 +2099,12 @@
   "de": "Beide Geräte müssen im selben Netzwerk sein (WLAN oder Hotspot des Telefons).",
   "it": "I due dispositivi devono essere sulla stessa rete (Wi-Fi o hotspot del telefono)."
  },
+ "Les deux mots de passe sont différents.": {
+  "en": "The two passwords don't match.",
+  "es": "Las dos contraseñas no coinciden.",
+  "de": "Die beiden Passwörter stimmen nicht überein.",
+  "it": "Le due password non coincidono."
+ },
  "Les installer (Google, ≈ 7 Mo)": {
   "en": "Install them (Google, ≈ 7 MB)",
   "es": "Instalarlas (Google, ≈ 7 MB)",
@@ -2009,6 +2207,12 @@
   "de": "Aktualisieren Sie NOTHING CONNECT auf dem PC (0.7 oder neuer)",
   "it": "Aggiorna NOTHING CONNECT sul PC (0.7 o successiva)"
  },
+ "Mettez à jour l'appli NOTHING CONNECT sur le téléphone (0.8 ou plus) pour voir ses photos ici.": {
+  "en": "Update the NOTHING CONNECT app on the phone (0.8 or later) to see its photos here.",
+  "es": "Actualice la aplicación NOTHING CONNECT en el teléfono (0.8 o posterior) para ver sus fotos aquí.",
+  "de": "Aktualisieren Sie die NOTHING CONNECT-App auf dem Telefon (0.8 oder neuer), um seine Fotos hier zu sehen.",
+  "it": "Aggiorna l'app NOTHING CONNECT sul telefono (0.8 o successiva) per vederne le foto qui."
+ },
  "Mettez à jour l'application Android pour utiliser l'écran étendu.": {
   "en": "Update the Android app to use the extended display.",
   "es": "Actualice la aplicación de Android para usar la pantalla extendida.",
@@ -2044,6 +2248,54 @@
   "es": "Modelo",
   "de": "Modell",
   "it": "Modello"
+ },
+ "Mot de passe": {
+  "en": "Password",
+  "es": "Contraseña",
+  "de": "Passwort",
+  "it": "Password"
+ },
+ "Mot de passe (4 caractères minimum)": {
+  "en": "Password (at least 4 characters)",
+  "es": "Contraseña (mínimo 4 caracteres)",
+  "de": "Passwort (mindestens 4 Zeichen)",
+  "it": "Password (almeno 4 caratteri)"
+ },
+ "Mot de passe actuel": {
+  "en": "Current password",
+  "es": "Contraseña actual",
+  "de": "Aktuelles Passwort",
+  "it": "Password attuale"
+ },
+ "Mot de passe actuel incorrect.": {
+  "en": "Current password is incorrect.",
+  "es": "La contraseña actual es incorrecta.",
+  "de": "Aktuelles Passwort ist falsch.",
+  "it": "La password attuale non è corretta."
+ },
+ "Mot de passe changé": {
+  "en": "Password changed",
+  "es": "Contraseña cambiada",
+  "de": "Passwort geändert",
+  "it": "Password cambiata"
+ },
+ "Mot de passe incorrect.": {
+  "en": "Incorrect password.",
+  "es": "Contraseña incorrecta.",
+  "de": "Falsches Passwort.",
+  "it": "Password errata."
+ },
+ "Mot de passe oublié": {
+  "en": "Forgot password",
+  "es": "Contraseña olvidada",
+  "de": "Passwort vergessen",
+  "it": "Password dimenticata"
+ },
+ "Mot de passe oublié ?": {
+  "en": "Forgot password?",
+  "es": "¿Ha olvidado la contraseña?",
+  "de": "Passwort vergessen?",
+  "it": "Password dimenticata?"
  },
  "Multimédia": {
   "en": "Media",
@@ -2117,6 +2369,12 @@
   "de": "Neuer Code",
   "it": "Nuovo codice"
  },
+ "Nouveau mot de passe": {
+  "en": "New password",
+  "es": "Nueva contraseña",
+  "de": "Neues Passwort",
+  "it": "Nuova password"
+ },
  "Nécessite l'autorisation « Accès Ne pas déranger » sur le téléphone.": {
   "en": "Requires \"Do not disturb access\" permission on the phone.",
   "es": "Requiere el permiso «Acceso a No molestar» en el teléfono.",
@@ -2128,6 +2386,12 @@
   "es": "Opciones",
   "de": "Optionen",
   "it": "Opzioni"
+ },
+ "Options des photos": {
+  "en": "Photo options",
+  "es": "Opciones de las fotos",
+  "de": "Foto-Optionen",
+  "it": "Opzioni delle foto"
  },
  "Opération annulée dans la fenêtre d'autorisation Windows.": {
   "en": "Cancelled in the Windows permission window.",
@@ -2219,6 +2483,12 @@
   "de": "Protokolle öffnen",
   "it": "Apri i registri"
  },
+ "Ouvrir les réglages de l'appli": {
+  "en": "Open app settings",
+  "es": "Abrir los ajustes de la aplicación",
+  "de": "App-Einstellungen öffnen",
+  "it": "Apri le impostazioni dell'app"
+ },
  "Ouvrir sur le téléphone": {
   "en": "Open on the phone",
   "es": "Abrir en el teléfono",
@@ -2242,6 +2512,12 @@
   "es": "PC encontrados en esta red Wi-Fi",
   "de": "In diesem WLAN gefundene PCs",
   "it": "PC trovati su questa rete Wi-Fi"
+ },
+ "Panique": {
+  "en": "Panic",
+  "es": "Pánico",
+  "de": "Panik",
+  "it": "Panico"
  },
  "Par défaut": {
   "en": "Default",
@@ -2290,6 +2566,24 @@
   "es": "Horizontal",
   "de": "Querformat",
   "it": "Orizzontale"
+ },
+ "Photos": {
+  "en": "Photos",
+  "es": "Fotos",
+  "de": "Fotos",
+  "it": "Foto"
+ },
+ "Photos sur le PC": {
+  "en": "Photos on the PC",
+  "es": "Fotos en el PC",
+  "de": "Fotos auf dem PC",
+  "it": "Foto sul PC"
+ },
+ "Photos verrouillées": {
+  "en": "Photos locked",
+  "es": "Fotos bloqueadas",
+  "de": "Fotos gesperrt",
+  "it": "Foto bloccate"
  },
  "Photos, vidéos, documents": {
   "en": "Photos, videos, documents",
@@ -2404,6 +2698,12 @@
   "es": "Progreso de los envíos y recepciones de archivos.",
   "de": "Fortschritt beim Senden und Empfangen von Dateien.",
   "it": "Avanzamento di invii e ricezioni di file."
+ },
+ "Protégez vos photos": {
+  "en": "Protect your photos",
+  "es": "Proteja sus fotos",
+  "de": "Schützen Sie Ihre Fotos",
+  "it": "Proteggi le tue foto"
  },
  "Précédent": {
   "en": "Previous",
@@ -2555,6 +2855,12 @@
   "de": "Wird gesucht…",
   "it": "Ricerca…"
  },
+ "Redemander": {
+  "en": "Ask again",
+  "es": "Volver a pedir",
+  "de": "Erneut fragen",
+  "it": "Chiedi di nuovo"
+ },
  "Redémarrez le PC pour terminer l'installation.": {
   "en": "Restart the PC to finish installing.",
   "es": "Reinicie el PC para completar la instalación.",
@@ -2620,6 +2926,12 @@
   "es": "Mantenerse conectado en segundo plano",
   "de": "Im Hintergrund verbunden bleiben",
   "it": "Resta connesso in background"
+ },
+ "Retirer l'accès": {
+  "en": "Remove access",
+  "es": "Retirar el acceso",
+  "de": "Zugriff entziehen",
+  "it": "Revoca l'accesso"
  },
  "Retirer le pilote": {
   "en": "Remove the driver",
@@ -2710,6 +3022,12 @@
   "es": "Ajustes no válidos",
   "de": "Ungültige Einstellungen",
   "it": "Impostazioni non valide"
+ },
+ "Réinitialiser": {
+  "en": "Reset",
+  "es": "Restablecer",
+  "de": "Zurücksetzen",
+  "it": "Reimposta"
  },
  "Réponse envoyée": {
   "en": "Reply sent",
@@ -3101,6 +3419,12 @@
   "de": "Tippen, um den erweiterten Bildschirm anzuzeigen.",
   "it": "Tocca per mostrare lo schermo esteso."
  },
+ "Touchez pour autoriser ou refuser l'accès à la galerie depuis ce PC.": {
+  "en": "Tap to allow or deny gallery access from this PC.",
+  "es": "Toque para permitir o rechazar el acceso a la galería desde este PC.",
+  "de": "Tippen, um den Galeriezugriff von diesem PC zu erlauben oder abzulehnen.",
+  "it": "Tocca per consentire o rifiutare l'accesso alla galleria da questo PC."
+ },
  "Touchez pour autoriser ou refuser.": {
   "en": "Tap to allow or decline.",
   "es": "Toque para permitir o rechazar.",
@@ -3112,6 +3436,18 @@
   "es": "Toque para volver a la pantalla extendida.",
   "de": "Tippen, um zum erweiterten Bildschirm zurückzukehren.",
   "it": "Tocca per tornare allo schermo esteso."
+ },
+ "Tous les albums": {
+  "en": "All albums",
+  "es": "Todos los álbumes",
+  "de": "Alle Alben",
+  "it": "Tutti gli album"
+ },
+ "Tout": {
+  "en": "All",
+  "es": "Todo",
+  "de": "Alle",
+  "it": "Tutto"
  },
  "Tout effacer": {
   "en": "Clear everything",
@@ -3179,11 +3515,29 @@
   "de": "Übertragungen",
   "it": "Trasferimenti"
  },
+ "Trop d'essais : réessayez dans {n} s.": {
+  "en": "Too many attempts: try again in {n} s.",
+  "es": "Demasiados intentos: vuelva a intentarlo en {n} s.",
+  "de": "Zu viele Versuche: in {n} s erneut versuchen.",
+  "it": "Troppi tentativi: riprova tra {n} s."
+ },
  "Très grande": {
   "en": "Extra large",
   "es": "Muy grande",
   "de": "Sehr groß",
   "it": "Molto grande"
+ },
+ "Téléchargement de {nom} dans le dossier de réception": {
+  "en": "Downloading {nom} to the download folder",
+  "es": "Descargando {nom} en la carpeta de recepción",
+  "de": "{nom} wird in den Empfangsordner heruntergeladen",
+  "it": "Download di {nom} nella cartella di ricezione"
+ },
+ "Téléchargement de {n} éléments dans le dossier de réception": {
+  "en": "Downloading {n} items to the download folder",
+  "es": "Descargando {n} elementos en la carpeta de recepción",
+  "de": "{n} Elemente werden in den Empfangsordner heruntergeladen",
+  "it": "Download di {n} elementi nella cartella di ricezione"
  },
  "Téléchargement impossible : {erreur}": {
   "en": "Download failed: {erreur}",
@@ -3208,6 +3562,18 @@
   "es": "Descargando…",
   "de": "Wird heruntergeladen…",
   "it": "Download…"
+ },
+ "Télécharger": {
+  "en": "Download",
+  "es": "Descargar",
+  "de": "Herunterladen",
+  "it": "Scarica"
+ },
+ "Télécharger l'original": {
+  "en": "Download original",
+  "es": "Descargar el original",
+  "de": "Original herunterladen",
+  "it": "Scarica l'originale"
  },
  "Télécommande": {
   "en": "Remote",
@@ -3263,6 +3629,12 @@
   "de": "Ein virtueller Bildschirmtreiber wird einmalig benötigt.",
   "it": "Serve un driver dello schermo virtuale, una volta sola."
  },
+ "Une notification vient d'arriver sur le téléphone : touchez-la puis « Autoriser ». La galerie s'affichera ici toute seule.": {
+  "en": "A notification just arrived on the phone: tap it, then \"Allow\". The gallery will appear here by itself.",
+  "es": "Acaba de llegar una notificación al teléfono: tóquela y luego «Permitir». La galería aparecerá aquí sola.",
+  "de": "Auf dem Telefon ist gerade eine Benachrichtigung eingegangen: Tippen Sie darauf und dann auf „Zulassen“. Die Galerie erscheint dann automatisch hier.",
+  "it": "È appena arrivata una notifica sul telefono: toccala e poi «Consenti». La galleria comparirà qui da sola."
+ },
  "Une règle du pare-feu bloque NOTHING CONNECT (souvent créée en refusant la fenêtre de Windows).": {
   "en": "A firewall rule blocks NOTHING CONNECT (often created by declining the Windows prompt).",
   "es": "Una regla del cortafuegos bloquea NOTHING CONNECT (a menudo creada al rechazar la ventana de Windows).",
@@ -3274,6 +3646,18 @@
   "es": "Usa adb (depuración USB) cuando el teléfono está conectado: conexión prioritaria sobre la Wi-Fi.",
   "de": "Verwendet adb (USB-Debugging), wenn das Telefon angeschlossen ist: hat Vorrang vor WLAN.",
   "it": "Usa adb (debug USB) quando il telefono è collegato: collegamento prioritario rispetto al Wi-Fi."
+ },
+ "Verrouillage automatique sans activité": {
+  "en": "Auto-lock when idle",
+  "es": "Bloqueo automático por inactividad",
+  "de": "Automatische Sperre bei Inaktivität",
+  "it": "Blocco automatico per inattività"
+ },
+ "Verrouiller": {
+  "en": "Lock",
+  "es": "Bloquear",
+  "de": "Sperren",
+  "it": "Blocca"
  },
  "Version installée": {
   "en": "Installed version",
@@ -3311,6 +3695,18 @@
   "de": "Vibrieren",
   "it": "Vibra"
  },
+ "Vidéo : téléchargez l'original pour la lire sur le PC.": {
+  "en": "Video: download the original to play it on the PC.",
+  "es": "Vídeo: descargue el original para reproducirlo en el PC.",
+  "de": "Video: Laden Sie das Original herunter, um es auf dem PC abzuspielen.",
+  "it": "Video: scarica l'originale per riprodurlo sul PC."
+ },
+ "Vidéos": {
+  "en": "Videos",
+  "es": "Vídeos",
+  "de": "Videos",
+  "it": "Video"
+ },
  "Voir l'écran du téléphone": {
   "en": "View the phone's screen",
   "es": "Ver la pantalla del teléfono",
@@ -3340,6 +3736,12 @@
   "es": "Volumen multimedia",
   "de": "Medienlautstärke",
   "it": "Volume multimediale"
+ },
+ "Votre PC": {
+  "en": "Your PC",
+  "es": "Su PC",
+  "de": "Ihr PC",
+  "it": "Il tuo PC"
  },
  "Vous avez la dernière version.": {
   "en": "You have the latest version.",
@@ -3713,6 +4115,12 @@
   "de": "{n} fps",
   "it": "{n} fps"
  },
+ "{n} min": {
+  "en": "{n} min",
+  "es": "{n} min",
+  "de": "{n} Min.",
+  "it": "{n} min"
+ },
  "{n} notifications": {
   "en": "{n} notifications",
   "es": "{n} notificaciones",
@@ -3725,11 +4133,29 @@
   "de": "{n} Benachrichtigungen gespeichert (Limit: {limite}).",
   "it": "{n} notifiche conservate (limite: {limite})."
  },
+ "{n} sélectionnés": {
+  "en": "{n} selected",
+  "es": "{n} seleccionados",
+  "de": "{n} ausgewählt",
+  "it": "{n} selezionati"
+ },
  "{n} élément(s) envoyé(s) à {nom}": {
   "en": "{n} item(s) sent to {nom}",
   "es": "{n} elemento(s) enviado(s) a {nom}",
   "de": "{n} Element(e) an {nom} gesendet",
   "it": "{n} elemento/i inviato/i a {nom}"
+ },
+ "{n} éléments": {
+  "en": "{n} items",
+  "es": "{n} elementos",
+  "de": "{n} Elemente",
+  "it": "{n} elementi"
+ },
+ "{pc} veut voir vos photos": {
+  "en": "{pc} wants to see your photos",
+  "es": "{pc} quiere ver sus fotos",
+  "de": "{pc} möchte Ihre Fotos sehen",
+  "it": "{pc} vuole vedere le tue foto"
  },
  "{raccourci} envoie au téléphone ce que vous avez copié.": {
   "en": "{raccourci} sends what you copied to the phone.",

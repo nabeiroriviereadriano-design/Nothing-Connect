@@ -25,6 +25,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <!-- Exigée par Android pour capturer le son des applications (jamais le micro). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Photos et vidéos montrées au PC, seulement après accord sur le téléphone. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <!-- Découverte du PC en Bluetooth LE (Android 12+), sans localisation. -->
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"
@@ -80,6 +85,14 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
+
+        <!-- Accord « Votre PC veut voir vos photos » (depuis la notification). -->
+        <activity
+            android:name=".ui.GalleryConsentActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.NothingConnect" />
 
         <!-- Accord de diffusion (fenêtre système Android). -->
         <activity

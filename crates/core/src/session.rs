@@ -680,6 +680,12 @@ fn dispatch(inner: &Arc<Inner>, s: &Arc<Session>, m: Message) -> Option<String> 
         | Message::PresentKey { .. }
         | Message::DisplayPowerSave { .. }
         | Message::DiagReport { .. }
+        | Message::GalleryList { .. }
+        | Message::GalleryPage { .. }
+        | Message::GalleryGet { .. }
+        | Message::GalleryData { .. }
+        | Message::GalleryFetch { .. }
+        | Message::GalleryStatus { .. }
         | Message::DisplayPointer { .. }) => inner.emit(Event::Request {
             peer_id: peer,
             message: m,

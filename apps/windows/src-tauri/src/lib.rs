@@ -10,6 +10,7 @@ mod commands;
 mod diagnostic;
 mod display;
 mod firewall;
+mod gallery;
 mod h264enc;
 mod hotkey;
 mod i18n;
@@ -154,6 +155,7 @@ pub fn run() {
             std::fs::create_dir_all(&data_dir)?;
             init_logs(&data_dir);
             links::init(&data_dir);
+            gallery::init(&data_dir);
             let download_dir = dirs::download_dir()
                 .unwrap_or_else(|| data_dir.clone())
                 .join("NOTHING CONNECT");
@@ -209,6 +211,7 @@ pub fn run() {
                 ble: Mutex::new(ble_adv),
             });
             clipboard::start(app.handle().clone());
+            gallery::start(app.handle().clone());
             let accel = app
                 .state::<AppState>()
                 .settings
@@ -246,6 +249,8 @@ pub fn run() {
                 if window.label() == "main" {
                     api.prevent_close();
                     let _ = window.hide();
+                    // Les photos du téléphone ne restent pas ouvertes fenêtre cachée.
+                    gallery::lock_on_hide(window.app_handle());
                     tray::first_hide_hint(window.app_handle());
                 }
             }

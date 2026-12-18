@@ -459,7 +459,116 @@ fn default_download_dir() -> String {
 #[tauri::command]
 fn wipe_all(app: tauri::AppHandle, s: State<AppState>) -> R<()> {
     s.node.lock().unwrap().wipe(&*s.secrets).map_err(e)?;
+    let _ = crate::gallery::reset();
     app.restart();
+}
+
+// ------------------------------------------------------------------ photos du téléphone
+
+#[tauri::command]
+fn gallery_state() -> crate::gallery::LockState {
+    crate::gallery::state()
+}
+
+#[tauri::command]
+fn gallery_set_password(old: Option<String>, new: String) -> R<()> {
+    crate::gallery::set_password(old.as_deref(), &new)
+}
+
+#[tauri::command]
+fn gallery_unlock(password: String) -> R<()> {
+    crate::gallery::unlock(&password)
+}
+
+#[tauri::command]
+fn gallery_lock() {
+    crate::gallery::lock()
+}
+
+#[tauri::command]
+fn gallery_panic(app: tauri::AppHandle) {
+    crate::gallery::panic(&app)
+}
+
+/// Mot de passe oublié : tout est effacé, le téléphone redemandera son accord.
+#[tauri::command]
+fn gallery_reset() -> R<()> {
+    crate::gallery::reset()
+}
+
+#[tauri::command]
+fn gallery_auto_lock(minutes: u32) -> R<()> {
+    crate::gallery::set_auto_lock(minutes)
+}
+
+/// Demande une page de la galerie ; la réponse arrive par l'événement `nc-gallery-page`.
+#[tauri::command]
+fn gallery_list(
+    s: State<AppState>,
+    peer_id: String,
+    offset: u32,
+    limit: u32,
+    album: Option<String>,
+    videos: Option<bool>,
+) -> R<u32> {
+    let (id, key) = crate::gallery::require()?;
+    s.node
+        .lock()
+        .unwrap()
+        .send(
+            &peer_id,
+            Message::GalleryList {
+                id,
+                key,
+                offset,
+                limit: limit.clamp(1, 200),
+                album,
+                videos,
+            },
+        )
+        .map_err(e)?;
+    Ok(id)
+}
+
+/// Demande des images réduites (miniatures ou aperçu) ; elles arrivent par `nc-gallery-image`.
+#[tauri::command]
+fn gallery_get(s: State<AppState>, peer_id: String, mids: Vec<String>, size: u32) -> R<u32> {
+    let (id, key) = crate::gallery::require()?;
+    let mids: Vec<String> = mids.into_iter().take(60).collect();
+    s.node
+        .lock()
+        .unwrap()
+        .send(
+            &peer_id,
+            Message::GalleryGet {
+                id,
+                key,
+                mids,
+                size: size.clamp(64, 2048),
+            },
+        )
+        .map_err(e)?;
+    Ok(id)
+}
+
+/// Télécharge les originaux dans le dossier de réception (acceptés sans question).
+#[tauri::command]
+fn gallery_fetch(
+    s: State<AppState>,
+    peer_id: String,
+    mids: Vec<String>,
+    names: Vec<String>,
+) -> R<()> {
+    let (_, key) = crate::gallery::require()?;
+    if mids.is_empty() || mids.len() > 500 {
+        return Err(crate::i18n::t("Choisissez entre 1 et 500 éléments."));
+    }
+    crate::gallery::expect_fetch(&peer_id, names);
+    s.node
+        .lock()
+        .unwrap()
+        .send(&peer_id, Message::GalleryFetch { key, mids })
+        .map_err(e)
 }
 
 // ------------------------------------------------------------------ flux temps réel
@@ -789,6 +898,16 @@ pub fn handler() -> impl Fn(tauri::ipc::Invoke) -> bool + Send + Sync + 'static 
         shares_open,
         diagnostic_export,
         hotkey_presets,
+        gallery_state,
+        gallery_set_password,
+        gallery_unlock,
+        gallery_lock,
+        gallery_panic,
+        gallery_reset,
+        gallery_auto_lock,
+        gallery_list,
+        gallery_get,
+        gallery_fetch,
         ui_zoom,
         qr_svg,
         i18n_set,

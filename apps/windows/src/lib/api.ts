@@ -5,7 +5,20 @@ import { invoke, type Channel } from "@tauri-apps/api/core";
 export type Capability =
   | "file_transfer" | "share_text" | "device_status" | "notifications" | "notification_actions"
   | "media_control" | "ring" | "vibrate" | "media_volume" | "do_not_disturb"
-  | "clipboard" | "screen_mirror" | "mirror_control" | "phone_audio" | "audio_playback" | "extended_display" | "unknown";
+  | "clipboard" | "screen_mirror" | "mirror_control" | "phone_audio" | "audio_playback" | "extended_display"
+  | "gallery" | "unknown";
+
+// ---- Photos du téléphone ----
+export interface GalleryLock {
+  has_password: boolean; unlocked: boolean; wait_s: number;
+  auto_lock_min: number; auto_lock_choices: number[]; panic_shortcut: string;
+}
+export interface GalleryItem {
+  mid: string; name: string; mime: string; width: number; height: number; size: number;
+  taken_ms: number; video: boolean; duration_ms: number | null;
+}
+export interface GalleryAlbum { id: string; name: string; count: number }
+export type GalleryStatus = "ready" | "pending" | "denied" | "no_permission" | "unknown";
 
 export type StreamKind = "mirror" | "phone_audio" | "pc_audio" | "display";
 export interface StreamParams {
@@ -225,6 +238,17 @@ export const api = {
   hotkeyPresets: () => invoke<string[]>("hotkey_presets"),
   uiZoom: (scale: number) => invoke<void>("ui_zoom", { scale }),
   qrSvg: (text: string) => invoke<string>("qr_svg", { text }),
+  galleryState: () => invoke<GalleryLock>("gallery_state"),
+  gallerySetPassword: (old: string | null, password: string) => invoke<void>("gallery_set_password", { old, new: password }),
+  galleryUnlock: (password: string) => invoke<void>("gallery_unlock", { password }),
+  galleryLock: () => invoke<void>("gallery_lock"),
+  galleryPanic: () => invoke<void>("gallery_panic"),
+  galleryReset: () => invoke<void>("gallery_reset"),
+  galleryAutoLock: (minutes: number) => invoke<void>("gallery_auto_lock", { minutes }),
+  galleryList: (peerId: string, offset: number, limit: number, album: string | null, videos: boolean | null) =>
+    invoke<number>("gallery_list", { peerId, offset, limit, album, videos }),
+  galleryGet: (peerId: string, mids: string[], size: number) => invoke<number>("gallery_get", { peerId, mids, size }),
+  galleryFetch: (peerId: string, mids: string[], names: string[]) => invoke<void>("gallery_fetch", { peerId, mids, names }),
   i18nSet: (lang: string) => invoke<void>("i18n_set", { lang }),
   usbToolsInstall: () => invoke<string>("usb_tools_install"),
   uiPrefsSet: (prefs: object) => invoke<void>("ui_prefs_set", { prefs }),

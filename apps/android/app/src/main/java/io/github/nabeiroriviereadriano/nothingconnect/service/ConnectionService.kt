@@ -121,11 +121,13 @@ class ConnectionService : LifecycleService() {
             "peer_disconnected", "device_removed" -> {
                 updateText()
                 Streams.onPeerGone(e.getString("peer_id"))
+                if (e.getString("type") == "device_removed") Core.prefs.setGalleryKey(e.getString("peer_id"), null)
             }
             "request" -> {
                 val peer = e.getString("peer_id")
                 val msg = e.getJSONObject("message")
                 if (msg.optString("t") == "diag_request") Diagnostic.answer(this, peer, msg.getInt("id"))
+                else if (Gallery.handle(this, peer, msg)) Unit
                 else if (!Streams.handle(peer, msg)) commands?.handle(peer, msg)
             }
             "clipboard" -> if (Core.prefs.receiveClipboard) {

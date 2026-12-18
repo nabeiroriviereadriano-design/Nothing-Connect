@@ -57,7 +57,7 @@ button.danger { color: var(--red); border-color: color-mix(in srgb, var(--red) 5
 button.ghost { background: transparent; }
 button.icon { padding: 8px 10px; }
 :focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
-input[type="text"], input[type="search"], input[type="number"], textarea, select {
+input[type="text"], input[type="search"], input[type="number"], input[type="password"], textarea, select {
   font: 400 14px/1.4 var(--ui);
   color: var(--white);
   background: var(--surface);

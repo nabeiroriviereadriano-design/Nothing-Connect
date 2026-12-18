@@ -24,6 +24,13 @@ class Prefs(context: Context) {
         get() = p.getBoolean("receive_clipboard", true)
         set(v) = p.edit().putBoolean("receive_clipboard", v).apply()
 
+    /** Clé d'accès à la galerie acceptée pour ce PC (null : aucun accès). */
+    fun galleryKey(peer: String): String? = p.getString("gallery_$peer", null)
+
+    fun setGalleryKey(peer: String, key: String?) {
+        p.edit().apply { if (key == null) remove("gallery_$peer") else putString("gallery_$peer", key) }.apply()
+    }
+
     /** Applications dont les notifications ne sont pas transmises. */
     fun isAppBlocked(pkg: String): Boolean = p.getStringSet("blocked_apps", DEFAULT_BLOCKED)!!.contains(pkg)
 

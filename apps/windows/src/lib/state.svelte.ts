@@ -16,7 +16,7 @@ export async function installUsbTools() {
   usbTools.installing = false;
 }
 
-export type Page = "home" | "share" | "notifications" | "control" | "media" | "mirror" | "devices" | "settings";
+export type Page = "home" | "share" | "photos" | "notifications" | "control" | "media" | "mirror" | "devices" | "settings";
 
 export interface LiveTransfer {
   id: string;

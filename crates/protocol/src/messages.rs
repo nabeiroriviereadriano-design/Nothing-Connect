@@ -66,6 +66,8 @@ pub enum Capability {
     Diagnostic,
     /// Le PC reçoit les touches d'une télécommande de présentation (`present_key`).
     Presentation,
+    /// Le téléphone montre sa galerie au PC (`gallery_*`), après accord sur le téléphone.
+    Gallery,
     #[serde(other)]
     Unknown,
 }
@@ -174,6 +176,52 @@ pub enum PresentKey {
     /// Écran noir / retour (B).
     Black,
     /// Touche d'une version plus récente : ignorée.
+    #[serde(other)]
+    Unknown,
+}
+
+/// Une photo ou une vidéo de la galerie du téléphone.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct GalleryItem {
+    /// Identifiant MediaStore préfixé (`i…` image, `v…` vidéo).
+    pub mid: String,
+    pub name: String,
+    pub mime: String,
+    #[serde(default)]
+    pub width: u32,
+    #[serde(default)]
+    pub height: u32,
+    #[serde(default)]
+    pub size: u64,
+    /// Date de prise de vue (ou d'ajout), en millisecondes depuis 1970.
+    #[serde(default)]
+    pub taken_ms: i64,
+    #[serde(default)]
+    pub video: bool,
+    #[serde(default)]
+    pub duration_ms: Option<u64>,
+}
+
+/// Album (dossier) de la galerie.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct GalleryAlbum {
+    pub id: String,
+    pub name: String,
+    pub count: u32,
+}
+
+/// Accès à la galerie vu du téléphone.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum GalleryState {
+    /// Accès accordé à ce PC.
+    Ready,
+    /// Demande affichée sur le téléphone, en attente de réponse.
+    Pending,
+    /// Refusé sur le téléphone.
+    Denied,
+    /// Accordé, mais Android n'autorise pas (ou plus) la lecture des photos.
+    NoPermission,
     #[serde(other)]
     Unknown,
 }
@@ -552,6 +600,57 @@ pub enum Message {
         last: bool,
         text: String,
     },
+    // --- galerie du téléphone (photos et vidéos) ---
+    // Chaque demande du PC porte `key`, une clé aléatoire que le PC ne peut lire qu'avec le mot
+    // de passe de sa page Photos. Le téléphone ne répond que si cette clé a été acceptée sur
+    // le téléphone ; une nouvelle clé (mot de passe réinitialisé) redemande l'accord.
+    /// PC → téléphone : une page de la galerie, la plus récente d'abord. `album` filtre un
+    /// dossier ; `videos` : `None` tout, `Some(false)` photos seules, `Some(true)` vidéos seules.
+    GalleryList {
+        id: u32,
+        key: String,
+        offset: u32,
+        limit: u32,
+        #[serde(default)]
+        album: Option<String>,
+        #[serde(default)]
+        videos: Option<bool>,
+    },
+    /// Téléphone → PC : la page demandée et les albums.
+    GalleryPage {
+        id: u32,
+        offset: u32,
+        total: u32,
+        items: Vec<GalleryItem>,
+        #[serde(default)]
+        albums: Vec<GalleryAlbum>,
+    },
+    /// PC → téléphone : images JPEG réduites (côté le plus long ≤ `size` px) : miniatures
+    /// ou aperçu plein écran.
+    GalleryGet {
+        id: u32,
+        key: String,
+        mids: Vec<String>,
+        size: u32,
+    },
+    /// Téléphone → PC : un morceau d'image JPEG en base64 (un message de contrôle est limité à
+    /// 64 Ko), `last` sur le dernier ; `data` vide et `last` : image introuvable.
+    GalleryData {
+        id: u32,
+        mid: String,
+        seq: u32,
+        last: bool,
+        data: String,
+    },
+    /// PC → téléphone : envoyer les originaux (transfert de fichiers habituel).
+    GalleryFetch {
+        key: String,
+        mids: Vec<String>,
+    },
+    /// Téléphone → PC : état de l'accès (en attente d'accord, refusé, autorisation Android…).
+    GalleryStatus {
+        state: GalleryState,
+    },
     /// Message d'une version plus récente : ignoré au lieu de couper la connexion.
     #[serde(other)]
     Unknown,
@@ -622,6 +721,43 @@ mod tests {
         assert_eq!(
             serde_json::to_string(&Message::DiagRequest { id: 3 }).unwrap(),
             r#"{"t":"diag_request","id":3}"#
+        );
+    }
+
+    #[test]
+    fn gallery_json_shape() {
+        let m: Message = serde_json::from_str(
+            r#"{"t":"gallery_page","id":1,"offset":0,"total":2,"items":[{"mid":"i5","name":"a.jpg","mime":"image/jpeg","taken_ms":7}],"albums":[{"id":"9","name":"Camera","count":2}]}"#,
+        )
+        .unwrap();
+        let Message::GalleryPage { items, albums, .. } = m else {
+            panic!("{m:?}")
+        };
+        assert_eq!(items[0].mid, "i5");
+        assert!(!items[0].video);
+        assert_eq!(albums[0].count, 2);
+        let m: Message = serde_json::from_str(
+            r#"{"t":"gallery_list","id":4,"key":"ab","offset":0,"limit":120}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            m,
+            Message::GalleryList {
+                id: 4,
+                key: "ab".into(),
+                offset: 0,
+                limit: 120,
+                album: None,
+                videos: None
+            }
+        );
+        let m: Message =
+            serde_json::from_str(r#"{"t":"gallery_status","state":"no_permission"}"#).unwrap();
+        assert_eq!(
+            m,
+            Message::GalleryStatus {
+                state: GalleryState::NoPermission
+            }
         );
     }
 

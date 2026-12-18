@@ -82,6 +82,24 @@ impl EventSink for TauriSink {
     }
 
     fn emit(&self, e: Event) {
+        // Originaux demandés depuis la page Photos : acceptés sans question ni fenêtre.
+        if let Event::TransferIncoming {
+            id, peer_id, files, ..
+        } = &e
+        {
+            if crate::gallery::claim(peer_id, files) {
+                let (app, id) = (self.app.clone(), *id);
+                std::thread::spawn(move || {
+                    use tauri::Manager;
+                    if let Some(st) = app.try_state::<crate::AppState>() {
+                        if let Err(err) = st.node.lock().unwrap().accept_transfer(&id, true) {
+                            tracing::warn!("photos : acceptation impossible : {err}");
+                        }
+                    }
+                });
+                return;
+            }
+        }
         self.remember(&e);
         let s = self.settings.read().unwrap().clone();
         match &e {
@@ -152,6 +170,16 @@ impl EventSink for TauriSink {
                 message: nc_core::protocol::Message::DiagReport { id, last, text, .. },
                 ..
             } => crate::diagnostic::on_report(*id, *last, text),
+            // Galerie du téléphone : relayée seulement si la page Photos est déverrouillée.
+            Event::Request {
+                peer_id,
+                message:
+                    m @ (nc_core::protocol::Message::GalleryPage { .. }
+                    | nc_core::protocol::Message::GalleryData { .. }
+                    | nc_core::protocol::Message::GalleryStatus { .. }),
+            } => {
+                crate::gallery::on_message(&self.app, peer_id, m);
+            }
             // Télécommande de présentation : touches envoyées à la fenêtre active.
             Event::Request {
                 message: nc_core::protocol::Message::PresentKey { key },
